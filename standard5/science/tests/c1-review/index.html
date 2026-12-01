@@ -490,6 +490,9 @@ const SUBJECT       = "Science";
 const LO_CODE       = "SC1.09";
 const ACTIVITY_TYPE = "test";
 const ACTIVITY_NAME = "Cycle 1 Review Test";
+/* Signed-in student (vcRequireLogin) — the autosaved draft is kept per student, as in Unit Tests 1 and 2. */
+let LMS = null;
+function who_(){ return (LMS && LMS.username) ? LMS.username : 'guest'; }
 
 /* ---------------- ITEM DEFINITIONS (display data only) ----------------
    NO answers. NO accept-lists. NO rubrics. Marks shown here are for
@@ -629,6 +632,7 @@ function updateQuestionProgress(){
   hint.textContent=ready?'✅ All questions answered — ready to submit!':`Answer all ${TOTAL_Q} questions to submit (${TOTAL_Q-answered} remaining)`;
   hint.classList.toggle('ready',ready);
   updateFade();
+  saveDraft();
 }
 
 function updateFade(){
@@ -793,6 +797,7 @@ function mergeAndShow(grade,answers){
   const saveData=buildSaveData({autoEarned,autoTotal,writtenEarned,writtenTotal,secEarned,secTotal,total,pct,band,perItem,answers});
   saveData.__q={items:ITEMS,sections:SECTIONS,figs:FIGURES};
   saveResult(saveData); window._savedData=saveData; GRADED=saveData;
+  clearDraft();   /* the result is now kept; the working draft is no longer needed */
   if(typeof vcSaveProgress==='function'){ try{ vcSaveProgress({subject:SUBJECT,lo_code:LO_CODE,activity_type:ACTIVITY_TYPE,activity_name:ACTIVITY_NAME,score:total,max_score:MAX_MARKS}); }catch(e){ console.warn('save-progress skipped',e); } }
 
   document.getElementById('submitArea').style.display='none';
@@ -900,7 +905,7 @@ function showLockScreen(d){
 function teacherReset(){
   const k=prompt('Teacher reset — enter reset code:');
   if(k===null)return;
-  if(k.trim().toUpperCase()==='RESET-EDLO'){localStorage.removeItem(QUIZ_KEY);location.reload();}
+  if(k.trim().toUpperCase()==='RESET-EDLO'){localStorage.removeItem(QUIZ_KEY);try{localStorage.removeItem(draftKey());}catch(e){}location.reload();}
   else alert('Incorrect reset code.');
 }
 
@@ -1088,6 +1093,64 @@ function showAccountLock(row){
   g.querySelector('.gate-msg').textContent=msg;
   g.classList.add('show');
 }
+
+/* ═══ AUTOSAVE (29 Nov 2026) — same pattern as Unit Tests 1 and 2 (3 Oct 2026) ═══
+   Every answer is saved on THIS device as the student works, under his or her own username,
+   so a refresh, a closed tab, a crash or a lunch break loses nothing. Re-opening the test on
+   the same device puts the answers back. The draft is cleared once the test is submitted. */
+const DRAFT_BASE = 'vc-draft-' + TEST_ID;
+function draftKey(){ return DRAFT_BASE + '::' + who_(); }
+const DRAFT_MAX_AGE = 7*24*60*60*1000;
+let draftReady = false;
+function saveDraft(){
+  if(!draftReady || testSubmitted) return;
+  try{
+    const nm=document.getElementById('studentName'), gp=document.getElementById('studentGroup');
+    localStorage.setItem(draftKey(), JSON.stringify({t:Date.now(), name:nm?nm.value:'', group:gp?gp.value:'', a:collectAnswers()}));
+  }catch(e){}
+}
+function clearDraft(){ draftReady=false; try{ localStorage.removeItem(draftKey()); }catch(e){} }
+function restoreDraft(){
+  if(testSubmitted) return;
+  let d=null, n=0;
+  try{ d=JSON.parse(localStorage.getItem(draftKey())); }catch(e){}
+  if(d && d.a && (Date.now()-(d.t||0)) < DRAFT_MAX_AGE){
+    ITEMS.forEach(it=>{
+      const v=d.a[it.qid];
+      if(v==null || v==='') return;
+      if(it.type==='mc'||it.type==='tf'){
+        const inp=document.querySelector(`input[name="${it.qid}"][value="${v}"]`);
+        if(inp){ inp.checked=true; const o=inp.closest('.opt'); if(o) o.classList.add('selected'); n++; }
+      }else if(it.type==='match'||it.type==='label'){
+        if(Array.isArray(v)){ let any=false;
+          v.forEach((x,i)=>{ const el=document.querySelector(`[name="${it.qid}_${i}"]`); if(el && x!=null && x!==''){ el.value=x; any=true; } });
+          if(any) n++; }
+      }else{
+        const el=document.querySelector(`[name="${it.qid}"]`); if(el){ el.value=v; n++; }
+      }
+    });
+    const nm=document.getElementById('studentName'); if(nm && d.name && !nm.value) nm.value=d.name;
+    const gp=document.getElementById('studentGroup'); if(gp && d.group && !gp.value) gp.value=d.group;
+  }else if(d){ try{ localStorage.removeItem(draftKey()); }catch(e){} }
+  draftReady=true;
+  updateQuestionProgress();
+  if(n) showDraftBanner(n);
+}
+function showDraftBanner(n){
+  const box=document.getElementById('testContainer'); if(!box) return;
+  const b=document.createElement('div');
+  b.className='draft-banner';
+  b.style.cssText='margin:0 0 1.2rem;padding:.85rem 1.1rem;border-radius:14px;border:1.5px solid #20C997;background:rgba(32,201,151,.13);font-weight:700;color:var(--body-color);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;';
+  const t=document.createElement('span');
+  t.textContent='Welcome back! Your '+n+' saved answer'+(n===1?' has':'s have')+' been put back. Carry on from where you stopped.';
+  const btn=document.createElement('button');
+  btn.type='button'; btn.textContent='Start again with a blank test';
+  btn.style.cssText='min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;';
+  btn.onclick=()=>{ if(confirm('Clear your saved answers and start this test again?')){ clearDraft(); location.reload(); } };
+  b.appendChild(t); b.appendChild(btn);
+  box.insertBefore(b, box.firstChild);
+}
+
 async function loadTest(){
   // 1) Already submitted on THIS device -> restore the saved lock (works offline).
   const saved=getSavedResult();
@@ -1108,10 +1171,12 @@ async function loadTest(){
   if(priorRow){ showAccountLock(priorRow); return; }
   // 4) Cleared to take the test.
   hydrate(data.questions);
-  render(); updateQuestionProgress(); attachIdleListeners();
+  render(); restoreDraft(); attachIdleListeners();
+  ['studentName','studentGroup'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('input',saveDraft); });
+  window.addEventListener('pagehide',saveDraft);
 }
 window.addEventListener('DOMContentLoaded',()=>{
-  if(typeof vcRequireLogin==='function' && !vcRequireLogin()) return;
+  if(typeof vcRequireLogin==='function'){ LMS=vcRequireLogin(); if(!LMS) return; }
   makeStars();
   const th=localStorage.getItem('vc-theme');
   if(th){document.body.className='theme-'+th;document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));const map={night:0,sunny:1,cloudy:2,nature:3};const btns=document.querySelectorAll('.theme-btn');if(btns[map[th]])btns[map[th]].classList.add('active');}
