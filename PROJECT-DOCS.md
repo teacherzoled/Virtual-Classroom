@@ -2,7 +2,7 @@
 **Teacher:** Edwin (Mr. EdLo)  
 **School:** Howard Smith Nazarene School, Belize  
 **Classes:** Standard 5 & Standard 6  
-**Last updated:** November 12, 2026 — Maths **Cycle 2 Problem Set 1** (Patterns, Progressions & Mental Calculation, 40 marks) placed at `standard5/math/homework/c2-set1/` + hub card lit with 🔒 (open item 15) · November 7, 2026 — CS **Course E Lesson 7: Variables as Score** + hub card, committed and pushed (`1de5b14`), LIVE, URL-checked by Edwin Nov 7 (see the Nov 7 entry) · November 6, 2026 (late) — **Computer Club LIVE** for Standards 4–6 (`/computer-club/` + homepage card + separate `computer-club-records` Worker and `Computer Club Records` Sheet; PRs #1–#6 merged; next: Week 2, then the Cadet/Pilot/Commander rank system — see the Nov 6 Take-off entry and the 💻 Computer Club section) · November 2, 2026 — CS **Course E Lesson 6: Game Design** built + hub card, **committed and pushed Nov 2, URL-checked, students have done it** (see the Nov 2 entry) · CS lesson progress saved to the student's account is **LIVE** (Cloudflare D1 + edlo-lms Worker; CS Lessons 3–5; tested by Edwin with test.student; branch `cs-progress-d1` merged into `main`) — see the Oct 24 entry · October 25, 2026 — Science **C1 Unit Test 2** page brought up to every standing rule (rebuilt from the Unit Test 1 page: resilience + save helper, readable layout, full anti-cheat) + photo figures for Q3 and Q11 via KV (sitting Wed Oct 28; KV pasted + checked live Oct 25) · Oct 24: Maths **Cycle 1 Math Test (Unit Test 2)** placed at `standard5/math/tests/c1-unit2/` + hub card lit (gated; KV `sy2627-std5-c1-unit2-math` pasted and dev-checked by Edwin (Oct 25), sitting Fri Oct 30 — only opening it on the day is left (open item 13); committed and pushed Oct 24) · Oct 21: CS **teacher preview** (`?preview` + teacher code opens every part of CS Lessons 3–5, sends nothing) · CS **Course E Lesson 5: Mini-Project: Career Journeys** built by the scheduled task + hub card, **committed and pushed (`ec682d5`), LIVE** · Oct 11: Maths Problem Set 2 kept on paper (no online build; Problem Set 3 goes online) · **Standard 6 is ON HALT** (home-page card shows 🔧 On Maintenance, front door only — see the entry below) · **everything through CS Course E Lesson 5 is committed, pushed and LIVE** (`ec682d5`). Latest: CS **Lesson 4: Hello World** (Saturday scheduled task) + hub card · CS Lesson 3 help layer (Struggling? card, helper badge, raise hand) + class checkpoint before Code.org · CS Lesson 3 tap-to-answer reflections + fun layer · Part 5 exempt from the part locks · CS Lesson 3 site sign-in (beans 🌱 for the team + every quiz attempt to the Sheet) · Std 5 **Computer Science hub** + **Lesson 3: Swimming Fish** + Std 5 hub's CS card lit · Oct 3: Maths C1 Unit Test 1 at `standard5/math/tests/c1-unit1/` + hub card (gated; KV `sy2627-std5-c1-unit1-math` still to paste — open item 12) · answer-blur fix (a clicked option fades at once) + SVG labels left as drawn · Science C1 Unit Test 1 up to the readable-layout and anti-cheat rules (Science project) · earlier Oct 3: readable layout + full anti-cheat as STANDING RULES, shared save helper + Apps Script duplicate guard, KV merge rule · earlier: Oct 1 (Maths login + account lock + Sheet logging), Sept 29–30 (Teacher test switch), Sept 25 (Maths wk 5 online)
+**Last updated:** November 30, 2026 — CS **Course E Lesson 8: Environment and Players** + hub card, committed and pushed Nov 30, LIVE (see the Nov 30 entry) · November 12, 2026 — Maths **Cycle 2 Problem Set 1** (Patterns, Progressions & Mental Calculation, 40 marks) placed at `standard5/math/homework/c2-set1/` + hub card lit with 🔒 (open item 15) · November 7, 2026 — CS **Course E Lesson 7: Variables as Score** + hub card, committed and pushed (`1de5b14`), LIVE, URL-checked by Edwin Nov 7 (see the Nov 7 entry) · November 6, 2026 (late) — **Computer Club LIVE** for Standards 4–6 (`/computer-club/` + homepage card + separate `computer-club-records` Worker and `Computer Club Records` Sheet; PRs #1–#6 merged; next: Week 2, then the Cadet/Pilot/Commander rank system — see the Nov 6 Take-off entry and the 💻 Computer Club section) · November 2, 2026 — CS **Course E Lesson 6: Game Design** built + hub card, **committed and pushed Nov 2, URL-checked, students have done it** (see the Nov 2 entry) · CS lesson progress saved to the student's account is **LIVE** (Cloudflare D1 + edlo-lms Worker; CS Lessons 3–5; tested by Edwin with test.student; branch `cs-progress-d1` merged into `main`) — see the Oct 24 entry · October 25, 2026 — Science **C1 Unit Test 2** page brought up to every standing rule (rebuilt from the Unit Test 1 page: resilience + save helper, readable layout, full anti-cheat) + photo figures for Q3 and Q11 via KV (sitting Wed Oct 28; KV pasted + checked live Oct 25) · Oct 24: Maths **Cycle 1 Math Test (Unit Test 2)** placed at `standard5/math/tests/c1-unit2/` + hub card lit (gated; KV `sy2627-std5-c1-unit2-math` pasted and dev-checked by Edwin (Oct 25), sitting Fri Oct 30 — only opening it on the day is left (open item 13); committed and pushed Oct 24) · Oct 21: CS **teacher preview** (`?preview` + teacher code opens every part of CS Lessons 3–5, sends nothing) · CS **Course E Lesson 5: Mini-Project: Career Journeys** built by the scheduled task + hub card, **committed and pushed (`ec682d5`), LIVE** · Oct 11: Maths Problem Set 2 kept on paper (no online build; Problem Set 3 goes online) · **Standard 6 is ON HALT** (home-page card shows 🔧 On Maintenance, front door only — see the entry below) · **everything through CS Course E Lesson 5 is committed, pushed and LIVE** (`ec682d5`). Latest: CS **Lesson 4: Hello World** (Saturday scheduled task) + hub card · CS Lesson 3 help layer (Struggling? card, helper badge, raise hand) + class checkpoint before Code.org · CS Lesson 3 tap-to-answer reflections + fun layer · Part 5 exempt from the part locks · CS Lesson 3 site sign-in (beans 🌱 for the team + every quiz attempt to the Sheet) · Std 5 **Computer Science hub** + **Lesson 3: Swimming Fish** + Std 5 hub's CS card lit · Oct 3: Maths C1 Unit Test 1 at `standard5/math/tests/c1-unit1/` + hub card (gated; KV `sy2627-std5-c1-unit1-math` still to paste — open item 12) · answer-blur fix (a clicked option fades at once) + SVG labels left as drawn · Science C1 Unit Test 1 up to the readable-layout and anti-cheat rules (Science project) · earlier Oct 3: readable layout + full anti-cheat as STANDING RULES, shared save helper + Apps Script duplicate guard, KV merge rule · earlier: Oct 1 (Maths login + account lock + Sheet logging), Sept 29–30 (Teacher test switch), Sept 25 (Maths wk 5 online)
 
 ---
 
@@ -76,6 +76,11 @@ with timers, sounds and typing tips (#4), floating timer + tab-name countdown + 
 - **Working rules that held:** one step at a time with Edwin's screenshots; branch → PR → merge only after Edwin says
   "merge it"; then `git pull --ff-only` into his local folder (needs delete permission once per session, or git leaves
   `.git/index.lock`).
+
+**Nov 30 — CS Lesson 8: Environment and Players built, committed and pushed (Nov 30), LIVE; Edwin still to URL-check it.**
+The Saturday scheduled task (Nov 28) stopped because Code.org was signed out in the built-in browser; Edwin signed in and said "go" on
+Nov 30, and the lesson was built then. New folder `lessons/lesson08-environment-and-players/`, one hub card, this file. Details: the Nov 30
+entry below. Next: CS Lesson 9 (Mini-Project: Game Jam Day 1) needs its plan PDF in `_source/`.
 
 **Nov 7 — CS Lesson 7: Variables as Score built (Edwin asked "Build now"), committed and pushed (`1de5b14`), LIVE; URL-checked by Edwin Nov 7.**
 Pushed: the new folder `lessons/lesson07-variables-as-score/`, the hub card and this file. Details: the Nov 7 entry below. Next: CS Lesson 8
@@ -303,6 +308,39 @@ Pushed: the new folder `lessons/lesson07-variables-as-score/`, the hub card and 
     carries the account save. (Lesson 6 plan PDF: saved, and Lesson 6 built Nov 2.)
   - **Nov 2 — edlo-lms `APPS_SCRIPT_KEY` changed from a plain Variable to a Secret (Edwin).** All three edlo-lms values that
     matter are now Secrets or non-secret (`APPS_SCRIPT_URL` stays a Variable — it is only an address).
+
+- **Nov 30 — CS Course E Lesson 8: Environment and Players built by the Saturday scheduled task (run on Nov 30); committed and pushed (Nov 30); LIVE.**
+  (The Nov 28 run stopped: Code.org was signed out in the built-in browser. Edwin signed in and said "go" on Nov 30.)
+  `standard5/computer-science/lessons/lesson08-environment-and-players/index.html` + one new hub card. Cloned from Lesson 7 (the newest Lesson 3
+  clone, with the Lesson 7 quiz engine): themes, sign-in + Next student + guest offer, beans, part locks + `ALWAYS_OPEN = ["s-build"]`, tap
+  reflections, fun layer, help layer, class checkpoint, teacher preview, record book, PDF and the account save (`SYNC` block) all kept.
+  `edlo-utils.js`, `backend/` and Lessons 3–7 untouched.
+  Sources: `_source/Environment-and-Players.pdf` (plan, 45 min) + Lesson 8's section of the slide deck + **the live Code.org levels** (standing
+  rule), read in the built-in browser with Edwin's teacher account: Levels 3, 4, 6, 7, 8 (instructions, hints, starter code, toolbox), Level 1 and
+  Level 10 choice lists with each choice's instructions and hints, Levels 2 and 5 (read panels), Level 9 (match level: title and instructions only,
+  images not read). No videos in this lesson. `levels/11` does not exist: 10 levels, as in the plan. No level completed, no code run, no roster or
+  section opened. Real block names used: `set <costume> type to player / environment`, `when up pressed`, `make player do small / medium / big jump`.
+  Objectives (lead-in carries the methods and materials): identify a game's mechanics (player, objective, obstacles, rewards) · set a sprite's type
+  to player or environment, so a player falls and lands on environment sprites and environment sprites block other sprites · program a player sprite
+  to jump when a key is pressed, with a jump size that reaches the goal. Checked by the sort + Donkey Kong sentences, predictions, Platform
+  challenges, Bug Hunt + quiz.
+  7 parts: Warm Up (Donkey Kong mechanics card + tap sentences, sort 6 Mario/Frogger items into player/objective/obstacle/reward) · Vocabulary (Game
+  Mechanics, Sprite Type, Variable, Condition, Conditionals + Player, Environment) · Players & Environment (type blocks, gravity demo stage with
+  arrow keys / on-screen ◀ ▲ ▼ ▶, 4 predictions, checkpoint) · Code.org levels 1–10 (1 Explore · 2 Read · 3–4 Skill Building · 5 Read · 6–8 Skill
+  Building · 9 Match · 10 Debugging choice) · Platform Builder + Bug Hunt (offline, always open; 4 challenges played with the arrow keys + the 4 Level 10
+  games as read-the-code fixes) · Wrap Up (alien/stone tap sentences, "what makes a game fun?" opinion sentence, goals sentence, ONE typed sentence
+  "which sprite did you set to player, and what did it do?") · Quiz (10 MCQ, 4 read-the-program, Lesson 7 engine). Beans: sort 6 · predict 8 ·
+  builder 4×2 · bug hunt 4×2 = 30 (lesson_key `std5-cs-ce-l08`, lo `CS-E-L08`). Badge "Platform Pro" 🏅. Store key
+  `edlo-csE-L08-environment-and-players-v1`. Checkpoint after Part 3 — code in `_source/checkpoint-codes.txt`.
+  Practice-stage simplification (said on the page): a player sprite walks with ◀ ▶ and ▲ only jumps when the jump event is in the program.
+  Conflicts found (live levels vs plan): the plan says Level 5 has four panels — the live level has three; Level 9's text says "coding blocks using
+  variables" (copied wording on Code.org; the plan calls it a sprite-type check); Levels 6 and 8 share the same short instruction ("Explore what
+  happens when we apply gravity!") and Level 10's Air Time and Under the Sea choices show the Platform Monster short instruction — the page follows
+  each choice's own problem text.
+  Tested in headless Chromium with a mocked record book: 84/84 checks passed (signed out, locks + exempt Part 5, checkpoint, help card + time card +
+  banner, tap reflections, demo physics, the 4 builder challenges played with the keyboard, gem not reachable from the ground, 30 beans + no repeat on
+  re-check/reload, quiz 6/10 fail + 7/10 pass + one row per attempt + retake changes options and moves the right answer, PDF, reduced motion, 360px in
+  all themes, no page errors, code word not in the page). Not tested against the real Worker.
 
 - **Nov 7 — CS Course E Lesson 7: Variables as Score built on Edwin's request; committed and pushed (`1de5b14`), LIVE.**
   `standard5/computer-science/lessons/lesson07-variables-as-score/index.html` + one new hub card. Cloned from Lesson 6 (the newest Lesson 3
@@ -1269,6 +1307,7 @@ previously-visited URLs may cache for up to ~10 min.
 | Std5 CS · Course E Lesson 5 | https://edlovirtualclassroom.com/standard5/computer-science/lessons/lesson05-career-journeys/ |
 | Std5 CS · Course E Lesson 6 | https://edlovirtualclassroom.com/standard5/computer-science/lessons/lesson06-game-design/ |
 | Std5 CS · Course E Lesson 7 | https://edlovirtualclassroom.com/standard5/computer-science/lessons/lesson07-variables-as-score/ |
+| Std5 CS · Course E Lesson 8 | https://edlovirtualclassroom.com/standard5/computer-science/lessons/lesson08-environment-and-players/ |
 | Standard 6 Hub | https://edlovirtualclassroom.com/standard6/ | 🔧 On halt (Oct 10) — card unlinked on the home page; pages still reachable by direct link 
 | Spanish Subject Hub (Std6) | https://edlovirtualclassroom.com/standard6/spanish/ |
 | Science Subject Hub (Std6) | https://edlovirtualclassroom.com/standard6/science/ |
@@ -1347,7 +1386,8 @@ Virtual-Classroom/
 │           ├── lesson04-hello-world/   ← Code.org Course E L4 · Hello World (events) · quiz + PDF (live, Oct 10)
 │           ├── lesson05-career-journeys/ ← Code.org Course E L5 · Mini-Project: Career Journeys · quiz + PDF (live, Oct 21)
 │           └── lesson06-game-design/   ← Code.org Course E L6 · Game Design (groups, clicked sprite) · quiz + PDF (live, Nov 2)
-│           └── lesson07-variables-as-score/ ← Code.org Course E L7 · Variables as Score (show/set/change, if score =) · quiz + PDF (live, Nov 7)
+│           ├── lesson07-variables-as-score/ ← Code.org Course E L7 · Variables as Score (show/set/change, if score =) · quiz + PDF (live, Nov 7)
+│           └── lesson08-environment-and-players/ ← Code.org Course E L8 · Environment and Players (sprite types, jump) · quiz + PDF (live, Nov 30)
 │
 ├── standard6/
 │   ├── index.html                      ← Standard 6 hub (subject cards)
@@ -2008,6 +2048,7 @@ cd "C:\Users\Dell Latitude 3520\OneDrive\Shared with me\Code Projects\Python Pro
 | Std5 CS · Course E Lesson 5 (Career Journeys) | edlovirtualclassroom.com/standard5/computer-science/lessons/lesson05-career-journeys/ | ✅ Live (Oct 21, URL-checked) |
 | Std5 CS · Course E Lesson 6 (Game Design) | edlovirtualclassroom.com/standard5/computer-science/lessons/lesson06-game-design/ | ✅ Live (Nov 2, URL-checked; used in class) |
 | Std5 CS · Course E Lesson 7 (Variables as Score) | edlovirtualclassroom.com/standard5/computer-science/lessons/lesson07-variables-as-score/ | ✅ Live (Nov 7, URL-checked) |
+| Std5 CS · Course E Lesson 8 (Environment and Players) | edlovirtualclassroom.com/standard5/computer-science/lessons/lesson08-environment-and-players/ | ✅ Live (Nov 30, pushed; not yet URL-checked) |
 | Std5 Maths Classwork Checks 1–2 | edlovirtualclassroom.com/standard5/math/classwork/… | ✅ Live (Sept 24, autosave + retry) |
 | Std5 Maths C1 Unit Test 1 | edlovirtualclassroom.com/standard5/math/tests/c1-unit1/ | ✅ Page live (Oct 10, URL-checked) — **KV entry still to paste** (open item 12); sitting Tue Oct 13 |
 | Std5 Maths Cycle 1 Math Test (Unit Test 2) | edlovirtualclassroom.com/standard5/math/tests/c1-unit2/ | ✅ Pushed Oct 24 — KV pasted + dev-checked by Edwin Oct 25 (open item 13); sitting Fri Oct 30 |
@@ -2040,6 +2081,7 @@ cd "C:\Users\Dell Latitude 3520\OneDrive\Shared with me\Code Projects\Python Pro
 | Course E L5 · Mini-Project: Career Journeys | standard5/computer-science/lessons/lesson05-career-journeys/ | ✅ Live Oct 21, 2026 (Saturday task; pushed `ec682d5`) | career-use match, flip-card vocab + which-word, teaching-career example (background / say / when clicked) + predict + tap project plan + checkpoint, Code.org L1–9 tracker (L10 optional) + career-journey sentences, offline Career Scene Builder, tap share-out + 1 typed line, 10-Q quiz | PDF → Google Classroom |
 | Course E L6 · Game Design | standard5/computer-science/lessons/lesson06-game-design/ | ✅ Live Nov 2, 2026 (URL-checked; used in class) | scene + code order + property/behavior/event sort, flip-card vocab, strawberry demo + predict + checkpoint, Code.org L1–15 tracker, offline Game Scene Builder, Code A/B/C tap review + 1 typed line, 10-Q quiz | PDF → Google Classroom |
 | Course E L7 · Variables as Score | standard5/computer-science/lessons/lesson07-variables-as-score/ | ✅ Live Nov 7, 2026 (pushed `1de5b14`) | unicorn code review label + tap sentences, flip-card vocab, coin score demo + predict + checkpoint, Code.org L1–12 tracker, offline Scoreboard Builder + Bug Hunt, points/power tap review + 1 typed line, 10-Q quiz (retakes change options) | PDF → Google Classroom |
+| Course E L8 · Environment and Players | standard5/computer-science/lessons/lesson08-environment-and-players/ | ✅ Live Nov 30, 2026 (pushed) | Donkey Kong tap sentences + mechanics sort, flip-card vocab, gravity demo + predict + checkpoint, Code.org L1–10 tracker, offline Platform Builder (arrow keys) + Bug Hunt, alien/stone + fun + goals tap review + 1 typed line, 10-Q quiz (retakes change options) | PDF → Google Classroom |
 
 ### Spanish
 | Lesson | Folder | Status | Activities | AI Feedback |
