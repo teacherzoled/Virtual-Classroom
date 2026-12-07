@@ -815,6 +815,21 @@ would silently close or un-schedule the test.
    re-add it under a new folder when that set is built. Committed Dec 7 — Edwin pushes (the Cowork shell cannot push).
    (c) After (a): open `homework/c2-set2/_source/…_ONLINE_ADMIN.html?dev=1` locally, Auto-Fill → Submit: **must score 28/28; Fill Wrong 0/28**.
    (d) Teacher Dashboard → 🔐 Open & Close Tests → open it Mon Dec 7, close after Wed Dec 9.
+17. **Deploy Maths Cycle 2 Classwork: Decimals (in class) — sits Tue Dec 8 (First Test is Wed Dec 9).**
+   KV `sy2627-std5-c2-classwork1-math`, 15 questions / 20 marks, all Worker-marked (no AI). MA 3.27 L1–L2. In-class = full anti-cheat
+   (90 s idle blur + focus/tab warnings). Answers + explanations show from **Thu Dec 10** (`REVEAL_FROM`). Masters: Curriculum folder
+   `Mathematics/Assessment/Cycle Two/classwork/Classwork Decimals/` (Dec 7 version: multiple-choice order changed so the keys are
+   Q4a D, Q8a B, Q11a C, Q12a B, Q15b A — only option order and key letters changed; originals in the masters' `_build/_before_2026-12-07/`).
+   (a) ✅ DONE Dec 7 — KV entry added as a NEW key (`"open": false`); the pasted value was checked byte-for-byte (SHA-256) against the
+   Dec 7 master file; live Worker `mode:'questions'` → `open:false`, no questions returned. From now on any change MERGES (KV rule).
+   (b) ✅ DONE Dec 7 — student page placed at `classwork/c2-classwork1/index.html` (checked: no answers, no DEV code, questions only from KV);
+   ADMIN + KV JSON + hand-off in the gitignored `classwork/c2-classwork1/_source/`. Hub: the July placeholder card "Prime Factor Trees Task"
+   (Wk 13, MA 4.39–4.40) used this URL — retitled "Classwork: Decimals", lit (no `soon`), 🔒 line, Wk 12, MA 3.27; added to the hub's
+   GATED PAGES comment. Re-add a Prime Factor Trees card under a new folder when that task is built. ⬜ Edwin commits + pushes
+   `standard5/math/classwork/c2-classwork1/index.html`, `standard5/math/index.html` and this file (the Cowork shell cannot run git on OneDrive).
+   (c) ✅ DONE Dec 7 — ADMIN `?dev=1` on the LIVE Worker (run at the site origin with the LMS save switched off, so no Sheet rows):
+   **Auto-Fill 20/20, Fill Wrong 0/20**; `8.8370` in Q1 and `4.18 km` in Q4b both right (20/20); `2.969` in Q1 wrong (19/20).
+   (d) Teacher Dashboard → 🔐 Open & Close Tests → open it Tue Dec 8 for the sitting, close it after.
 
 ---
 
