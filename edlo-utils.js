@@ -17,6 +17,10 @@
  *  twice, and keeps an unsent result on this device until it gets through:
  *    vcSubmitResult(payload, { onRetry }) · vcSendUnsent() · vcRecoverResult({...})
  *  See "GRADED RESULTS" at the bottom of this file.
+ *
+ *  IN-CLASS ASSESSMENTS also save the pupil's answers on the server while they
+ *  work (Dec 8, 2026): vcAnswerSync({ testId, attempt, storeKey, adopt }) — see
+ *  "ASSESSMENT ANSWERS SAVED ON THE SERVER" at the bottom of this file.
  * ═══════════════════════════════════════════════════════════════
  */
 
@@ -723,6 +727,295 @@ function vcLessonSync(opts) {
       var p = inFlight ? inFlight.then(go, go) : go();   /* wait for a save already on its way, then clear */
       /* If it is slow or fails, pendingClear stays set and the next opening sends the clear first. */
       return Promise.race([p, vcWait_(5000)]).then(function () {}, function () {});
+    }
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════════
+ *  ASSESSMENT ANSWERS SAVED ON THE SERVER AS PUPILS WORK  (Dec 8, 2026)
+ *
+ *  Why: Dec 8, Classwork: Decimals — a pupil's monitor failed, she moved to another
+ *  computer and her answers stayed behind: pages kept work in progress only in that
+ *  browser (localStorage), and the lab browsers also start fresh when closed.
+ *  Standing rule (Edwin): no in-class online assessment goes out without this.
+ *
+ *  Server: edlo-lms /draft-load · /draft-save · /draft-done (D1 table assessment_draft).
+ *  Request/response shape: backend/DRAFT-SAVE-SETUP.md.
+ *
+ *  What it does (the page's own browser save stays exactly as it was):
+ *   • sends the page's saved copy to the server 3 s after typing stops, at once when an
+ *     option is picked (radio / checkbox / dropdown), and when the page is closed;
+ *   • when the questions load, asks the server for this pupil's copy and keeps the NEWER
+ *     one — judged by the server's version number, never by a computer's clock;
+ *   • internet down → keeps working; a small "not saved yet" note shows and it retries
+ *     (2, 5, 10, 20, then every 30 s, and at once when the connection comes back);
+ *   • test closed, signed out, or server routes missing → stops quietly; the browser copy
+ *     carries on as before. Saving never touches marking or the result row.
+ *   • the pupil is the signed-in username only (checked by the server from the token).
+ *
+ *  Use (an in-class assessment page):
+ *    var SYNC = vcAnswerSync({ testId: TEST_ID, attempt: 'v2', storeKey: draftKey,
+ *                              adopt: function (text) { … write it as this page's draft … } });
+ *      → null when nobody is signed in (preview) — then the page works as before.
+ *      testId   the KV test id (the server checks the test is open before saving)
+ *      attempt  optional fresh-start tag (the page's draft version, e.g. 'v2')
+ *      storeKey the page's localStorage draft key, or a function returning it
+ *      adopt    optional: writes a server copy as the page's draft (default: stored as is)
+ *      fingerprint optional: (text) → what counts as "changed" — e.g. the answers without the
+ *               page's own save time; return '' for a blank paper (never sent). Default: the text.
+ *    SYNC.pull()    before the page puts its draft back → Promise of
+ *                   { source:'server'|'local', submitted? }. submitted:true = this pupil
+ *                   already submitted on some computer → show the "already done" screen.
+ *    SYNC.changed() after every browser save of the draft.
+ *    SYNC.discard() the pupil chose "Start fresh": the server copy is emptied too.
+ *    SYNC.done()    after a successful submit (marks received): deletes the server copy and
+ *                   refuses any later save for this pupil + test. Promise of { ok }.
+ *    SYNC.status()  { ready, stopped, dirty, rev, fails } — for tests and the teacher.
+ * ═══════════════════════════════════════════════════════════════ */
+var VC_ANS_DEBOUNCE_MS  = 3000;
+var VC_ANS_RETRY_MS     = [2000, 5000, 10000, 20000, 30000];
+var VC_ANS_TIMEOUT_MS   = 12000;
+var VC_ANS_PULL_WAIT_MS = 6000;
+
+function vcAnswerSync(opts) {
+  opts = opts || {};
+  var session = vcGetSession();
+  if (!session || !session.token || !opts.testId || !opts.storeKey) return null;
+
+  var testId = String(opts.testId), tag = opts.attempt ? String(opts.attempt) : '';
+  var token = session.token;
+  var ready = false, stopped = false, timer = 0, inFlight = false, again = false;
+  var fails = 0, conflicts = 0, urgentNext = false, changedSinceLoad = false, warned = false;
+  var note = null, noteTimer = 0;
+
+  function key() { return typeof opts.storeKey === 'function' ? String(opts.storeKey()) : String(opts.storeKey); }
+  function metaKey() { return key() + '::server'; }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function meta() { try { return JSON.parse(get(metaKey()) || 'null') || {}; } catch (e) { return {}; } }
+  function setMeta(m) { put(metaKey(), JSON.stringify(m)); }
+  /* Short fingerprint of a saved copy, so an unchanged copy (or a blank paper) is not sent. */
+  function fp(text) {
+    if (text === null || text === undefined || text === '') return '';
+    if (typeof opts.fingerprint === 'function') { try { return String(opts.fingerprint(text) || ''); } catch (e) {} }
+    return String(text);
+  }
+  function sig(text) {
+    var raw = fp(text);
+    var h = 0x811c9dc5;
+    for (var i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return raw.length + ':' + h.toString(16);
+  }
+  function body(extra) {
+    var b = { token: token, testId: testId };
+    if (tag) b.attempt = tag;
+    for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) b[k] = extra[k];
+    return b;
+  }
+  /* One request. text/plain = no CORS preflight, and keepalive works while the page closes.
+     Resolves the reply plus its status; rejects only when the network itself failed. */
+  function post(path, data, keepalive) {
+    var text = JSON.stringify(data);
+    var ctl = (typeof AbortController === 'function' && !keepalive) ? new AbortController() : null;
+    var t = ctl ? setTimeout(function () { ctl.abort(); }, VC_ANS_TIMEOUT_MS) : 0;
+    return fetch(VC_LMS_URL + path, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: text,
+      keepalive: !!keepalive && text.length < 60000, signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      if (t) clearTimeout(t);
+      return r.json().then(function (j) { j = j || {}; j.status = r.status; return j; },
+                           function () { return { ok: false, status: r.status }; });
+    }, function (e) { if (t) clearTimeout(t); throw e; });
+  }
+  /* Stop asking the server this visit: closed test, signed out, routes missing, bad request. */
+  function final(res) {
+    return !!res && (res.closed || res.submitted || res.auth || res.status === 400 || res.status === 404 ||
+                     res.status === 413 || res.status === 503);
+  }
+
+  /* ── the small note (bottom centre; below the screen-hidden overlay) ── */
+  function showNote(kind) {
+    if (typeof document === 'undefined' || !document.body) return;
+    clearTimeout(noteTimer);
+    if (!kind) { if (note) note.style.display = 'none'; return; }
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'vcAnswerSyncNote';
+      note.setAttribute('role', 'status');
+      note.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:120;max-width:92vw;'
+        + 'padding:8px 16px;border-radius:999px;font:700 .9rem/1.3 Nunito,system-ui,sans-serif;'
+        + 'box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center;pointer-events:none';
+      document.body.appendChild(note);
+    }
+    if (kind === 'waiting') {
+      note.style.background = '#fff4e5'; note.style.color = '#8a4b00'; note.style.border = '1.5px solid #f59f00';
+      note.textContent = '⏳ Not saved to the server yet — keep working, it will try again by itself.';
+      warned = true;
+    } else if (kind === 'auth') {
+      note.style.background = '#fff4e5'; note.style.color = '#8a4b00'; note.style.border = '1.5px solid #f59f00';
+      note.textContent = '⚠ Saved on this computer only — your sign-in ran out. Tell Mr. EdLo.';
+    } else {          /* 'saved' — only shown after a warning, then fades */
+      note.style.background = '#e6fcf5'; note.style.color = '#0b6e4f'; note.style.border = '1.5px solid #20c997';
+      note.textContent = '✓ Saved to the server.';
+      noteTimer = setTimeout(function () { if (note) note.style.display = 'none'; }, 2500);
+    }
+    note.style.display = 'block';
+  }
+
+  function schedule(ms) {
+    if (stopped || !ready) return;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { push(false); }, ms);
+  }
+  function retryLater() {
+    var d = VC_ANS_RETRY_MS[Math.min(fails, VC_ANS_RETRY_MS.length - 1)];
+    fails++;
+    showNote('waiting');
+    schedule(d);
+  }
+
+  function push(keepalive) {
+    timer = 0;
+    if (stopped || !ready) return;
+    if (inFlight) { again = true; return; }
+    var m = meta();
+    if (!m.dirty) return;
+    var text = get(key());
+    if (text === null) text = '';                 /* the page cleared its copy ("Start fresh") */
+    var s = sig(text);
+    inFlight = true;
+    post('/draft-save', body({ answers: text, baseRev: Number(m.rev) || 0 }), keepalive).then(function (res) {
+      inFlight = false;
+      if (res.ok) {
+        fails = 0; conflicts = 0;
+        var m2 = meta();
+        m2.rev = res.rev;
+        if (sig(get(key())) === s) { m2.dirty = false; m2.sig = s; }
+        setMeta(m2);
+        if (m2.dirty) schedule(0);
+        else if (warned) { warned = false; showNote('saved'); }
+      } else if (res.conflict) {
+        /* Another computer saved in between. The pupil is working HERE now, so this copy wins:
+           take the server's version number and send again (at most 3 times in a row). */
+        var m3 = meta(); m3.rev = res.rev; setMeta(m3);
+        conflicts++;
+        if (conflicts <= 3) schedule(0); else retryLater();
+      } else if (final(res)) {
+        stopped = true;
+        showNote(res.auth ? 'auth' : null);
+      } else {
+        retryLater();                              /* 5xx: server busy */
+      }
+      if (again && !stopped) { again = false; schedule(0); }
+    }, function () {
+      inFlight = false;
+      if (!keepalive) retryLater();                /* no internet / timed out */
+    });
+  }
+
+  /* Option picks are saved at once; typing waits until the pupil pauses. */
+  if (typeof document !== 'undefined') {
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && (t.type === 'radio' || t.type === 'checkbox' || t.tagName === 'SELECT')) urgentNext = true;
+    }, true);
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', function () { if (meta().dirty) { fails = 0; schedule(0); } });
+    window.addEventListener('pagehide', function () { if (!stopped && ready && !inFlight && meta().dirty) push(true); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden' && !stopped && ready && !inFlight && meta().dirty) push(true);
+    });
+  }
+
+  /* Take the server's copy as this computer's draft. */
+  function adopt(res) {
+    if (res.answers === '' || res.answers === null || res.answers === undefined) del(key());
+    else if (typeof opts.adopt === 'function') { try { opts.adopt(res.answers); } catch (e) { put(key(), res.answers); } }
+    else put(key(), res.answers);
+    setMeta({ rev: res.rev, dirty: false, sig: sig(get(key())) });
+  }
+
+  return {
+    pull: function () {
+      return new Promise(function (resolve) {
+        var finished = false;
+        function finish(r) {
+          if (finished) return;
+          finished = true; ready = true;
+          if (meta().dirty) schedule(0);           /* this computer has answers the server lacks */
+          resolve(r);
+        }
+        setTimeout(function () { finish({ source: 'local', timeout: true }); }, VC_ANS_PULL_WAIT_MS);
+        post('/draft-load', body({})).then(function (res) {
+          var local = get(key()), m = meta();
+          if (!res.ok) {
+            if (final(res)) { stopped = true; if (res.auth) showNote('auth'); }
+            finish({ source: 'local' }); return;
+          }
+          if (res.submitted) { stopped = true; finish({ source: 'local', submitted: true }); return; }
+          if (!res.found) {
+            /* Nothing on the server (or it was emptied). Answers on this computer go up. */
+            if (!finished) {
+              m.rev = res.rev || 0;
+              if (sig(local) !== sig('')) m.dirty = true;          /* real answers here → send them */
+              else { m.dirty = false; m.sig = sig(''); }           /* blank paper: nothing to send */
+              setMeta(m);
+            }
+            finish({ source: 'local' }); return;
+          }
+          /* Same version as the server: this computer's copy is the same or newer (dirty) — including a
+             "Start fresh" (copy removed, dirty) whose emptying save has not reached the server yet. */
+          var localIsCurrent = Number(m.rev) === Number(res.rev) && (local !== null || !!m.dirty);
+          if (localIsCurrent) { finish({ source: 'local' }); return; }   /* same, or newer here (dirty) */
+          if (!finished) { adopt(res); finish({ source: 'server' }); return; }
+          /* The server answered after the questions were already shown (slow internet). If the pupil
+             has not changed anything here yet, reload once so the newer copy from the server shows. */
+          if (!changedSinceLoad) {
+            var gk = 'vc-ans-reload::' + key(), last = 0;
+            try { last = Number(sessionStorage.getItem(gk)) || 0; } catch (e) {}
+            if (Date.now() - last > 30000) {
+              try { sessionStorage.setItem(gk, String(Date.now())); } catch (e) {}
+              adopt(res); location.reload();
+            }
+          }
+        }, function () { finish({ source: 'local' }); });   /* offline: carry on; saves retry later */
+      });
+    },
+    changed: function () {
+      var urgent = urgentNext; urgentNext = false;
+      if (stopped) return;
+      var m = meta();
+      if (!m.dirty && sig(get(key())) === m.sig) return;    /* nothing new */
+      m.dirty = true; setMeta(m);
+      changedSinceLoad = true;
+      if (ready && !inFlight && fails === 0) schedule(urgent ? 0 : VC_ANS_DEBOUNCE_MS);
+      else if (ready && inFlight) again = true;
+    },
+    discard: function () {
+      if (stopped) return;
+      var m = meta(); m.dirty = true; setMeta(m);
+      if (ready) push(true);
+    },
+    done: function () {
+      stopped = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      showNote(null);
+      function go(i) {
+        return post('/draft-done', body({})).then(function (r) {
+          if (r.ok || final(r)) { del(metaKey()); return { ok: !!r.ok }; }
+          throw new Error('server ' + r.status);
+        }).catch(function () {
+          if (i >= 3) return { ok: false };
+          return vcWait_(3000 * (i + 1)).then(function () { return go(i + 1); });
+        });
+      }
+      return go(0);
+    },
+    status: function () {
+      var m = meta();
+      return { ready: ready, stopped: stopped, dirty: !!m.dirty, rev: Number(m.rev) || 0, fails: fails };
     }
   };
 }

@@ -929,6 +929,15 @@ if (typeof vcRequireLogin === 'function') {
 /* Device lock + autosave are keyed to the SIGNED-IN STUDENT, so a second student on the same
    computer gets a clean paper and nobody needs a reset code. */
 function quizKey(){ return QUIZ_KEY + (LMS && LMS.username ? '::' + LMS.username : '::guest'); }
+/* ANSWERS SAVED ON THE SERVER as the pupil works (Dec 8, 2026 — vcAnswerSync in /edlo-utils.js).
+   The browser copy (DRAFT) stays; this sends it to the class server too, so a pupil who changes
+   computers, or sits at a lab computer that was reset, gets the answers back. Set up in loadQuestions(). */
+let ANSWER_SYNC = null;
+function adoptServerDraft(text){ const d=JSON.parse(text); d.t=Date.now(); localStorage.setItem(draftKey(), JSON.stringify(d)); }
+/* What counts as a change: the answers only (not the save time); '' for a blank paper, which is never sent. */
+function draftFingerprint(text){ const d=JSON.parse(text)||{}, a=d.a||{};
+  const any=Object.keys(a).some(k=>Array.isArray(a[k])?a[k].some(x=>x!=null&&x!==''):(a[k]!=null&&a[k]!==''));
+  return any ? JSON.stringify(a) : ''; }
 let ITEMS = [];   /* filled from the Worker gate (mode:'questions') — see SECURE TEST GATE */
 let QNUMS = [];   /* progress counts QUESTIONS (10), not parts */
 
@@ -1081,6 +1090,7 @@ async function gradeSubmit(passkey){
   if(!data.ok){ console.error('grade error',data); gradeUnreachable(passkey); return; }
   retryPasskey=null;
   clearDraft();
+  if(ANSWER_SYNC) ANSWER_SYNC.done();   /* marked: the server copy is deleted and no more saves are taken */
   renderResults(data, answers);
 }
 
@@ -1165,6 +1175,7 @@ function saveDraft(){
   try{ const nm=document.getElementById('studentName');
     const a=collectAnswers(), r=rawAnswers(); Object.keys(r).forEach(k=>{ a[k]=r[k]; });
     localStorage.setItem(draftKey(), JSON.stringify({t:Date.now(), name:nm?nm.value:'', a})); }catch(e){}
+  if(ANSWER_SYNC) ANSWER_SYNC.changed();
 }
 function clearDraft(){ draftReady=false; try{ localStorage.removeItem(draftKey()); }catch(e){} }
 function restoreDraft(){
@@ -1201,7 +1212,7 @@ function showDraftBanner(n, who){
   const btn=document.createElement('button');
   btn.type='button'; btn.textContent='Not you? Start fresh';
   btn.style.cssText='min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;';
-  btn.onclick=()=>{ clearDraft(); location.reload(); };
+  btn.onclick=()=>{ clearDraft(); if(ANSWER_SYNC) ANSWER_SYNC.discard(); location.reload(); };
   b.appendChild(t); b.appendChild(btn);
   box.insertBefore(b, box.firstChild);
 }
@@ -1391,6 +1402,11 @@ function showAccountLock(row){
   try{ if(row.score!=null && row.max_score!=null) msg+=' Your score: '+row.score+'/'+row.max_score+'.'; }catch(e){}
   gateShow('✅','You already did this', msg, true);
 }
+/* The server says this pupil already submitted (marks received) — maybe on another computer whose
+   result has not reached the record book yet. Never a second sitting. */
+function showServerSubmittedLock(){
+  gateShow('✅','You already did this','You have already submitted this classwork. If you did it on another computer, your result is kept there: sign in on that computer and open this page so it can send your result, or tell Mr. EdLo.', true);
+}
 function lmsFillIdentity(){
   const nm=document.getElementById('studentName'), who=document.getElementById('lmsWho');
   if(LMS){
@@ -1460,6 +1476,10 @@ async function loadQuestions(){
   if(data.ok && data.open && data.questions && data.questions.html){
     const prior=await alreadySubmittedOnAccount();   /* blocks a second sitting from ANY device */
     if(prior){ showAccountLock(prior); return; }
+    if(LMS && typeof vcAnswerSync==='function'){
+      ANSWER_SYNC=vcAnswerSync({ testId:TEST_ID, attempt:'v2', storeKey:draftKey, adopt:adoptServerDraft, fingerprint:draftFingerprint });
+      if(ANSWER_SYNC){ const p=await ANSWER_SYNC.pull();   /* newer copy (server or this computer) becomes the draft */
+        if(p && p.submitted){ showServerSubmittedLock(); return; } } }
     installQuestions(data.questions); return; }
   if(typeof DEV_QUESTIONS!=='undefined' && new URLSearchParams(location.search).get('dev')==='1'){
     installQuestions(DEV_QUESTIONS, '🛠️ DEV: this entry is CLOSED (or not in KV yet) — showing the local copy. Students see the "not open yet" panel.'); return; }
