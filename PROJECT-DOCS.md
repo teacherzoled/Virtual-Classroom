@@ -30,6 +30,9 @@ answers stayed behind (pages saved work in progress only in that browser; lab br
 small edits per page, listed in the Math project's `Assessment/SERVER_SAVE_PAGE_SIDE_2026-12-08.md`. Until a page has
 them AND the 6 acceptance tests in `SERVER_SAVE_REQUEST_2026-12-08.md` have passed live, in-class online assessments
 stay on paper. Homework is not covered by this rule.
+Every page that uses `vcAnswerSync` loads the shared script WITH A VERSION TAG —
+`<script src="/edlo-utils.js?v=2026-12-08">` — and the date changes whenever `edlo-utils.js` changes in a way the page
+needs (Dec 8 live test: a browser still held the pre-push copy for up to 10 min, so saving was silently off).
 Every in-class page also: blurs each question once answered, and has its OWN PDF download name (Dec 8: pages cloned from
 Problem Set 1 kept `ProblemSet1_BigNumbers_Rounding_…` and lost the blur trigger — check both on every clone).
 
@@ -103,7 +106,14 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   compared on the answers only); "Start fresh" could be undone if the page reloaded before the emptying save landed.
   Known edge (accepted): computer A offline with unsent answers, pupil moves to B, A comes back later → A sends its
   older copy once; B's next change puts B's back. Marking always uses what is on the pupil's screen.
-- **NEXT:** (1) Edwin pushes `edlo-utils.js` + the Classwork: Decimals page. (2) Live acceptance test with
+- **Live test, Dec 8 (Classwork: Decimals opened by Edwin):** pushed `9e5048a`. Test 1 part A in the built-in
+  browser as test.student: 5 answers typed, D1 row `test.student` / `sy2627-std5-c2-classwork1-math#v2` rev 2 with
+  exactly those 5. Found: the browser still held the OLD `/edlo-utils.js` (cached up to 10 min), so `vcAnswerSync`
+  was missing and saving silently off until refreshed → fixed: page loads `/edlo-utils.js?v=2026-12-08` (rule above).
+- **NEXT:** (1) Edwin pushes the version-tag fix, then finishes the live acceptance tests (B, lab reset, Wi-Fi off,
+  submit, close) and cleans up: test.student's Sheet row for this classwork + the D1 row
+  (`DELETE FROM assessment_draft WHERE username = 'test.student';`), then closes the classwork.
+  Old item (1) was: Edwin pushes `edlo-utils.js` + the Classwork: Decimals page (done `9e5048a`). (2) Live acceptance test with
   test.student — needs a GATED test that is OPEN (saves are refused on a closed test). Classwork: Decimals is already
   sat; opening it for 10 minutes makes it open to everyone. Decide with Edwin: a short window, or a test-only KV copy.
   (3) Teacher view of saved-answer counts per pupil (nice to have, later).
