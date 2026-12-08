@@ -2,7 +2,7 @@
 **Teacher:** Edwin (Mr. EdLo)  
 **School:** Howard Smith Nazarene School, Belize  
 **Classes:** Standard 5 & Standard 6  
-**Last updated:** December 7, 2026 — Maths **Cycle 2 Problem Set 2** (Integers and Decimals, 28 marks) placed at `standard5/math/homework/c2-set2/` + 🔒 hub card after Problem Set 1, KV added (open item 16) · November 30, 2026 — CS **Course E Lesson 8: Environment and Players** + hub card, committed and pushed Nov 30 (`af0354e`), LIVE, URL-checked (see the Nov 30 entry) · November 12, 2026 — Maths **Cycle 2 Problem Set 1** (Patterns, Progressions & Mental Calculation, 40 marks) placed at `standard5/math/homework/c2-set1/` + hub card lit with 🔒 (open item 15) · November 7, 2026 — CS **Course E Lesson 7: Variables as Score** + hub card, committed and pushed (`1de5b14`), LIVE, URL-checked by Edwin Nov 7 (see the Nov 7 entry) · November 6, 2026 (late) — **Computer Club LIVE** for Standards 4–6 (`/computer-club/` + homepage card + separate `computer-club-records` Worker and `Computer Club Records` Sheet; PRs #1–#6 merged; next: Week 2, then the Cadet/Pilot/Commander rank system — see the Nov 6 Take-off entry and the 💻 Computer Club section) · November 2, 2026 — CS **Course E Lesson 6: Game Design** built + hub card, **committed and pushed Nov 2, URL-checked, students have done it** (see the Nov 2 entry) · CS lesson progress saved to the student's account is **LIVE** (Cloudflare D1 + edlo-lms Worker; CS Lessons 3–5; tested by Edwin with test.student; branch `cs-progress-d1` merged into `main`) — see the Oct 24 entry · October 25, 2026 — Science **C1 Unit Test 2** page brought up to every standing rule (rebuilt from the Unit Test 1 page: resilience + save helper, readable layout, full anti-cheat) + photo figures for Q3 and Q11 via KV (sitting Wed Oct 28; KV pasted + checked live Oct 25) · Oct 24: Maths **Cycle 1 Math Test (Unit Test 2)** placed at `standard5/math/tests/c1-unit2/` + hub card lit (gated; KV `sy2627-std5-c1-unit2-math` pasted and dev-checked by Edwin (Oct 25), sitting Fri Oct 30 — only opening it on the day is left (open item 13); committed and pushed Oct 24) · Oct 21: CS **teacher preview** (`?preview` + teacher code opens every part of CS Lessons 3–5, sends nothing) · CS **Course E Lesson 5: Mini-Project: Career Journeys** built by the scheduled task + hub card, **committed and pushed (`ec682d5`), LIVE** · Oct 11: Maths Problem Set 2 kept on paper (no online build; Problem Set 3 goes online) · **Standard 6 is ON HALT** (home-page card shows 🔧 On Maintenance, front door only — see the entry below) · **everything through CS Course E Lesson 5 is committed, pushed and LIVE** (`ec682d5`). Latest: CS **Lesson 4: Hello World** (Saturday scheduled task) + hub card · CS Lesson 3 help layer (Struggling? card, helper badge, raise hand) + class checkpoint before Code.org · CS Lesson 3 tap-to-answer reflections + fun layer · Part 5 exempt from the part locks · CS Lesson 3 site sign-in (beans 🌱 for the team + every quiz attempt to the Sheet) · Std 5 **Computer Science hub** + **Lesson 3: Swimming Fish** + Std 5 hub's CS card lit · Oct 3: Maths C1 Unit Test 1 at `standard5/math/tests/c1-unit1/` + hub card (gated; KV `sy2627-std5-c1-unit1-math` still to paste — open item 12) · answer-blur fix (a clicked option fades at once) + SVG labels left as drawn · Science C1 Unit Test 1 up to the readable-layout and anti-cheat rules (Science project) · earlier Oct 3: readable layout + full anti-cheat as STANDING RULES, shared save helper + Apps Script duplicate guard, KV merge rule · earlier: Oct 1 (Maths login + account lock + Sheet logging), Sept 29–30 (Teacher test switch), Sept 25 (Maths wk 5 online)
+**Last updated:** December 8, 2026 — **Server-side saving of pupils' answers: Worker side LIVE** (`edlo-lms` routes `/draft-load` · `/draft-save` · `/draft-done`, D1 table `assessment_draft`, KV binding `ANSWER_KEYS`; page side NOT built yet — see the Dec 8 Take-off entry) · Maths **C2 Problem Set 2** PDF name fixed (`ProblemSet2_Integers_Decimals_<name>.pdf`) + **Classwork: Decimals** record copy (blur after answering now triggers, `Classwork_Decimals_<name>.pdf`) placed — Edwin commits + pushes · December 7, 2026 — Maths **Cycle 2 Problem Set 2** (Integers and Decimals, 28 marks) placed at `standard5/math/homework/c2-set2/` + 🔒 hub card after Problem Set 1, KV added (open item 16) · November 30, 2026 — CS **Course E Lesson 8: Environment and Players** + hub card, committed and pushed Nov 30 (`af0354e`), LIVE, URL-checked (see the Nov 30 entry) · November 12, 2026 — Maths **Cycle 2 Problem Set 1** (Patterns, Progressions & Mental Calculation, 40 marks) placed at `standard5/math/homework/c2-set1/` + hub card lit with 🔒 (open item 15) · November 7, 2026 — CS **Course E Lesson 7: Variables as Score** + hub card, committed and pushed (`1de5b14`), LIVE, URL-checked by Edwin Nov 7 (see the Nov 7 entry) · November 6, 2026 (late) — **Computer Club LIVE** for Standards 4–6 (`/computer-club/` + homepage card + separate `computer-club-records` Worker and `Computer Club Records` Sheet; PRs #1–#6 merged; next: Week 2, then the Cadet/Pilot/Commander rank system — see the Nov 6 Take-off entry and the 💻 Computer Club section) · November 2, 2026 — CS **Course E Lesson 6: Game Design** built + hub card, **committed and pushed Nov 2, URL-checked, students have done it** (see the Nov 2 entry) · CS lesson progress saved to the student's account is **LIVE** (Cloudflare D1 + edlo-lms Worker; CS Lessons 3–5; tested by Edwin with test.student; branch `cs-progress-d1` merged into `main`) — see the Oct 24 entry · October 25, 2026 — Science **C1 Unit Test 2** page brought up to every standing rule (rebuilt from the Unit Test 1 page: resilience + save helper, readable layout, full anti-cheat) + photo figures for Q3 and Q11 via KV (sitting Wed Oct 28; KV pasted + checked live Oct 25) · Oct 24: Maths **Cycle 1 Math Test (Unit Test 2)** placed at `standard5/math/tests/c1-unit2/` + hub card lit (gated; KV `sy2627-std5-c1-unit2-math` pasted and dev-checked by Edwin (Oct 25), sitting Fri Oct 30 — only opening it on the day is left (open item 13); committed and pushed Oct 24) · Oct 21: CS **teacher preview** (`?preview` + teacher code opens every part of CS Lessons 3–5, sends nothing) · CS **Course E Lesson 5: Mini-Project: Career Journeys** built by the scheduled task + hub card, **committed and pushed (`ec682d5`), LIVE** · Oct 11: Maths Problem Set 2 kept on paper (no online build; Problem Set 3 goes online) · **Standard 6 is ON HALT** (home-page card shows 🔧 On Maintenance, front door only — see the entry below) · **everything through CS Course E Lesson 5 is committed, pushed and LIVE** (`ec682d5`). Latest: CS **Lesson 4: Hello World** (Saturday scheduled task) + hub card · CS Lesson 3 help layer (Struggling? card, helper badge, raise hand) + class checkpoint before Code.org · CS Lesson 3 tap-to-answer reflections + fun layer · Part 5 exempt from the part locks · CS Lesson 3 site sign-in (beans 🌱 for the team + every quiz attempt to the Sheet) · Std 5 **Computer Science hub** + **Lesson 3: Swimming Fish** + Std 5 hub's CS card lit · Oct 3: Maths C1 Unit Test 1 at `standard5/math/tests/c1-unit1/` + hub card (gated; KV `sy2627-std5-c1-unit1-math` still to paste — open item 12) · answer-blur fix (a clicked option fades at once) + SVG labels left as drawn · Science C1 Unit Test 1 up to the readable-layout and anti-cheat rules (Science project) · earlier Oct 3: readable layout + full anti-cheat as STANDING RULES, shared save helper + Apps Script duplicate guard, KV merge rule · earlier: Oct 1 (Maths login + account lock + Sheet logging), Sept 29–30 (Teacher test switch), Sept 25 (Maths wk 5 online)
 
 ---
 
@@ -17,6 +17,20 @@ permanent rule set by Edwin. Before wrapping up any chat:
 4. Remind Edwin to `git add -A → commit → push` so the updated docs reach GitHub.
 
 If the docs are not updated, the task is **not** finished.
+
+---
+
+## 📌 STANDING RULE — no in-class online assessment without server-side saving (Edwin, Dec 8, 2026)
+
+**No in-class online assessment (quiz, classwork, test) goes out unless the page saves each pupil's answers to the
+server while they work.** Why: Dec 8, Classwork: Decimals — a pupil's monitor failed, she moved computers and her
+answers stayed behind (pages saved work in progress only in that browser; lab browsers also start fresh). Server side:
+`edlo-lms` `/draft-load` · `/draft-save` · `/draft-done` (D1 `assessment_draft`), LIVE Dec 8 — see
+`backend/DRAFT-SAVE-SETUP.md` for the request/response shape. Page side: shared helper in `/edlo-utils.js` — **not built
+yet** (next session). Until it is built and passes the 6 acceptance tests in the Math project's
+`SERVER_SAVE_REQUEST_2026-12-08.md`, in-class online assessments stay on paper. Homework is not covered by this rule.
+Every in-class page also: blurs each question once answered, and has its OWN PDF download name (Dec 8: pages cloned from
+Problem Set 1 kept `ProblemSet1_BigNumbers_Rounding_…` and lost the blur trigger — check both on every clone).
 
 ---
 
@@ -48,6 +62,31 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
 ---
 
 ## ▶️ Take-off Point — Next Session (as of October 10, 2026)
+
+**Dec 8 — Std 5 online fixes + server-side saving (Worker side LIVE, page side next).**
+- **Pages (placed locally, Edwin commits + pushes):** `standard5/math/homework/c2-set2/` — PDF now
+  `ProblemSet2_Integers_Decimals_<name>.pdf` (identical to the Math project's fixed STUDENT file; KV unchanged; due Wed Dec 9).
+  `standard5/math/classwork/c2-classwork1/` — the Math project's record copy: blur-after-answering trigger (`updateFade()`),
+  typing in a blurred box un-blurs it, results un-blurred, PDF `Classwork_Decimals_<name>.pdf`. Integer Operations Quiz has
+  no page on the site (hub card → `classwork/c1-classwork3/`, "soon"), so nothing to redeploy.
+  Still wrong, not fixed (past due): `homework/c2-set1/` PDF name is `ProblemSet1_BigNumbers_Rounding_…`.
+- **Server-side saving, Worker side — LIVE Dec 8** (Claude in the built-in browser, Edwin signed in + pasted the code):
+  live code checked identical to the mirror first · D1 table `assessment_draft` created (7 columns checked) · KV binding
+  `ANSWER_KEYS` → `EDLO_ANSWER_KEYS` added to `edlo-lms` · new code deployed, live code = tested file byte for byte
+  (SHA-256 `9a7571a9…`) · live checks from edlovirtualclassroom.com: ping ok, the 3 new routes 401 without/with a forged
+  sign-in (not 503 → table, secret and binding all present), bad JSON 400, `/load-state` + `/lesson-locks` unchanged.
+  Tested locally first: `backend/test-draft-routes.mjs` (Miniflare D1 + KV) 49/49. Spec + shape: `backend/DRAFT-SAVE-SETUP.md`.
+  Decisions: D1 not KV (KV free = ~1,000 writes/day; one sitting ≈ 52 × 20 ≈ 1,000) and not the results Sheet (52 saving at
+  once would keep hitting the script lock) · "newer" = server version number (`rev`), never a computer's clock · the Worker
+  reads only each test's `open`/`schedule` (KV cache ≥ 60 s → closing stops saves within ~1.5 min) · works only for GATED
+  tests · optional `attempt` tag for a fresh-start re-sit · teacher view (saved-answer counts per pupil) left for later.
+- **NEXT SESSION — page side (plan approved Dec 8, steps 2–3):** (2) shared helper in `/edlo-utils.js`: save 3 s after
+  typing stops / at once on a pick, retry when the internet drops, send on page close, load on start and keep the newer
+  copy (existing "Welcome back" banner), small "not saved yet" note, `/draft-done` only after a CONFIRMED submit, browser
+  copy kept as fallback. (3) wire it into Classwork: Decimals on a test copy and run the 6 acceptance tests in a headless
+  browser (two browsers = computers A and B; Auto-Fill 20/20, Fill Wrong 0/20 unchanged). Then Edwin runs the 6 tests
+  live with test.student, and Claude sends the Math project the function names + response shape for its build script
+  (`Cycle Two/classwork/Classwork Decimals/_build/build_c2_online_wk11.py`).
 
 **Nov 6 — Computer Club (Standards 4–6) is LIVE.** Set up end-to-end with Edwin the same evening (Sheet, Apps Script
 Version 2, Worker `computer-club-records`, 15 students + Test S. + 10 spares, PIN member cards made). Merged PRs #1–#6:
@@ -1531,7 +1570,7 @@ Student Browser
 | Apps Script | `VC-LMS Backend` — attached to the Sheet (Extensions → Apps Script) |
 | Cloudflare Worker | `edlo-lms` → https://edlo-lms.smartstandardsix.workers.dev |
 | Health check | `…workers.dev/?action=ping` → `{"ok":true,"message":"LMS backend is alive"}` |
-| D1 database | `edlo-lms-db` (Cloudflare → Storage & databases → D1), bound to `edlo-lms` as `DB` — table `lesson_state`: lesson progress per student (Oct 24, 2026) |
+| D1 database | `edlo-lms-db` (Cloudflare → Storage & databases → D1), bound to `edlo-lms` as `DB` — table `lesson_state`: lesson progress per student (Oct 24, 2026) · table `assessment_draft`: in-class assessment answers saved while pupils work (Dec 8, 2026) |
 | Shared JS | `/edlo-utils.js` (repo root) |
 | Login page | `/login/index.html` (root — serves both grades, grade-neutral footer) |
 
@@ -1544,6 +1583,7 @@ Student Browser
 | `APPS_SCRIPT_KEY` | Cloudflare Worker `edlo-lms` → Settings → Variables and Secrets |
 | `SESSION_SECRET` (copy) | Cloudflare Worker `edlo-lms` → Settings → Variables and Secrets — EXACT copy of the Apps Script one; the Worker checks tokens for `/load-state` + `/save-state` (Oct 24, 2026). If the Apps Script one ever changes, change this too |
 | D1 binding `DB` | Cloudflare Worker `edlo-lms` → Settings → Bindings → D1 database `edlo-lms-db` (table `lesson_state`) — not a secret |
+| KV binding `ANSWER_KEYS` | Cloudflare Worker `edlo-lms` → Settings → Bindings → KV namespace `EDLO_ANSWER_KEYS` (the same one `edlo-gemini` uses) — read ONLY for each test's `open` / `schedule` by `/draft-save` (Dec 8, 2026) — not a secret |
 
 ### Sessions
 - Login lasts **30 days** per device (`SESSION_DAYS` in the Apps Script)

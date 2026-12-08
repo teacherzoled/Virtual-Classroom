@@ -322,6 +322,7 @@ h1 { font-family:'Fredoka One',cursive; font-size:clamp(1.9rem,5vw,3.1rem); line
 .question.answered-fade { opacity:0.18; filter:blur(2.5px); transition:opacity .5s ease, filter .5s ease; }
 .question.answered-fade:hover { opacity:1; filter:blur(0px); transition:opacity .2s ease, filter .2s ease; }
 .test-locked .question.answered-fade, .test-locked .question.answered-fade:hover { opacity:1 !important; filter:blur(0px) !important; }
+.question.answered-fade:has(input[type=text]:focus,textarea:focus,select:focus){opacity:1;filter:blur(0px);}   /* typing in a blurred box shows it */
 .q-label { display:flex; align-items:flex-start; gap:.6rem; margin-bottom:.85rem; font-size:.95rem; font-weight:700; line-height:1.5; }
 .q-num { font-family:'Fredoka One',cursive; font-size:1.05rem; color:var(--top-badge-bg); flex-shrink:0; min-width:1.5rem; }
 .q-pts { margin-left:auto; font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--section-lbl); white-space:nowrap; padding-left:.8rem; padding-top:3px; }
@@ -958,7 +959,9 @@ function isAnswered(it){
   if(it.type==='match') return it.parts.every((p,i)=>{ const el=document.getElementById(it.id+'_'+i); return !!(el&&el.value.trim()); });
   const el=fibEl(it); return !!(el&&el.value.trim().length); }
 function qnAnswered(qn){ return ITEMS.filter(it=>it.qn===qn).every(isAnswered); }
-function updateProgress(){ saveDraft(); const done=QNUMS.filter(qnAnswered).length; const pct=Math.round(done/QNUMS.length*100);
+function updateFade(){ if(testSubmitted) return; document.querySelectorAll('.question[data-qn]').forEach(el=>{ const qn=el.dataset.qn;
+  if(qnAnswered(qn)) setTimeout(()=>{ if(!testSubmitted && qnAnswered(qn)) el.classList.add('answered-fade'); },800); else el.classList.remove('answered-fade'); }); }
+function updateProgress(){ saveDraft(); updateFade(); const done=QNUMS.filter(qnAnswered).length; const pct=Math.round(done/QNUMS.length*100);
   document.getElementById('qProgressCount').textContent=done+' / '+QNUMS.length;
   const fill=document.getElementById('qProgressFill'); fill.style.width=pct+'%'; fill.classList.toggle('done',done===QNUMS.length);
   const btn=document.getElementById('submitBtn'), hint=document.getElementById('submitHint'); const ready=done===QNUMS.length;
@@ -1085,6 +1088,7 @@ async function gradeSubmit(passkey){
 function renderResults(data, answers){
   mkCloseAll();
   testSubmitted=true; blurActive=false; document.getElementById('blurOverlay').classList.remove('show');
+  document.querySelectorAll('.answered-fade').forEach(e=>e.classList.remove('answered-fade'));   /* results show unblurred */
   const results=data.results||{};
   const raw=rawAnswers();
   const name=document.getElementById('studentName').value||'Student';
@@ -1281,7 +1285,7 @@ function downloadPDF(){
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(255,255,255);
     doc.text(pdfText('edlovirtualclassroom.com  ·  Standard 5 Mathematics · Cycle 2 Classwork: Decimals  ·  Page '+p+' of '+pc),pageW/2,294.5,{align:'center'}); }
   const safe=(d.name||'Student').replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'');
-  doc.save('ProblemSet1_BigNumbers_Rounding_'+safe+'.pdf');
+  doc.save('Classwork_Decimals_'+safe+'.pdf');
 }
 
 

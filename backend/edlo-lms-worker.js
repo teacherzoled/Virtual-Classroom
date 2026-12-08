@@ -7,6 +7,8 @@
  *           GET or POST /lesson-locks   (PUBLIC — read released weeks, no auth)
  *           POST /set-lesson-locks      (teacher_code required)
  *           POST /load-state · POST /save-state   (lesson progress — D1, NOT Apps Script)
+ *           POST /draft-load · POST /draft-save · POST /draft-done
+ *                                (assessment answers saved while pupils work — D1, NOT Apps Script)
  *           GET  /?action=ping   (health check)
  *
  *  ⚠️ LOCAL MASTER COPY — mirrors the code deployed in the "edlo-lms"
@@ -34,6 +36,16 @@
  *      CREATE TABLE IF NOT EXISTS lesson_state (username TEXT NOT NULL, lesson_key TEXT NOT NULL, state TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1, updated_at INTEGER NOT NULL, PRIMARY KEY (username, lesson_key));
  *  Without DB or SESSION_SECRET those two routes answer 503 and every lesson
  *  page simply keeps working from the browser copy, as before.
+ *
+ *  Dec 8, 2026: assessment answers saved on the server while pupils work
+ *  (/draft-load, /draft-save, /draft-done). Same D1 database + same SESSION_SECRET, plus:
+ *    table assessment_draft (one line, run once in the edlo-lms-db Console):
+ *      CREATE TABLE IF NOT EXISTS assessment_draft (username TEXT NOT NULL, draft_key TEXT NOT NULL, test_id TEXT NOT NULL, answers TEXT, rev INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL, submitted_at INTEGER, PRIMARY KEY (username, draft_key));
+ *    KV binding, variable name ANSWER_KEYS → the SAME KV namespace edlo-gemini uses.
+ *      Read ONLY to see whether a test is open (open / schedule fields). Questions and
+ *      answers in the entry are never read out or sent anywhere by this Worker.
+ *  Without the table or ANSWER_KEYS these routes answer 503 and the pages keep
+ *  their browser copy, exactly as before.
  * ═══════════════════════════════════════════════════════════════
  */
 
@@ -84,6 +96,16 @@ export default {
       } catch (err) {
         // e.g. the D1 table was never created — answer with CORS so the page stops asking
         return json({ ok: false, error: 'Progress storage error: ' + err.message }, cors, 503);
+      }
+    }
+
+    // Assessment answers saved while pupils work (D1) — answered here, never forwarded to Apps Script
+    if (request.method === 'POST' && DRAFT_ROUTES.includes(url.pathname)) {
+      try {
+        return await handleDraft(url.pathname, request, env, cors);
+      } catch (err) {
+        // e.g. the assessment_draft table was never created — answer with CORS so the page keeps its browser copy
+        return json({ ok: false, error: 'Answer storage error: ' + err.message }, cors, 503);
       }
     }
 
@@ -185,6 +207,142 @@ function parseStored(text) {
   } catch {
     return { s: null, b: {}, t: 0 };
   }
+}
+
+// ─────────────────────────────────────────────
+// ASSESSMENT ANSWERS SAVED WHILE PUPILS WORK (Dec 8, 2026)
+//   Why: a pupil whose computer failed moved seats and her answers stayed behind —
+//   the pages kept work in progress only in that browser, and lab browsers start fresh.
+//
+//   /draft-load { token, testId, attempt? }
+//       → { ok, found:false, rev }                              nothing saved (or older than 7 days)
+//       → { ok, found:false, submitted:true, rev }              this pupil already submitted
+//       → { ok, found:true, rev, answers, savedAt }             answers = the page's own JSON text
+//   /draft-save { token, testId, attempt?, answers (string), baseRev }
+//       → { ok, rev, savedAt }
+//       → 403 { ok:false, closed:true }        test is closed (teacher switch / schedule)
+//       → 409 { ok:false, submitted:true }     this pupil already submitted — save refused
+//       → 409 { ok:false, conflict:true, rev } another computer saved first: load, decide, resend
+//   /draft-done { token, testId, attempt? }    after a CONFIRMED submit: answers deleted,
+//       → { ok, rev }                          further saves for this pupil + test refused
+//   Every route: 401 { ok:false, auth:true } bad/expired sign-in · 503 not set up yet.
+//
+//   • The pupil is ONLY the username inside the signed token — never a name the page sends,
+//     so one pupil can never read or overwrite another's answers.
+//   • "Newer" is decided by the version number (rev), never by a computer's clock.
+//   • attempt = optional fresh-start tag (e.g. "v2"), so a re-sit starts clean.
+//   • Open/closed is read from the test's ANSWER_KEYS entry (open / schedule only),
+//     cached up to ~80 s (KV's shortest cache is 60 s), so closing a test stops saves within
+//     about a minute and a half.
+//   • Saves older than 7 days are ignored and cleaned up now and then.
+// ─────────────────────────────────────────────
+const DRAFT_ROUTES = ['/draft-load', '/draft-save', '/draft-done'];
+const DRAFT_MAX_BYTES = 60000;
+const DRAFT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const TEST_ID_RE = /^[A-Za-z0-9._:-]{1,100}$/;
+const ATTEMPT_RE = /^[A-Za-z0-9-]{1,20}$/;
+const OPEN_CACHE_MS = 20000;
+const openCache = new Map();          // testId → { open, at }  (per Worker instance)
+
+async function handleDraft(path, request, env, cors) {
+  if (!env.DB || !env.SESSION_SECRET || !env.ANSWER_KEYS) {
+    return json({ ok: false, error: 'Answer storage is not set up yet' }, cors, 503);
+  }
+  let body;
+  try {
+    body = JSON.parse(await request.text());      // pages send text/plain (no CORS preflight)
+  } catch {
+    return json({ ok: false, error: 'Invalid JSON body' }, cors, 400);
+  }
+  const who = await verifyToken(body && body.token, env.SESSION_SECRET);
+  if (!who.ok) return json({ ok: false, auth: true, error: who.error }, cors, 401);
+
+  const testId = String((body && body.testId) || '');
+  if (!TEST_ID_RE.test(testId)) return json({ ok: false, error: 'Bad test id' }, cors, 400);
+  const attempt = (body.attempt === undefined || body.attempt === null || body.attempt === '') ? '' : String(body.attempt);
+  if (attempt && !ATTEMPT_RE.test(attempt)) return json({ ok: false, error: 'Bad attempt tag' }, cors, 400);
+  const draftKey = attempt ? testId + '#' + attempt : testId;
+  const user = who.username;
+  const now = Date.now();
+
+  let row = await env.DB.prepare(
+    'SELECT answers, rev, updated_at, submitted_at FROM assessment_draft WHERE username = ?1 AND draft_key = ?2'
+  ).bind(user, draftKey).first();
+  if (row && now - Number(row.updated_at) >= DRAFT_MAX_AGE_MS) {
+    // Too old to trust: throw it away and carry on as if nothing was saved.
+    await env.DB.prepare('DELETE FROM assessment_draft WHERE username = ?1 AND draft_key = ?2 AND updated_at = ?3')
+      .bind(user, draftKey, row.updated_at).run();
+    row = null;
+  }
+
+  if (path === '/draft-load') {
+    if (!row) return json({ ok: true, found: false, rev: 0 }, cors);
+    if (row.submitted_at) return json({ ok: true, found: false, submitted: true, rev: row.rev }, cors);
+    if (row.answers === null) return json({ ok: true, found: false, rev: row.rev }, cors);
+    return json({ ok: true, found: true, rev: row.rev, answers: row.answers, savedAt: Number(row.updated_at) }, cors);
+  }
+
+  if (path === '/draft-done') {
+    // Called only after the result is CONFIRMED saved. Allowed even after the test closes.
+    const done = await env.DB.prepare(
+      'INSERT INTO assessment_draft (username, draft_key, test_id, answers, rev, updated_at, submitted_at) VALUES (?1, ?2, ?3, NULL, 1, ?4, ?4) ' +
+      'ON CONFLICT (username, draft_key) DO UPDATE SET answers = NULL, rev = assessment_draft.rev + 1, updated_at = excluded.updated_at, ' +
+      'submitted_at = COALESCE(assessment_draft.submitted_at, excluded.submitted_at) RETURNING rev'
+    ).bind(user, draftKey, testId, now).first();
+    return json({ ok: true, rev: done ? done.rev : 0 }, cors);
+  }
+
+  // /draft-save
+  const answers = body.answers;
+  if (typeof answers !== 'string') return json({ ok: false, error: 'Bad answers' }, cors, 400);
+  if (answers.length > DRAFT_MAX_BYTES) return json({ ok: false, error: 'Saved answers are too large' }, cors, 413);
+  if (row && row.submitted_at) return json({ ok: false, submitted: true, rev: row.rev }, cors, 409);
+  if (!(await isTestOpen(env, testId, now))) return json({ ok: false, closed: true }, cors, 403);
+
+  const base = Number(body.baseRev) || 0;
+  // One statement: a new row starts at rev 1; an existing row is overwritten ONLY if this computer
+  // saw its current version AND the pupil has not submitted. Otherwise nothing changes.
+  const res = await env.DB.prepare(
+    'INSERT INTO assessment_draft (username, draft_key, test_id, answers, rev, updated_at, submitted_at) VALUES (?1, ?2, ?3, ?4, 1, ?5, NULL) ' +
+    'ON CONFLICT (username, draft_key) DO UPDATE SET answers = excluded.answers, rev = assessment_draft.rev + 1, updated_at = excluded.updated_at ' +
+    'WHERE assessment_draft.rev = ?6 AND assessment_draft.submitted_at IS NULL RETURNING rev'
+  ).bind(user, draftKey, testId, answers, now, base).first();
+
+  if (Math.random() < 0.02) {          // now and then: clear out saves older than 7 days (all pupils)
+    await env.DB.prepare('DELETE FROM assessment_draft WHERE updated_at < ?1').bind(now - DRAFT_MAX_AGE_MS).run();
+  }
+
+  if (res) return json({ ok: true, rev: res.rev, savedAt: now }, cors);
+  const cur = await env.DB.prepare(
+    'SELECT rev, submitted_at FROM assessment_draft WHERE username = ?1 AND draft_key = ?2'
+  ).bind(user, draftKey).first();
+  if (cur && cur.submitted_at) return json({ ok: false, submitted: true, rev: cur.rev }, cors, 409);
+  return json({ ok: false, conflict: true, rev: cur ? cur.rev : 0 }, cors, 409);
+}
+
+// Is this test open right now? Same rule as isOpenNow() in edlo-gemini.js:
+// a switched-on schedule decides; otherwise the manual `open` switch. No entry → closed.
+async function isTestOpen(env, testId, nowMs) {
+  const hit = openCache.get(testId);
+  if (hit && nowMs - hit.at < OPEN_CACHE_MS) return gateOpenNow(hit.gate, nowMs);
+  let gate = null;
+  try {
+    const key = await env.ANSWER_KEYS.get(testId, { type: 'json', cacheTtl: 60 });
+    if (key && typeof key === 'object') gate = { open: key.open === true, schedule: key.schedule || null };
+  } catch { gate = null; }                // unreadable entry stays closed
+  openCache.set(testId, { gate, at: nowMs });
+  return gateOpenNow(gate, nowMs);
+}
+
+function gateOpenNow(gate, nowMs) {
+  if (!gate) return false;
+  const s = gate.schedule;
+  if (s && s.enabled === true) {
+    const from = Date.parse(s.from), until = Date.parse(s.until);
+    if (isNaN(from) || isNaN(until)) return false;      // a broken schedule stays closed
+    return nowMs >= from && nowMs < until;
+  }
+  return gate.open === true;
 }
 
 // Same token as Apps Script makeToken(): base64url("username|expires") + "." + hex(SHA-256(payload + "::" + SESSION_SECRET))
