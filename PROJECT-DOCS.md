@@ -73,7 +73,8 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   `standard5/math/classwork/c2-classwork1/` — the Math project's record copy: blur-after-answering trigger (`updateFade()`),
   typing in a blurred box un-blurs it, results un-blurred, PDF `Classwork_Decimals_<name>.pdf`. Integer Operations Quiz has
   no page on the site (hub card → `classwork/c1-classwork3/`, "soon"), so nothing to redeploy.
-  Still wrong, not fixed (past due): `homework/c2-set1/` PDF name is `ProblemSet1_BigNumbers_Rounding_…`.
+  `homework/c2-set1/` PDF name fixed Dec 9 → `ProblemSet1_Patterns_Progressions_MentalCalc_<name>.pdf` (record copy, its build
+  script and the scripts that clone it updated in the Math project; Edwin commits + pushes).
 - **Server-side saving, Worker side — LIVE Dec 8** (Claude in the built-in browser, Edwin signed in + pasted the code):
   live code checked identical to the mirror first · D1 table `assessment_draft` created (7 columns checked) · KV binding
   `ANSWER_KEYS` → `EDLO_ANSWER_KEYS` added to `edlo-lms` · new code deployed, live code = tested file byte for byte
@@ -123,8 +124,8 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   in the VC-LMS Sheet (otherwise test.student stays locked out of this classwork). Classwork closed by Edwin.
   **The standing rule is now met for pages built with the six edits + version tag:** in-class online assessments may go
   online again once the Math project's build script adds them (see `SERVER_SAVE_PAGE_SIDE_2026-12-08.md`).
-- **NEXT:** (1) Version-tag fix pushed (`cc361fb`) — done. (2) Math project: add the six edits + `?v=` tag to
-  its build script for the next in-class page. (3) Teacher view of saved-answer counts per pupil (nice to have, later).
+- **NEXT:** (1) Version-tag fix pushed (`cc361fb`) — done. (2) Math project build script — DONE Dec 9: `build_c2_online_wk11.py`
+  adds the six edits + `?v=` tag (rebuilds the live Classwork: Decimals page byte for byte). (3) Teacher view of saved-answer counts per pupil (nice to have, later).
   test.student — needs a GATED test that is OPEN (saves are refused on a closed test). Classwork: Decimals is already
   sat; opening it for 10 minutes makes it open to everyone. Decide with Edwin: a short window, or a test-only KV copy.
   (3) Teacher view of saved-answer counts per pupil (nice to have, later).
