@@ -911,6 +911,18 @@ would silently close or un-schedule the test.
    (c) ✅ DONE Dec 7 — ADMIN `?dev=1` on the LIVE Worker (run at the site origin with the LMS save switched off, so no Sheet rows):
    **Auto-Fill 20/20, Fill Wrong 0/20**; `8.8370` in Q1 and `4.18 km` in Q4b both right (20/20); `2.969` in Q1 wrong (19/20).
    (d) Teacher Dashboard → 🔐 Open & Close Tests → open it Tue Dec 8 for the sitting, close it after.
+18. **TRIAL — Maths Classwork: Decimals in the CARD FORMAT (Dec 10, 2026; Edwin: Quizizz-style cards against copying).**
+   Page `standard5/math/classwork/c2-classwork1-cards/index.html` (no hub card: reached by link only). KV `sy2627-std5-c2-classwork1-cards-math`,
+   same 15 questions / 20 marks / answer key as item 17, own record-book name "… Classwork: Decimals (Card Trial) (classwork)". Not for marks.
+   One question card at a time; order fixed per username (same on any computer, different from the neighbour's), shuffled inside each part;
+   MC options shuffled + re-lettered (radio values unchanged, so marking is unchanged; `data-order="fixed"` / `"last"` exceptions);
+   Next only, blanks allowed; review grid (✓ / blank) where any answer can be changed; Submit after the "I have checked my answers" tick.
+   Time up = the test is closed (switch or schedule): the page asks the Worker once a minute (`mode:'questions'`), shows "Time is up" and
+   unlocks Submit on any card — no timer, no lock, never hands in by itself. Blanks / no tick → "Hand in now?" warning. A page reloaded after
+   closing gets the questions back from that computer (kept for the sitting, cleared after marking). Record line notes how it was handed in.
+   Build: Curriculum `Mathematics/Assessment/Cycle Two/classwork/Classwork Decimals/_build/build_c2_online_wk11.py` (`cards=True`;
+   without it the build is byte for byte as before). Masters + hand-off: that folder's `_card_trial/`. Tests: `_build/test_cards_e2e.mjs`,
+   66/66 (real Worker code in Miniflare, Chrome). No Worker or edlo-utils.js change.
 
 ---
 
