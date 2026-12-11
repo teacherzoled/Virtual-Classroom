@@ -141,12 +141,12 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   (old note strips) as plain `ink-soft` text like Science's section notes; grading-weights row as plain chips; the five Power-Up
   slots as one white panel; Power-Up week cards as the list card with the ⚡ picture block and five day buttons under the text
   ("Coming soon" on the right while all days are closed).
-  **Pictures:** 16 new Fluent Emoji Flat files added to `assets/icons/topics/` (fetched from microsoft/fluentui-emoji by the
-  channel's main chat, metadata block stripped): black-large-square, cyclone, plus, minus, dollar-banknote, multiply,
-  deciduous-tree, shortcake, counterclockwise-arrows-button, balance-scale, hollow-red-circle, package, link, blue-circle,
-  classical-building, pizza — each the Fluent picture of the emoji the old card had. Also `books.svg` (= tool-review) and
-  `memo.svg` (= tool-worksheets, homework cards). Some cards still use a near match from the existing set (e.g. megaphone for
-  group presentations, straight-ruler for measures, bicycle for speed, bar-chart for data, joker for probability).
+  **Pictures (rule, Edwin Dec 11): the same picture only for same-kind cards** — all 30 Power-Up week cards (high-voltage),
+  the 12 problem sets (memo) and the 12 tests (clipboard). Every other card has a picture of its own that fits its maths
+  (checked by script: no two topic cards share one). 48 new Fluent Emoji Flat files in `assets/icons/topics/`, fetched from
+  microsoft/fluentui-emoji by the channel's main chat (this session's network refuses the picture hosts), metadata block
+  stripped, each checked as clean SVG; plus `books.svg` (= tool-review) and `memo.svg` (= tool-worksheets). Use the same rule
+  on the Computer Science page and later subject pages.
   **Not checked in a browser here** (no browser in this session): a preview copy was published for Edwin to check at phone and
   computer width (claude.ai artifact "Maths page preview"; signed-out view only). Check signed-in on the branch before merging.
   Next: Edwin's look → merge to `main` → Standard 5 Computer Science page the same way.
