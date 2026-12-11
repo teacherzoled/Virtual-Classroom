@@ -25,7 +25,9 @@ If the docs are not updated, the task is **not** finished.
 **[`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) (repo root) is the source for all visual decisions**: colours, fonts, sizes,
 spacing, icons, logo, Balam, layout and voice, plus the brief for moving the site over to it. Its values are written as
 CSS custom properties in `/vc-site.css`, and its pictures are in `/assets/`. Pages link `/vc-site.css` and do not keep
-their own copies of colours or fonts. Something the file does not cover is decided with Edwin and added to the file
+their own copies of colours or fonts. **Every page links it WITH A VERSION TAG — `<link rel="stylesheet"
+href="/vc-site.css?v=2026-12-11">` — and the tag changes on every page whenever `vc-site.css` changes** (Dec 11: the new home
+page showed with the morning's cached stylesheet — GitHub Pages lets browsers keep it 10 min — so it looked broken). Something the file does not cover is decided with Edwin and added to the file
 first. The original kit (`EdLo design kit/`) is kept locally only (gitignored).
 
 ---
@@ -106,7 +108,10 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   Edwin asked for a division between classes and club: a 1px line in `line-dashed` (#b9c4d4) centred in a 48px gap, vertical
   side by side, horizontal when stacked. Class cards: number tile removed (Edwin: number was repeated); the title is
   "Standard" + the number at 64px on the same line (`.vc-title-number`). Checked at 1280 and
-  375 signed out, as a Std 5 pupil and as a Std 6 pupil. Next: `standard6/index.html` (rest of step 4).
+  375 signed out, as a Std 5 pupil and as a Std 6 pupil.
+  `standard6/index.html` SKIPPED for now (Edwin, Dec 11: Standard 6 is on halt) — redo it in the new look before reopening the class.
+  Stylesheet version tag `?v=2026-12-11` added to both new pages (rule in the design standing rule above), pushed to `main`.
+  Next: brief step 5 (Balam in `vc-mascot.js`).
 - **NEXT:** check the live page (edlovirtualclassroom.com/standard5/) signed out and signed in as test.student.
   Then brief step 4 (hubs `index.html`, `standard6/index.html`). `DESIGN-SYSTEM.md` copied to the repo root (the source for all
   visual decisions, see the standing rule above); `EdLo design kit/` added to `.gitignore` (kept locally only).

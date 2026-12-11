@@ -8,7 +8,10 @@
  *    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  *    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
  *    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
- *    <link rel="stylesheet" href="/vc-site.css">
+ *    <link rel="stylesheet" href="/vc-site.css?v=2026-12-11">
+ *
+ *  VERSION TAG: when you change this file, change ?v= on EVERY page that links it
+ *  (browsers keep the old copy up to 10 min and draw new pages with old styles).
  * ═══════════════════════════════════════════════════════════════ */
 
 /* ── 1. Tokens ─────────────────────────────────────────────── */
