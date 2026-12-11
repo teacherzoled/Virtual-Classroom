@@ -86,6 +86,9 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   Wrapper 1400px per the tokens; subject grid capped at three across so it looks like A1 at any width.
   **Shorter header (Edwin tried it and kept it, Dec 11):** 24px above the page title, 32px below the greeting, page title 44px
   (36px at 600px wide or less), replacing A1's 52px / 48px / 64px. `DESIGN-SYSTEM.md` updated to match; new token `--space-7: 32px`.
+  **Phone header links (Dec 11, committed and pushed to `main` — LIVE):** at 600px wide or less the links stay on one row; "All classes"
+  and "Log out" are icon-only (`.vc-icon-on-phone`, `aria-label`, 44px), the dashboard / Log in pill keeps its text and cuts a
+  long name with "…". Checked at 375px and 320px signed out and with a mocked signed-in pupil ("Christopher"), and at 1280px.
 - **`standard5/index.html`:** rebuilt to A1. Removed: four theme blocks, theme bar, `vc-theme` script, twinkling stars,
   `vc-constellation.css`, `vc-icons.js`, `vc-mascot.js` (old Balam; new static Balam image beside the greeting), old postimg favicon,
   Fredoka/Nunito, back-to-top button. Kept: `/edlo-utils.js`, signed-in greeting by first name (textContent only), now also in the

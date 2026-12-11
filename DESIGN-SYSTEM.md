@@ -57,7 +57,7 @@ Sizes come from the type styles: `page-title` 44px (36px on screens up to 600px 
 
 - Page wrapper: `max-width: 1400px`, side padding `max(1rem, 4vw)` (never inches).
 - Cards never narrower than 260px: `flex: 0 1 260px`, or `grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr))`.
-- Header: navy strip with sparse white stars (no moon, no clouds, no glow). Logo and site name on the left; links on the right with Phosphor icons; the page title (44px, 36px on phones) and one greeting line with Balam below. Keep the header short: 24px above the page title, 32px below the greeting line (Edwin, 11 December 2026).
+- Header: navy strip with sparse white stars (no moon, no clouds, no glow). Logo and site name on the left; links on the right with Phosphor icons; the page title (44px, 36px on phones) and one greeting line with Balam below. Keep the header short: 24px above the page title, 32px below the greeting line (Edwin, 11 December 2026). On screens 600px wide or less the header links stay on one row: "All classes" and "Log out" show their icon only (with `aria-label`, 44px tap target), and the dashboard or Log in pill keeps its text (a long name is cut short with "…").
 - Below: `page` background, a section title, then cards. Footer: navy, one line.
 - Everything stacks to one column on phones; tap targets are at least 44px.
 
