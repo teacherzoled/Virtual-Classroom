@@ -95,6 +95,18 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   header: signed out = "Log in" (`/login/?next=/standard5/`); signed in = "<name> · My dashboard" (`/dashboard/`) + Log out (`vcLogout`).
   **Class tools:** Std 5 has no Review / Weekly / Activities pages, so those three show as Coming soon (not links); Submit work →
   Google Classroom. Checked at 1280px and 375px in headless Chrome; signed-in view not yet checked in a browser.
+- **Step 4 started — home page approved by Edwin, committed and pushed to `main` Dec 11 (LIVE):** home page `index.html` rebuilt in the new look
+  (title "Welcome to our classroom", one greeting line, "Your classes": Standard 5 open + Standard 6 ON HALT card kept closed
+  (a note, no link; reopen how-to in the comment above it), "Clubs": Computer Club). Kept: sign-in greeting, dashboard + Log out,
+  and the soft lock (a Std 6 pupil sees the Std 5 card "Locked · For Standard 5 students"). Removed: themes, theme bar, `vc-theme`,
+  stars script, constellation hero, welcome box, old icon/mascot scripts, old favicon and fonts. Std 5 + home: dashboard pill says
+  only "My dashboard" at 600px or less. `vc-site.css`: card grid now `auto-fill`, class card + note chip added.
+  Edwin found the first version too empty on the right (all cards left, two-thirds of the row blank) → "Your classes" and
+  "Clubs" now sit side by side from 1000px wide (`.vc-split`: 2/3 + 1/3, all three cards the same width); below 1000px they stack.
+  Edwin asked for a division between classes and club: a 1px line in `line-dashed` (#b9c4d4) centred in a 48px gap, vertical
+  side by side, horizontal when stacked. Class cards: number tile removed (Edwin: number was repeated); the title is
+  "Standard" + the number at 64px on the same line (`.vc-title-number`). Checked at 1280 and
+  375 signed out, as a Std 5 pupil and as a Std 6 pupil. Next: `standard6/index.html` (rest of step 4).
 - **NEXT:** check the live page (edlovirtualclassroom.com/standard5/) signed out and signed in as test.student.
   Then brief step 4 (hubs `index.html`, `standard6/index.html`). `DESIGN-SYSTEM.md` copied to the repo root (the source for all
   visual decisions, see the standing rule above); `EdLo design kit/` added to `.gitignore` (kept locally only).
