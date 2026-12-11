@@ -133,7 +133,7 @@ On the navy header the tile is the same colour as the header and blends in; that
 
 ## Balam
 
-Balam the jaguar, Belize's national animal, is the mascot. One Balam per page, 52px, beside the greeting line in the header. Outlines and spots in `navy-900`, bandana and eyes in `aqua-700`, coat `balam-coat`. He may wave and show one short greeting bubble (`aqua-700` with white text: "Welcome!", "¡Bienvenidos!", "Gud day!"), but he never jumps out over the logo or grows past 56px. Under `prefers-reduced-motion` he stays still. File: `balam.svg`.
+Balam the jaguar, Belize's national animal, is the mascot. One Balam per page, 52px, beside the greeting line in the header. Outlines and spots in `navy-900`, bandana and eyes in `aqua-700`, coat `balam-coat`. He may wave and show one short greeting bubble (`aqua-700` with white text: "Welcome!", "¡Bienvenidos!", "Gud day!"), but he never jumps out over the logo or grows past 56px. Under `prefers-reduced-motion` he stays still. File: `balam.svg`. On the site (`/vc-mascot.js`, 11 December 2026): he waves gently once every 12 seconds and the bubble's greeting changes with each wave (Welcome! → ¡Bienvenidos! → Gud day! → Come in!); the bubble sits between Balam and the greeting line with its tail pointing at him, and is left out on screens 600px wide or less; under reduced motion the bubble keeps "Welcome!".
 
 ## Voice
 

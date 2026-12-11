@@ -112,6 +112,13 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   `standard6/index.html` SKIPPED for now (Edwin, Dec 11: Standard 6 is on halt) — redo it in the new look before reopening the class.
   Stylesheet version tag `?v=2026-12-11` added to both new pages (rule in the design standing rule above), pushed to `main`.
   Next: brief step 5 (Balam in `vc-mascot.js`).
+- **Step 5 — Balam (approved by Edwin, committed and pushed to `main` Dec 11 — LIVE):** `vc-mascot.js` rewritten. It swaps the still
+  `img.vc-balam` beside the greeting for the kit's drawing (navy outline/spots, aqua bandana/eyes, 52px) with a waving paw,
+  and adds an aqua greeting bubble (Welcome! / ¡Bienvenidos! / Gud day! / Come in!, a new one every 12 s by timer — the
+  browser's animation-repeat event did not fire reliably in testing). Logo flip + jump-out removed; styles moved into
+  `vc-site.css` (tag now `?v=2026-12-11b`); bubble hidden at 600px or less; reduced motion = still + "Welcome!". Loaded on
+  `index.html` + `standard5/index.html` as `/vc-mascot.js?v=2026-12-11`. ⚠️ The old Standard 6 hub still loads
+  `vc-mascot.js` but has no `.vc-greeting`, so it now shows no Balam (class on halt; it gets him back when rebuilt).
 - **NEXT:** check the live page (edlovirtualclassroom.com/standard5/) signed out and signed in as test.student.
   Then brief step 4 (hubs `index.html`, `standard6/index.html`). `DESIGN-SYSTEM.md` copied to the repo root (the source for all
   visual decisions, see the standing rule above); `EdLo design kit/` added to `.gitignore` (kept locally only).

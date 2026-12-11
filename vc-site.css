@@ -8,7 +8,7 @@
  *    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  *    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
  *    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
- *    <link rel="stylesheet" href="/vc-site.css?v=2026-12-11">
+ *    <link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
  *
  *  VERSION TAG: when you change this file, change ?v= on EVERY page that links it
  *  (browsers keep the old copy up to 10 min and draw new pages with old styles).
@@ -230,6 +230,48 @@ a:hover { color: var(--aqua-800); }
   font-size: var(--fs-greeting);
   line-height: 1.45;
   color: var(--on-navy-soft);
+}
+
+/* Balam (vc-mascot.js swaps the still picture for this drawing and adds the bubble).
+   52px, waves gently every 12 s, one short greeting bubble; still under reduced motion. */
+.vcm-balam { display: block; flex-shrink: 0; width: var(--balam-header); height: 56px; line-height: 0; }
+.vcm-balam svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.vcm-paw {
+  transform-box: view-box;
+  transform-origin: 96px 88px;
+  animation: vcmWave 12s ease-in-out infinite;
+}
+@keyframes vcmWave {
+  0%, 2%    { transform: rotate(0); }
+  5%        { transform: rotate(20deg); }
+  8%        { transform: rotate(-10deg); }
+  11%       { transform: rotate(18deg); }
+  14%       { transform: rotate(-6deg); }
+  17%, 100% { transform: rotate(0); }
+}
+.vcm-bubble {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: var(--space-1);
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--aqua-700);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.vcm-bubble::before {               /* tail pointing at Balam */
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  margin-top: -6px;
+  border: 6px solid transparent;
+  border-left: 0;
+  border-right-color: var(--aqua-700);
 }
 
 /* ── 7. Main area + section title ──────────────────────────── */
@@ -491,6 +533,8 @@ a.vc-tool:hover { color: var(--ink); border-color: var(--aqua-700); }
   .vc-nav-link.vc-icon-on-phone .vc-nav-label { display: none; }
   /* The dashboard pill shows only "My dashboard" on phones (the pupil's name is hidden). */
   .vc-hide-on-phone { display: none; }
+  /* Balam's bubble is left out on phones so the greeting line keeps its room. */
+  .vcm-bubble { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
