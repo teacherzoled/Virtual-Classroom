@@ -141,10 +141,12 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   (old note strips) as plain `ink-soft` text like Science's section notes; grading-weights row as plain chips; the five Power-Up
   slots as one white panel; Power-Up week cards as the list card with the ⚡ picture block and five day buttons under the text
   ("Coming soon" on the right while all days are closed).
-  **Pictures:** this session could not reach the Fluent picture source, so only files already in the repo were used. Added to
-  `assets/icons/topics/` as copies of existing Fluent files: `abacus.svg` (= subject-maths), `books.svg` (= tool-review),
-  `memo.svg` (= tool-worksheets). 24 cards with no matching picture use the abacus (e.g. squares and cubes, integers, LCM/GCF,
-  mixed numbers, circles, volume, sets, fraction wall); swap them for exact Fluent pictures when the source can be reached.
+  **Pictures:** 16 new Fluent Emoji Flat files added to `assets/icons/topics/` (fetched from microsoft/fluentui-emoji by the
+  channel's main chat, metadata block stripped): black-large-square, cyclone, plus, minus, dollar-banknote, multiply,
+  deciduous-tree, shortcake, counterclockwise-arrows-button, balance-scale, hollow-red-circle, package, link, blue-circle,
+  classical-building, pizza — each the Fluent picture of the emoji the old card had. Also `books.svg` (= tool-review) and
+  `memo.svg` (= tool-worksheets, homework cards). Some cards still use a near match from the existing set (e.g. megaphone for
+  group presentations, straight-ruler for measures, bicycle for speed, bar-chart for data, joker for probability).
   **Not checked in a browser here** (no browser in this session): a preview copy was published for Edwin to check at phone and
   computer width (claude.ai artifact "Maths page preview"; signed-out view only). Check signed-in on the branch before merging.
   Next: Edwin's look → merge to `main` → Standard 5 Computer Science page the same way.
