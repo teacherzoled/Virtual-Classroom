@@ -18,3 +18,7 @@ Thumbs.db
 # This repo is PUBLIC: never commit them. Keep such files in
 # ../Virtual-Classroom-private/ instead.
 Claude outputs/
+
+# Design kit as delivered (source copy). The repo keeps DESIGN-SYSTEM.md at
+# the root and the assets in /assets/; the kit folder itself stays local.
+EdLo design kit/
