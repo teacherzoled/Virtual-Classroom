@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson 4 · Hello World — Mr. EdLo's Virtual Classroom</title>
 <meta name="description" content="Standard 5 Computer Science · Code.org Course E · Lesson 4: Hello World — interactive lesson and quiz.">
-<link rel="icon" href="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <script src="/edlo-utils.js"></script>   <!-- site login + beans + record book (vcGetSession / vcSaveBeans / vcSubmitResult) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" async></script>
 <style>
@@ -16,56 +22,21 @@ body{overflow-x:hidden}
 *{box-sizing:border-box}
 html,body{margin:0}
 
-/* ═══ THEME PALETTE — mirrors standard5/science/lessons/week01-technology-climate/ ═══
-   The ACCENT follows the theme: Night teal · Sunny orange · Cloudy blue · Nature green.
-   --accent-ink is the readable accent for TEXT on light themes (same as the hub's --cycle-color). */
-:root, body.theme-night{
-  --bg:#0d1f1a; --fg:#ffffff;
-  --card:rgba(255,255,255,0.06); --bd:rgba(255,255,255,0.12);
-  --bd-h:rgba(32,201,151,0.40); --muted:rgba(255,255,255,0.62);
-  --btn:rgba(255,255,255,0.08); --star:1;
-  --accent:#20C997; --accent-c:#0d1f1a; --accent-soft:rgba(32,201,151,0.12); --accent-ink:#20C997;
-  --h1-grad:linear-gradient(135deg,#fff 0%,#20C997 55%,#69DB7C 100%);
-  --footer-border:rgba(255,255,255,0.07); --footer-c:rgba(255,255,255,0.45);
-  --right:#69DB7C; --wrong:#FF6B6B;
-  --ok-soft:rgba(105,219,124,0.12); --bad-soft:rgba(255,107,107,0.12);
-  --warm:#FFA94D; --warm-c:#1a1205; --warm-soft:rgba(255,169,77,0.12); --warm-ink:#FFC078;
-}
-body.theme-sunny{
-  --bg:#fffbea; --fg:#2d2000;
-  --card:rgba(255,255,255,0.75); --bd:rgba(200,150,0,0.22);
-  --bd-h:rgba(200,120,0,0.45); --muted:rgba(80,50,0,0.72);
-  --btn:rgba(255,255,255,0.85); --star:0;
-  --accent:#FF922B; --accent-c:#ffffff; --accent-soft:rgba(255,180,0,0.15); --accent-ink:#8a4800;
-  --h1-grad:linear-gradient(135deg,#b35c00 0%,#e67e00 50%,#f5a623 100%);
-  --footer-border:rgba(200,150,0,0.20); --footer-c:rgba(100,60,0,0.62);
-  --right:#2e7d1a; --wrong:#c62828;
-  --ok-soft:rgba(46,125,26,0.10); --bad-soft:rgba(198,40,40,0.10);
-  --warm:#7c3aed; --warm-c:#ffffff; --warm-soft:rgba(124,58,237,0.08); --warm-ink:#6d28d9;
-}
-body.theme-cloudy{
-  --bg:#e8edf2; --fg:#1c2533;
-  --card:rgba(255,255,255,0.72); --bd:rgba(100,130,160,0.22);
-  --bd-h:rgba(80,110,150,0.40); --muted:rgba(40,60,90,0.75);
-  --btn:rgba(255,255,255,0.85); --star:0;
-  --accent:#4A90D9; --accent-c:#ffffff; --accent-soft:rgba(100,140,200,0.12); --accent-ink:#2c5282;
-  --h1-grad:linear-gradient(135deg,#1a365d 0%,#2b6cb0 50%,#4299e1 100%);
-  --footer-border:rgba(80,120,180,0.18); --footer-c:rgba(30,60,100,0.62);
-  --right:#2e7d1a; --wrong:#c62828;
-  --ok-soft:rgba(46,125,26,0.10); --bad-soft:rgba(198,40,40,0.10);
-  --warm:#c2410c; --warm-c:#ffffff; --warm-soft:rgba(194,65,12,0.08); --warm-ink:#9a3412;
-}
-body.theme-nature{
-  --bg:#f0f7ee; --fg:#1a2e10;
-  --card:rgba(255,255,255,0.72); --bd:rgba(60,120,40,0.22);
-  --bd-h:rgba(40,100,20,0.40); --muted:rgba(30,70,15,0.75);
-  --btn:rgba(255,255,255,0.85); --star:0;
-  --accent:#4CAF50; --accent-c:#ffffff; --accent-soft:rgba(60,140,30,0.12); --accent-ink:#276221;
-  --h1-grad:linear-gradient(135deg,#1b4d0f 0%,#2e7d1a 50%,#66bb44 100%);
-  --footer-border:rgba(50,120,20,0.18); --footer-c:rgba(20,70,10,0.62);
-  --right:#2e7d1a; --wrong:#c62828;
-  --ok-soft:rgba(46,125,26,0.10); --bad-soft:rgba(198,40,40,0.10);
-  --warm:#c2410c; --warm-c:#ffffff; --warm-soft:rgba(194,65,12,0.08); --warm-ink:#9a3412;
+/* ═══ PALETTE (new design, Dec 11) — one light look from vc-site.css tokens, in the Computer Science colour.
+   The old Night / Sunny / Cloudy / Nature theme blocks and the theme bar are gone; the page script still
+   adds a body.theme-* class, which no longer changes anything. */
+:root {
+  --subject: var(--computing); --subject-tint: var(--computing-tint);
+  --bg: var(--page); --fg: var(--ink);
+  --card: #ffffff; --bd: var(--line);
+  --bd-h: var(--subject); --muted: var(--ink-soft);
+  --btn: var(--soon-bg); --star: 0;
+  --accent: var(--subject); --accent-c: #ffffff; --accent-soft: var(--subject-tint); --accent-ink: var(--subject);
+  --h1-grad: none;
+  --footer-border: var(--line); --footer-c: var(--ink-soft);
+  --right: #2e7d1a; --wrong: #c62828;
+  --ok-soft: rgba(46,125,26,0.10); --bad-soft: rgba(198,40,40,0.10);
+  --warm: #c2410c; --warm-c: #ffffff; --warm-soft: rgba(194,65,12,0.08); --warm-ink: #9a3412;
 }
 :root{
   /* Sprite Lab block colours — the same in every theme, like Code.org */
@@ -73,13 +44,13 @@ body.theme-nature{
   --radius:16px;
 }
 
-body{background:var(--bg);color:var(--fg);font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.55;
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:18px;line-height:1.55;
      min-height:100vh;display:flex;flex-direction:column;transition:background .4s,color .4s}
 .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:var(--star);transition:opacity .4s}
 .star{position:absolute;border-radius:50%;background:#fff;opacity:.35}
 .wrapper{position:relative;z-index:1;max-width:1400px;margin:0 auto;width:100%;padding:0 max(1rem,4vw) 2rem;flex:1}
 .wrapper.head-wrap{flex:none;padding-bottom:0}
-h1,h2,h3{line-height:1.25;margin:.2em 0 .5em;font-family:'Fredoka One',cursive;font-weight:400}
+h1,h2,h3{line-height:1.25;margin:.2em 0 .5em;font-family:var(--font-heading);font-weight:400}
 h2{font-size:1.55rem} h3{font-size:1.18rem}
 p{margin:.4em 0 .8em}
 a{color:var(--accent-ink);font-weight:700}
@@ -146,7 +117,7 @@ input.short{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid v
 @keyframes cf-fall{to{transform:translate(var(--dx),105vh) rotate(var(--rot));opacity:.85}}
 .badge-card{display:flex;gap:14px;align-items:center;border:2px solid var(--accent);background:var(--accent-soft)}
 .badge-card .ico{font-size:2.6rem;line-height:1}
-.badge-card b{font-family:'Fredoka One',cursive;font-weight:400;font-size:1.25rem;color:var(--accent-ink)}
+.badge-card b{font-family:var(--font-heading);font-weight:400;font-size:1.25rem;color:var(--accent-ink)}
 /* Help layer + class checkpoint (Edwin, Oct 10) */
 .hand-banner{display:none;background:#FFA94D;color:#1a1205;font-weight:900;font-size:1.15rem;padding:10px max(1rem,4vw);text-align:center;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .hand-banner.show{display:flex}
@@ -209,7 +180,6 @@ textarea:focus,input:focus,select:focus{outline:3px solid var(--bd-h);outline-of
 .btn.alt:hover{border-color:var(--accent)}
 .btn.coral{background:var(--warm);color:var(--warm-c)}
 .btn.ok{background:var(--right);color:#fff}
-body.theme-night .btn.ok{color:#0d1f1a}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
@@ -244,7 +214,7 @@ body.theme-night .btn.ok{color:#0d1f1a}
 .flip.on .inner{transform:rotateY(180deg)}
 .flip .face{position:absolute;inset:0;border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--bd)}
 .flip .front{background:var(--accent);color:var(--accent-c);align-items:center;text-align:center}
-.flip .front .word{font-family:'Fredoka One',cursive;font-size:1.8rem}
+.flip .front .word{font-family:var(--font-heading);font-size:1.8rem}
 .flip .front small{opacity:.9;font-weight:700}
 .flip .back{background:var(--bg);transform:rotateY(180deg)}
 .flip .back b{color:var(--accent-ink)}
@@ -312,7 +282,7 @@ body.theme-night .btn.ok{color:#0d1f1a}
 .q .qn{font-weight:900;color:var(--accent-ink)}
 .q.right{border-color:var(--right)}
 .q.wrong{border-color:var(--wrong)}
-.scorebig{font-family:'Fredoka One',cursive;font-size:2.6rem}
+.scorebig{font-family:var(--font-heading);font-size:2.6rem}
 .pass{color:var(--right)} .notyet{color:var(--wrong)}
 .turnin{border:2px solid var(--warm);background:var(--warm-soft)}
 .turnin ol{margin:.4em 0 .4em;padding-left:1.4em}
@@ -346,33 +316,51 @@ body.theme-night .btn.ok{color:#0d1f1a}
   #printArea h3{font-family:Arial,sans-serif}
   #printArea .ans{border:1px solid #000;padding:6px 8px;min-height:30px;white-space:pre-wrap;margin:2px 0 8px}
 }
+
+/* ── New design (Dec 11): navy vc-site.css header and footer; everything else keeps its own rules ── */
+#stars, .stars { display: none; }   /* old star field: its script still runs, nothing shows */
+.lesson-hero { gap: .75rem; padding: 24px 0 28px; }
+.vc-header .chip-row { justify-content: flex-start; margin: 0; }
+.vc-header .hchip { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.32); color: var(--on-navy); }
+.vc-header .hchip.bean { background: var(--subject-tint); border-color: var(--subject-tint); color: var(--subject); }
+.vc-header h1.vc-page-title { margin: 0; background: none; -webkit-text-fill-color: currentColor; color: var(--on-navy); }
+.vc-header .hchip.team { background: var(--subject-tint); border-color: var(--subject-tint); color: var(--subject); }
+.vc-header .hchip.streak { background: #fff1e6; border-color: #fff1e6; color: var(--warm-ink); }
+.lesson-intro { padding-top: 1rem; padding-bottom: .25rem; }
+.site-footer { background: var(--navy-900); color: var(--on-navy-soft); border-top: 0; }
+.site-footer a { color: var(--on-navy); }
+.site-footer .reset { border-color: rgba(255,255,255,.4); color: var(--on-navy-soft); }
 </style>
 </head>
 <body class="theme-night">
 <div class="stars" id="stars"></div>
 
-<div class="wrapper head-wrap">
-  <div class="top-row">
-    <a class="back-link" href="/standard5/computer-science/">← Back to Computer Science</a>
-    <div class="theme-bar" id="themeBar">
-      <button type="button" data-t="night">🌙 Night</button>
-      <button type="button" data-t="sunny">☀️ Sunny</button>
-      <button type="button" data-t="cloudy">☁️ Cloudy</button>
-      <button type="button" data-t="nature">🌿 Nature</button>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard5/computer-science/" aria-label="Back to Computer Science"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Computer Science</span></a>
+      </div>
+    </nav>
+    <div class="vc-hero lesson-hero">
+      <div class="chip-row">
+        <span class="hchip">Standard 5 · Computer Science</span>
+        <span class="hchip">Course E · Lesson 4</span>
+        <span class="hchip">⏱ 45 minutes</span>
+        <span class="hchip bean" id="beanPill">🌱 0 beans</span>
+        <span class="hchip team" id="teamChip" style="display:none"></span>
+        <span class="hchip streak" id="streakChip" style="display:none"></span>
+      </div>
+      <h1 class="vc-page-title">👋 Hello World</h1>
     </div>
   </div>
-  <header class="lesson-head">
-    <div class="chip-row">
-      <span class="hchip">Standard 5 · Computer Science</span>
-      <span class="hchip">Course E · Lesson 4</span>
-      <span class="hchip">⏱ 45 minutes</span>
-      <span class="hchip bean" id="beanPill">🌱 0 beans</span>
-      <span class="hchip team" id="teamChip" style="display:none"></span>
-      <span class="hchip streak" id="streakChip" style="display:none"></span>
-    </div>
-    <h1>👋 Hello World</h1>
-    <div class="signin" id="signinBar"></div>
-  </header>
+</header>
+<div class="wrapper head-wrap lesson-intro">
+  <div class="signin" id="signinBar"></div>
 </div>
 
 <!-- Sticky progress bar + lesson parts -->

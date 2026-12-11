@@ -4,8 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 1 · Technology &amp; Climate Change — Mr. EdLo's Virtual Classroom</title>
-<link rel="icon" href="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <script src="/edlo-utils.js"></script>
 <style>
   /* Root font size drives EVERYTHING — 164 of the 168 sized values are rem,
@@ -22,51 +28,21 @@
 
   :root { --bronze:#CD7F32; --silver:#A8B3BD; --gold:#FFC93C; }
 
-  /* ═══ THEME PALETTE — mirrors standard5/science/index.html exactly ═══
-     Each theme recolours the ACCENT too, not just the background:
-     Night teal · Sunny orange · Cloudy blue · Nature green.
-     Selector is body.theme-* (site-wide convention), NOT [data-theme]. */
-  :root, body.theme-night {
-    --bg:#0d1f1a; --fg:#ffffff;
-    --card:rgba(255,255,255,0.06); --bd:rgba(255,255,255,0.09);
-    --bd-h:rgba(32,201,151,0.40); --muted:rgba(255,255,255,0.52);
-    --btn:rgba(255,255,255,0.08); --star:1;
-    --accent:#20C997; --accent-c:#0d1f1a; --accent-soft:rgba(32,201,151,0.12);
-    --h1-grad:linear-gradient(135deg,#fff 0%,#20C997 55%,#69DB7C 100%);
-    --footer-border:rgba(255,255,255,0.07); --footer-c:rgba(255,255,255,0.38);
-    --right:#69DB7C; --wrong:#FF6B6B;
+  /* ═══ PALETTE (new design, Dec 11) — one light look from vc-site.css tokens, in the Science colour.
+     The old Night / Sunny / Cloudy / Nature theme blocks and the theme bar are gone; the page script still
+     adds a body.theme-* class, which no longer changes anything. */
+  :root {
+    --subject: var(--science); --subject-tint: var(--science-tint);
+    --bg: var(--page); --fg: var(--ink);
+    --card: #ffffff; --bd: var(--line);
+    --bd-h: var(--subject); --muted: var(--ink-soft);
+    --btn: var(--soon-bg); --star: 0;
+    --accent: var(--subject); --accent-c: #ffffff; --accent-soft: var(--subject-tint);
+    --h1-grad: none;
+    --footer-border: var(--line); --footer-c: var(--ink-soft);
+    --right: #2e7d1a; --wrong: #c62828;
   }
-  body.theme-sunny {
-    --bg:#fffbea; --fg:#2d2000;
-    --card:rgba(255,255,255,0.75); --bd:rgba(200,150,0,0.18);
-    --bd-h:rgba(200,120,0,0.45); --muted:rgba(80,50,0,0.72);
-    --btn:rgba(255,255,255,0.85); --star:0;
-    --accent:#FF922B; --accent-c:#ffffff; --accent-soft:rgba(255,180,0,0.15);
-    --h1-grad:linear-gradient(135deg,#b35c00 0%,#e67e00 50%,#f5a623 100%);
-    --footer-border:rgba(200,150,0,0.20); --footer-c:rgba(100,60,0,0.55);
-    --right:#2e7d1a; --wrong:#c62828;
-  }
-  body.theme-cloudy {
-    --bg:#e8edf2; --fg:#1c2533;
-    --card:rgba(255,255,255,0.72); --bd:rgba(100,130,160,0.18);
-    --bd-h:rgba(80,110,150,0.40); --muted:rgba(40,60,90,0.72);
-    --btn:rgba(255,255,255,0.85); --star:0;
-    --accent:#4A90D9; --accent-c:#ffffff; --accent-soft:rgba(100,140,200,0.12);
-    --h1-grad:linear-gradient(135deg,#1a365d 0%,#2b6cb0 50%,#4299e1 100%);
-    --footer-border:rgba(80,120,180,0.18); --footer-c:rgba(30,60,100,0.55);
-    --right:#2e7d1a; --wrong:#c62828;
-  }
-  body.theme-nature {
-    --bg:#f0f7ee; --fg:#1a2e10;
-    --card:rgba(255,255,255,0.72); --bd:rgba(60,120,40,0.18);
-    --bd-h:rgba(40,100,20,0.40); --muted:rgba(30,70,15,0.72);
-    --btn:rgba(255,255,255,0.85); --star:0;
-    --accent:#4CAF50; --accent-c:#ffffff; --accent-soft:rgba(60,140,30,0.12);
-    --h1-grad:linear-gradient(135deg,#1b4d0f 0%,#2e7d1a 50%,#66bb44 100%);
-    --footer-border:rgba(50,120,20,0.18); --footer-c:rgba(20,70,10,0.55);
-    --right:#2e7d1a; --wrong:#c62828;
-  }
-  body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:var(--fg);
+  body { font-family:var(--font-body); background:var(--bg); color:var(--fg);
          min-height:100vh; display:flex; flex-direction:column; line-height:1.6; }
   #stars { position:fixed; inset:0; pointer-events:none; z-index:0; opacity:var(--star); }
   .wrapper { position:relative; z-index:1; max-width:1400px; margin:0 auto; width:100%;
@@ -92,9 +68,6 @@
           padding:.32rem .8rem; border-radius:999px; background:var(--card);
           border:1.5px solid var(--bd); color:var(--muted); }
   .chip.bean { background:var(--accent); color:var(--accent-c); border-color:var(--accent); }
-  h1 { font-family:'Fredoka One',cursive; font-size:clamp(1.7rem,7vw,2.9rem); line-height:1.15;
-       background:var(--h1-grad);
-       -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
   .subtitle { color:var(--muted); font-weight:700; margin-top:.4rem; font-size:.98rem; }
   .login-hint { margin-top:.7rem; font-size:.85rem; color:var(--muted); }
   .login-hint a { color:var(--accent); font-weight:800; }
@@ -120,7 +93,7 @@
   .next-cue { text-align:center; font-size:.8rem; color:var(--muted); font-weight:700; margin-top:.5rem; }
   .sec-tag { font-size:.7rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase;
              color:var(--accent); display:block; margin-bottom:.3rem; }
-  .sec h2 { font-family:'Fredoka One',cursive; font-size:1.28rem; font-weight:400; line-height:1.3; }
+  .sec h2 { font-family:var(--font-heading); font-size:1.28rem; font-weight:400; line-height:1.3; }
   .sec p { margin-top:.5rem; color:var(--muted); font-weight:600; font-size:.95rem; }
   .sec .hint { font-size:.85rem; font-style:italic; }
   .done-badge { display:none; position:absolute; top:1rem; right:3rem; font-size:.7rem;
@@ -186,7 +159,7 @@
   .tier-card.silver { border-color:var(--silver); }
   .tier-card.gold   { border-color:var(--gold); }
   .tier-card.locked { opacity:.5; cursor:not-allowed; }
-  .tier-card .t-name { font-family:'Fredoka One',cursive; font-size:1.15rem; }
+  .tier-card .t-name { font-family:var(--font-heading); font-size:1.15rem; }
   .tier-card .t-rate { font-size:.82rem; font-weight:800; color:var(--accent); margin-top:.2rem; }
   .tier-card .t-desc { font-size:.82rem; color:var(--muted); font-weight:600; margin-top:.35rem; }
   .tier-card .t-lock { font-size:.75rem; font-weight:800; color:var(--muted); margin-top:.4rem; }
@@ -203,7 +176,7 @@
   .meter { flex:1 1 220px; background:var(--btn); border:1.5px solid var(--bd);
            border-radius:13px; padding:.7rem .9rem; }
   .meter b { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
-  .meter .m-val { font-family:'Fredoka One',cursive; font-size:1.4rem; margin-top:.15rem; }
+  .meter .m-val { font-family:var(--font-heading); font-size:1.4rem; margin-top:.15rem; }
   .meter-track { height:.46rem; border-radius:999px; background:var(--bd); overflow:hidden; margin-top:.4rem; }
   .meter-fill { height:100%; width:50%; transition:width .5s ease; }
   .meter-fill.co2 { background:linear-gradient(90deg,#69DB7C,#FFD43B,#FF6B6B); }
@@ -226,7 +199,7 @@
   .sim-ending.show { display:block; }
 
   /* Trace-it-back */
-  .trace-start { font-family:'Fredoka One',cursive; font-size:1.1rem; text-align:center;
+  .trace-start { font-family:var(--font-heading); font-size:1.1rem; text-align:center;
                  padding:.9rem; border-radius:14px; background:var(--btn);
                  border:1.5px solid var(--bd); }
   .trace-chain { margin-top:.8rem; }
@@ -257,7 +230,7 @@
         border:1.5px solid var(--bd); border-radius:13px; padding:.6rem; }
   .streak-hud b { display:block; font-size:.72rem; text-transform:uppercase;
                   letter-spacing:.05em; color:var(--muted); }
-  .streak-hud span { font-family:'Fredoka One',cursive; font-size:1.5rem; }
+  .streak-hud span { font-family:var(--font-heading); font-size:1.5rem; }
   .streak-q { margin-top:1rem; font-weight:800; font-size:1.05rem; text-align:center;
               padding:1rem; border-radius:14px; background:var(--btn); border:1.5px solid var(--bd); }
   .streak-opts { display:flex; gap:.6rem; margin-top:.8rem; flex-wrap:wrap; }
@@ -269,7 +242,7 @@
   .feedback-line { margin-top:.7rem; font-weight:800; font-size:.95rem; }
 
   /* Finish */
-  .finish-beans { font-family:'Fredoka One',cursive; font-size:2.6rem; color:var(--accent);
+  .finish-beans { font-family:var(--font-heading); font-size:2.6rem; color:var(--accent);
                   text-align:center; margin:.5rem 0; }
   .finish-badge { text-align:center; font-weight:900; font-size:1.05rem; }
   .cap-note { text-align:center; font-size:.85rem; color:var(--muted); font-weight:700; margin-top:.6rem; }
@@ -290,38 +263,50 @@
     .rev-card, .tier-card, .meter { flex:1 1 100%; }
     .myth-btns button, .streak-opts button { flex:1 1 100%; }
   }
+
+  /* ── New design (Dec 11): navy vc-site.css header and footer; everything else keeps its own rules ── */
+  #stars, .stars { display: none; }   /* old star field: its script still runs, nothing shows */
+  .lesson-hero { gap: .75rem; padding: 24px 0 28px; }
+  .vc-header .chip-row { justify-content: flex-start; margin: 0; }
+  .vc-header .chip { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.32); color: var(--on-navy); }
+  .vc-header .chip.bean { background: var(--subject-tint); border-color: var(--subject-tint); color: var(--subject); }
+  .vc-header h1.vc-page-title { margin: 0; background: none; -webkit-text-fill-color: currentColor; color: var(--on-navy); }
+  body { font-size: 1rem; }   /* keep the page's own rem sizing (vc-site.css sets a px body size) */
+  .vc-header .subtitle { margin: 0; color: var(--on-navy-soft); font-size: 1.05rem; font-weight: 400; }
+  .vc-header .login-hint { margin: 0; color: var(--on-navy-soft); font-size: .9rem; }
+  .vc-header .login-hint a, .vc-header .login-hint b { color: var(--on-navy); }
+  .head-wrap + .progress-wrap, .vc-header + .progress-wrap { margin-top: 0; }
 </style>
 </head>
 <body class="theme-night">
 <canvas id="stars"></canvas>
 
-<div class="wrapper head-wrap">
-
-  <div class="top-row">
-    <a class="back-link" href="/standard5/science/">← Back to Science</a>
-    <div class="theme-bar" id="themeBar">
-      <button class="theme-btn" data-t="night">🌙 Night</button>
-      <button class="theme-btn" data-t="sunny">☀️ Sunny</button>
-      <button class="theme-btn" data-t="cloudy">☁️ Cloudy</button>
-      <button class="theme-btn" data-t="nature">🌿 Nature</button>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard5/science/" aria-label="Back to Science"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Science</span></a>
+      </div>
+    </nav>
+    <div class="vc-hero lesson-hero">
+      <div class="chip-row">
+        <span class="chip">Standard 5 · Science</span>
+        <span class="chip">Week 1 · SC 1.09</span>
+        <span class="chip bean" id="beanPill">🌱 0 beans</span>
+        <span class="chip" id="tierChip" style="display:none;"></span>
+      </div>
+      <h1 class="vc-page-title">Technology &amp; Climate Change</h1>
+      <p class="subtitle">Practice time! Cement what Mr. EdLo taught you this week.</p>
+      <p class="login-hint" id="loginHint">
+        <a href="/login/">Log in</a> to save your beans 🌱 to your account.
+      </p>
     </div>
   </div>
-
-  <header class="lesson-head">
-    <div class="chip-row">
-      <span class="chip">Standard 5 · Science</span>
-      <span class="chip">Week 1 · SC 1.09</span>
-      <span class="chip bean" id="beanPill">🌱 0 beans</span>
-      <span class="chip" id="tierChip" style="display:none;"></span>
-    </div>
-    <h1>Technology &amp; Climate Change</h1>
-    <p class="subtitle">Practice time! Cement what Mr. EdLo taught you this week.</p>
-    <p class="login-hint" id="loginHint">
-      <a href="/login/">Log in</a> to save your beans 🌱 to your account.
-    </p>
-  </header>
-
-</div><!-- /wrapper -->
+</header>
 
 <!-- Sticky progress bar — stays visible while scrolling, like the tests -->
 <div class="progress-wrap">
@@ -354,17 +339,17 @@
         </defs>
         <rect x="0" y="0" width="640" height="300" rx="16" fill="#10254a"/>
         <rect x="30" y="105" width="180" height="90" rx="14" fill="#1d3b74" stroke="#4DABF7" stroke-width="2.5"/>
-        <text x="120" y="143" text-anchor="middle" font-family="Nunito, sans-serif" font-size="19" font-weight="800" fill="#ffffff">⚙️ TECHNOLOGY</text>
-        <text x="120" y="170" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12.5" fill="#bcd3f5">tools &amp; machines</text>
+        <text x="120" y="143" text-anchor="middle" font-family="Andika, sans-serif" font-size="19" font-weight="800" fill="#ffffff">⚙️ TECHNOLOGY</text>
+        <text x="120" y="170" text-anchor="middle" font-family="Andika, sans-serif" font-size="12.5" fill="#bcd3f5">tools &amp; machines</text>
         <rect x="430" y="105" width="180" height="90" rx="14" fill="#5c3a10" stroke="#FFD43B" stroke-width="2.5"/>
-        <text x="520" y="143" text-anchor="middle" font-family="Nunito, sans-serif" font-size="19" font-weight="800" fill="#ffffff">🌡️ WARMER</text>
-        <text x="520" y="168" text-anchor="middle" font-family="Nunito, sans-serif" font-size="19" font-weight="800" fill="#ffffff">PLANET</text>
+        <text x="520" y="143" text-anchor="middle" font-family="Andika, sans-serif" font-size="19" font-weight="800" fill="#ffffff">🌡️ WARMER</text>
+        <text x="520" y="168" text-anchor="middle" font-family="Andika, sans-serif" font-size="19" font-weight="800" fill="#ffffff">PLANET</text>
         <path d="M 215 118 C 300 62, 360 62, 425 118" fill="none" stroke="#e8590c" stroke-width="4" marker-end="url(#arrA)"/>
-        <text x="320" y="36" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800" fill="#ffb38a">Some technology RELEASES greenhouse gases</text>
-        <text x="320" y="56" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#ffb38a">vehicles · factories · refrigeration</text>
+        <text x="320" y="36" text-anchor="middle" font-family="Andika, sans-serif" font-size="13.5" font-weight="800" fill="#ffb38a">Some technology RELEASES greenhouse gases</text>
+        <text x="320" y="56" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" fill="#ffb38a">vehicles · factories · refrigeration</text>
         <path d="M 425 185 C 360 238, 300 238, 215 185" fill="none" stroke="#0CA678" stroke-width="4" marker-end="url(#arrB)"/>
-        <text x="320" y="255" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800" fill="#7fe0c3">Other technology SLOWS the warming</text>
-        <text x="320" y="275" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#7fe0c3">solar panels · electric buses · efficient stoves</text>
+        <text x="320" y="255" text-anchor="middle" font-family="Andika, sans-serif" font-size="13.5" font-weight="800" fill="#7fe0c3">Other technology SLOWS the warming</text>
+        <text x="320" y="275" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" fill="#7fe0c3">solar panels · electric buses · efficient stoves</text>
       </svg>
       <p class="fig-cap">The two-way climate loop — technology sits on BOTH sides.</p>
     </div>
@@ -475,7 +460,12 @@
 
 </div>
 
-<footer class="site-footer">© 2026 Mr. EdLo's Virtual Classroom — Standard 5 · Belize · All rights reserved.</footer>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Standard 5 Science · Belize</span>
+    <span>© 2026 · All rights reserved</span>
+  </div>
+</footer>
 <div id="toast"></div>
 
 <script>
@@ -1379,14 +1369,14 @@ function finish(){
         'border:1px solid var(--bd,rgba(255,255,255,.09));border-radius:20px;' +
         'padding:2.2rem 1.6rem;">' +
           '<div style="font-size:3rem;line-height:1;margin-bottom:.6rem;">\uD83D\uDD12</div>' +
-          '<h1 style="font-family:\'Fredoka One\',cursive;font-weight:400;font-size:1.5rem;' +
+          '<h1 style="font-family:Lexend,sans-serif;font-weight:400;font-size:1.5rem;' +
           'margin-bottom:.7rem;">This lesson opens later</h1>' +
-          '<p style="font-family:Nunito,sans-serif;font-size:1rem;line-height:1.6;opacity:.85;">' +
+          '<p style="font-family:Andika,sans-serif;font-size:1rem;line-height:1.6;opacity:.85;">' +
             'Standard 5 Science is open through <strong>Week ' + released + '</strong> right now. ' +
             'This is Week ' + THIS_WEEK + ' \u2014 Mr. EdLo will open it when the class gets there.' +
           '</p>' +
           '<p style="margin-top:1.4rem;">' +
-            '<a href="' + HUB_URL + '" style="font-family:Nunito,sans-serif;font-weight:800;' +
+            '<a href="' + HUB_URL + '" style="font-family:Andika,sans-serif;font-weight:800;' +
             'text-decoration:none;background:#20C997;color:#0d1f1a;padding:12px 22px;' +
             'border-radius:999px;display:inline-block;min-height:44px;line-height:20px;">' +
             '\u2190 Back to Science lessons</a>' +
