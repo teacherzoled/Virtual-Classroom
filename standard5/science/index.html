@@ -4,543 +4,204 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Science — Standard 5 · Mr. EdLo's Virtual Classroom</title>
-<link rel="icon" href="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  /* ═══════════════════════════════════════════
-     THEME VARIABLES
-  ═══════════════════════════════════════════ */
-
-  :root, body.theme-night {
-    --bg:            #0d1f1a;
-    --body-color:    #ffffff;
-    --card-bg:       rgba(255,255,255,0.06);
-    --card-border:   rgba(255,255,255,0.09);
-    --card-border-h: rgba(32,201,151,0.40);
-    --card-shadow:   rgba(0,0,0,0.45);
-    --card-desc:     rgba(255,255,255,0.48);
-    --section-lbl:   rgba(255,255,255,0.32);
-    --subtitle-c:    rgba(255,255,255,0.52);
-    --welcome-bg:    linear-gradient(135deg,#0d2b22,#102d25);
-    --welcome-border:rgba(32,201,151,0.15);
-    --welcome-text:  rgba(255,255,255,0.65);
-    --header-name:   rgba(255,255,255,0.55);
-    --badge-bg:      rgba(32,201,151,0.12);
-    --badge-border:  rgba(32,201,151,0.22);
-    --badge-color:   rgba(32,201,151,0.85);
-    --top-badge-bg:  #20C997;
-    --top-badge-c:   #0d1f1a;
-    --h1-grad:       linear-gradient(135deg,#fff 0%,#20C997 55%,#69DB7C 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.50) 100%);
-    --footer-border: rgba(255,255,255,0.07);
-    --footer-name:   rgba(255,255,255,0.38);
-    --footer-tag:    rgba(255,255,255,0.43);
-    --footer-copy:   rgba(255,255,255,0.18);
-    --back-top-bg:   #20C997;
-    --back-top-c:    #0d1f1a;
-    --back-color:    rgba(255,255,255,0.38);
-    --back-hover:    #20C997;
-    --radial1:       rgba(32,201,151,0.12);
-    --radial2:       rgba(105,219,124,0.08);
-    --star-show:     1;
-    --tab-border:    rgba(255,255,255,0.12);
-    --tab-color:     rgba(255,255,255,0.40);
-    --tab-hover-b:   rgba(32,201,151,0.35);
-    --tab-hover-c:   #20C997;
-    --tab-active-bg: #20C997;
-    --tab-active-c:  #0d1f1a;
-    --tab-shadow:    rgba(32,201,151,0.30);
-    --cycle-bg:      rgba(32,201,151,0.07);
-    --cycle-border:  rgba(32,201,151,0.18);
-    --cycle-color:   #20C997;
-    --mol-color:     rgba(32,201,151,0.25);
-    --graded-bg:     rgba(255,215,0,0.12);
-    --graded-border: rgba(255,215,0,0.28);
-    --graded-color:  #FFD43B;
-    --grad-bar:      linear-gradient(90deg,#20C997,#69DB7C,#4DABF7,#9775FA);
-  }
-
-  body.theme-sunny {
-    --bg:            #fffbea;
-    --body-color:    #2d2000;
-    --card-bg:       rgba(255,255,255,0.75);
-    --card-border:   rgba(200,150,0,0.18);
-    --card-border-h: rgba(200,120,0,0.45);
-    --card-shadow:   rgba(180,100,0,0.18);
-    --card-desc:     rgba(80,50,0,0.55);
-    --section-lbl:   rgba(120,80,0,0.50);
-    --subtitle-c:    rgba(100,60,0,0.65);
-    --welcome-bg:    linear-gradient(135deg,#fff8d6,#ffeea0);
-    --welcome-border:rgba(200,150,0,0.25);
-    --welcome-text:  rgba(80,50,0,0.70);
-    --header-name:   #b35c00;
-    --badge-bg:      rgba(255,180,0,0.15);
-    --badge-border:  rgba(255,160,0,0.30);
-    --badge-color:   #8a4800;
-    --top-badge-bg:  #FF922B;
-    --top-badge-c:   #fff;
-    --h1-grad:       linear-gradient(135deg,#b35c00 0%,#e67e00 50%,#f5a623 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(255,200,50,0.18) 100%);
-    --footer-border: rgba(200,150,0,0.20);
-    --footer-name:   rgba(100,60,0,0.50);
-    --footer-tag:    rgba(100,60,0,0.55);
-    --footer-copy:   rgba(100,60,0,0.30);
-    --back-top-bg:   #FF922B;
-    --back-top-c:    #fff;
-    --back-color:    rgba(120,80,0,0.55);
-    --back-hover:    #b35c00;
-    --radial1:       rgba(255,220,80,0.25);
-    --radial2:       rgba(255,160,30,0.18);
-    --star-show:     0;
-    --tab-border:    rgba(200,150,0,0.30);
-    --tab-color:     rgba(120,80,0,0.60);
-    --tab-hover-b:   rgba(200,120,0,0.50);
-    --tab-hover-c:   #b35c00;
-    --tab-active-bg: #FF922B;
-    --tab-active-c:  #fff;
-    --tab-shadow:    rgba(255,146,43,0.30);
-    --cycle-bg:      rgba(255,180,0,0.12);
-    --cycle-border:  rgba(200,150,0,0.30);
-    --cycle-color:   #8a4800;
-    --mol-color:     rgba(200,140,0,0.20);
-    --graded-bg:     rgba(180,100,0,0.10);
-    --graded-border: rgba(180,100,0,0.28);
-    --graded-color:  #a05c00;
-    --grad-bar:      linear-gradient(90deg,#FF922B,#f5a623,#0077cc,#7a3abf);
-  }
-
-  body.theme-cloudy {
-    --bg:            #e8edf2;
-    --body-color:    #1c2533;
-    --card-bg:       rgba(255,255,255,0.72);
-    --card-border:   rgba(100,130,160,0.18);
-    --card-border-h: rgba(80,110,150,0.40);
-    --card-shadow:   rgba(50,80,120,0.15);
-    --card-desc:     rgba(40,60,90,0.55);
-    --section-lbl:   rgba(60,90,130,0.50);
-    --subtitle-c:    rgba(40,65,100,0.65);
-    --welcome-bg:    linear-gradient(135deg,#dce6f0,#c8d8e8);
-    --welcome-border:rgba(100,140,180,0.22);
-    --welcome-text:  rgba(30,55,85,0.70);
-    --header-name:   #2c5282;
-    --badge-bg:      rgba(100,140,200,0.12);
-    --badge-border:  rgba(80,120,180,0.25);
-    --badge-color:   #2c5282;
-    --top-badge-bg:  #4A90D9;
-    --top-badge-c:   #fff;
-    --h1-grad:       linear-gradient(135deg,#1a365d 0%,#2b6cb0 50%,#4299e1 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(100,140,200,0.15) 100%);
-    --footer-border: rgba(80,120,180,0.18);
-    --footer-name:   rgba(30,60,100,0.50);
-    --footer-tag:    rgba(30,60,100,0.55);
-    --footer-copy:   rgba(30,60,100,0.30);
-    --back-top-bg:   #4A90D9;
-    --back-top-c:    #fff;
-    --back-color:    rgba(60,90,130,0.55);
-    --back-hover:    #2c5282;
-    --radial1:       rgba(150,190,240,0.30);
-    --radial2:       rgba(100,140,200,0.20);
-    --star-show:     0;
-    --tab-border:    rgba(80,120,180,0.28);
-    --tab-color:     rgba(60,90,130,0.60);
-    --tab-hover-b:   rgba(80,110,150,0.50);
-    --tab-hover-c:   #2c5282;
-    --tab-active-bg: #4A90D9;
-    --tab-active-c:  #fff;
-    --tab-shadow:    rgba(74,144,217,0.30);
-    --cycle-bg:      rgba(100,140,200,0.12);
-    --cycle-border:  rgba(80,120,180,0.28);
-    --cycle-color:   #2c5282;
-    --mol-color:     rgba(80,120,180,0.20);
-    --graded-bg:     rgba(100,70,0,0.08);
-    --graded-border: rgba(120,80,0,0.25);
-    --graded-color:  #7a5000;
-    --grad-bar:      linear-gradient(90deg,#4A90D9,#4299e1,#0d9488,#7c3aed);
-  }
-
-  body.theme-nature {
-    --bg:            #f0f7ee;
-    --body-color:    #1a2e10;
-    --card-bg:       rgba(255,255,255,0.72);
-    --card-border:   rgba(60,120,40,0.18);
-    --card-border-h: rgba(40,100,20,0.40);
-    --card-shadow:   rgba(20,80,10,0.15);
-    --card-desc:     rgba(30,70,15,0.55);
-    --section-lbl:   rgba(40,90,20,0.50);
-    --subtitle-c:    rgba(30,75,15,0.65);
-    --welcome-bg:    linear-gradient(135deg,#d8f0ce,#c4e8b8);
-    --welcome-border:rgba(60,140,30,0.22);
-    --welcome-text:  rgba(20,65,10,0.70);
-    --header-name:   #276221;
-    --badge-bg:      rgba(60,140,30,0.12);
-    --badge-border:  rgba(50,120,20,0.28);
-    --badge-color:   #276221;
-    --top-badge-bg:  #4CAF50;
-    --top-badge-c:   #fff;
-    --h1-grad:       linear-gradient(135deg,#1b4d0f 0%,#2e7d1a 50%,#66bb44 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(60,140,30,0.12) 100%);
-    --footer-border: rgba(50,120,20,0.18);
-    --footer-name:   rgba(20,70,10,0.50);
-    --footer-tag:    rgba(20,70,10,0.55);
-    --footer-copy:   rgba(20,70,10,0.30);
-    --back-top-bg:   #4CAF50;
-    --back-top-c:    #fff;
-    --back-color:    rgba(40,90,20,0.55);
-    --back-hover:    #276221;
-    --radial1:       rgba(100,200,60,0.22);
-    --radial2:       rgba(60,160,30,0.16);
-    --star-show:     0;
-    --tab-border:    rgba(50,120,20,0.28);
-    --tab-color:     rgba(40,90,20,0.60);
-    --tab-hover-b:   rgba(40,100,20,0.50);
-    --tab-hover-c:   #276221;
-    --tab-active-bg: #4CAF50;
-    --tab-active-c:  #fff;
-    --tab-shadow:    rgba(76,175,80,0.30);
-    --cycle-bg:      rgba(60,140,30,0.12);
-    --cycle-border:  rgba(50,120,20,0.28);
-    --cycle-color:   #276221;
-    --mol-color:     rgba(50,120,20,0.18);
-    --graded-bg:     rgba(80,50,0,0.08);
-    --graded-border: rgba(100,60,0,0.22);
-    --graded-color:  #6b3f00;
-    --grad-bar:      linear-gradient(90deg,#4CAF50,#66bb44,#1565c0,#4a148c);
-  }
-
-  /* ═══════════════════════════════════════════
-     BASE
-  ═══════════════════════════════════════════ */
-  html { overflow-x: hidden; }
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
-    color: var(--body-color);
-    min-height: 100vh;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: background 0.5s ease, color 0.5s ease;
-  }
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 20%, var(--radial1) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 80%, var(--radial2) 0%, transparent 60%);
-    pointer-events: none; z-index: 0;
-    transition: background 0.5s ease;
-  }
-
-  .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: var(--star-show,1); transition: opacity 0.5s ease; }
-  .star  { position: absolute; border-radius: 50%; background: #fff; animation: twinkle var(--d,3s) ease-in-out infinite var(--delay,0s); opacity: 0; }
-  @keyframes twinkle {
-    0%,100% { opacity:0; transform:scale(1); }
-    50%      { opacity:var(--op,0.5); transform:scale(1.3); }
-  }
-
-  #mol-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.6; transition: opacity 0.5s; }
-
-  .wrapper { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 0 max(1rem, 4vw) 2rem; flex: 1; }
-
-  /* Theme bar */
-  .theme-bar {
-    position: relative; z-index: 10;
-    display: flex; justify-content: center; gap: 0.5rem;
-    padding: 0.55rem 1rem;
-    background: rgba(0,0,0,0.22);
-    border-bottom: 1px solid rgba(0,0,0,0.12);
-    flex-wrap: wrap;
-  }
-  body.theme-sunny  .theme-bar,
-  body.theme-cloudy .theme-bar,
-  body.theme-nature .theme-bar { background: rgba(0,0,0,0.05); }
-  .theme-btn {
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.85rem; padding: 5px 18px; border-radius: 999px;
-    border: 2px solid transparent;
-    background: rgba(128,128,128,0.12);
-    color: var(--body-color); cursor: pointer; opacity: 0.6;
-    transition: all 0.22s ease;
-  }
-  .theme-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-  .theme-btn.active { opacity:1; background:var(--top-badge-bg); color:var(--top-badge-c); box-shadow:0 3px 12px rgba(0,0,0,.20); }
-
-  /* Site header */
-  .site-header { display:flex; align-items:center; justify-content:space-between; padding:1.2rem 0 0; animation:fadeDown 0.6s ease both; }
-  .site-header-logo { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
-  .site-header-logo img { height:48px; width:auto; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.25); }
-  .site-header-logo span { font-family:'Fredoka One',cursive; font-size:1.15rem; color:var(--header-name); letter-spacing:.02em; transition:color .4s; }
-  .header-badge { display:inline-block; background:var(--badge-bg); border:1px solid var(--badge-border); color:var(--badge-color); font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:5px 14px; border-radius:999px; transition:all .4s; }
-
-  .back-link { display:inline-flex; align-items:center; gap:6px; margin-top:1.4rem; font-size:.8rem; font-weight:700; color:var(--back-color); text-decoration:none; transition:color .2s; letter-spacing:.04em; }
-  .back-link:hover { color:var(--back-hover); }
-
-  /* Header */
-  header { text-align:center; padding:2.5rem 1rem 2rem; animation:fadeDown .7s ease both; }
-  @keyframes fadeDown { from{opacity:0;transform:translateY(-24px)} to{opacity:1;transform:translateY(0)} }
-  .badge { display:inline-block; background:var(--top-badge-bg); color:var(--top-badge-c); font-size:.75rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 14px; border-radius:999px; margin-bottom:1rem; animation:pop .5s cubic-bezier(.36,1.5,.6,1) .3s both; }
-  @keyframes pop { from{opacity:0;transform:scale(.7)} to{opacity:1;transform:scale(1)} }
-  h1 { font-family:'Fredoka One',cursive; font-size:clamp(2.4rem,6vw,3.8rem); line-height:1.1; margin-bottom:.5rem; background:var(--h1-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  .subtitle { font-size:1.05rem; font-weight:600; color:var(--subtitle-c); transition:color .4s; }
-
-  .section-label { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--section-lbl); margin:2.5rem 0 1rem; transition:color .4s; }
-
-  /* Welcome */
-  .welcome { background:var(--welcome-bg); border:1.5px solid var(--welcome-border); border-radius:18px; padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1rem; margin-bottom:.5rem; animation:fadeDown .7s ease .2s both; transition:background .4s,border-color .4s; }
-  .welcome-icon { font-size:2rem; flex-shrink:0; }
-  .welcome-text { font-size:.9rem; color:var(--welcome-text); line-height:1.6; transition:color .4s; }
-  .welcome-text strong { color:var(--body-color); }
+  /* Science page parts. Values come from vc-site.css tokens; sizes in rem so the
+     text-size button (html.zoom-1..3) still makes the cards bigger. */
+  .vc-subject-page { --subject: var(--science); --subject-tint: var(--science-tint); }
 
   /* Tabs */
-  .tabs-wrap { display:flex; justify-content:center; gap:.5rem; margin:2rem 0 0; animation:fadeDown .6s ease .25s both; flex-wrap:wrap; }
-  .tab-btn { font-family:'Fredoka One',cursive; font-size:1rem; padding:8px 22px; border-radius:999px; border:2px solid var(--tab-border); background:transparent; color:var(--tab-color); cursor:pointer; transition:all .22s ease; letter-spacing:.02em; }
-  .tab-btn:hover { border-color:var(--tab-hover-b); color:var(--tab-hover-c); }
-  .tab-btn.active { background:var(--tab-active-bg); border-color:var(--tab-active-bg); color:var(--tab-active-c); box-shadow:0 4px 18px var(--tab-shadow); }
-  .tab-panel { display:none; animation:riseUp .4s ease both; }
-  .tab-panel.active { display:block; }
-  @keyframes riseUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .tabs-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tab-btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    min-height: 2.75rem; padding: .625rem 1.125rem;
+    border: 1px solid var(--line); border-radius: var(--radius-pill);
+    background: var(--card); color: var(--ink);
+    font-family: var(--font-body); font-weight: 700; font-size: 1rem; line-height: 1.2;
+    cursor: pointer;
+  }
+  .tab-btn i { font-size: 1.25rem; color: var(--aqua-700); }
+  .tab-btn:hover { border-color: var(--aqua-700); }
+  .tab-btn.active { background: var(--aqua-700); border-color: var(--aqua-700); color: #fff; }
+  .tab-btn.active i { color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
 
-  /* Cycle divider */
-  .cycle-divider { display:flex; align-items:center; gap:.75rem; margin:2.2rem 0 1rem; animation:riseUp .4s ease both; }
-  .cycle-divider-label { font-family:'Fredoka One',cursive; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; background:var(--cycle-bg); border:1px solid var(--cycle-border); color:var(--cycle-color); padding:4px 14px; border-radius:999px; white-space:nowrap; flex-shrink:0; transition:all .4s; }
-  .cycle-divider-line  { flex:1; height:1px; background:var(--cycle-border); transition:background .4s; }
+  /* Cycle headings and section notes */
+  .cycle-divider { display: flex; align-items: center; gap: .75rem; margin: 2rem 0 1rem; }
+  .tab-panel > .cycle-divider:first-child { margin-top: .5rem; }
+  .cycle-divider-label { font-family: var(--font-heading); font-weight: 500; font-size: 1.25rem; line-height: 1.25; color: var(--ink); }
+  .cycle-divider-line { flex: 1; height: 1px; background: var(--line-dashed); }
+  .section-label { margin: .5rem 0 1rem; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
 
-  /* Cards */
-  .grid { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
-  .grid .card { flex:0 1 260px; }
+  /* Card list: one card per row (approved look, 11 Dec): coloured block with the picture
+     on the left, text in the middle, the action on the right. */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 
+  /* Cards: lesson (.card), activity / assessment (.wide-card), lab / power-up (.lab-card) */
+  .card, .wide-card, .lab-card {
+    display: grid; column-gap: 1.25rem; overflow: hidden;
+    border: 1px solid var(--line); border-radius: var(--radius-card);
+    background: var(--card); color: var(--ink); text-decoration: none;
+    box-shadow: 0 1px 3px rgba(15, 42, 82, .08);
+  }
   .card {
-    position:relative; display:flex; flex-direction:column; align-items:flex-start;
-    padding:1.4rem 1.3rem 1.2rem; border-radius:18px;
-    background:var(--card-bg); border:1.5px solid var(--card-border);
-    text-decoration:none; color:var(--body-color); overflow:hidden;
-    transition:transform .22s cubic-bezier(.22,.68,0,1.2),border-color .2s,box-shadow .2s,background .4s;
-    animation:riseUp .5s ease both; cursor:pointer;
+    grid-template-columns: 5.5rem 1fr auto;
+    grid-template-rows: minmax(1rem, 1fr) auto auto auto auto minmax(1rem, 1fr);
+    grid-template-areas: "icon . act" "icon num act" "icon title act" "icon desc act" "icon tags act" "icon . act";
   }
-  .card:hover { transform:translateY(-6px) scale(1.02); border-color:var(--card-border-h); box-shadow:0 12px 40px var(--card-shadow); }
-  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:18px 18px 0 0; background:var(--accent,#20C997); }
-  .card-num   { font-size:.68rem; font-weight:800; letter-spacing:.08em; color:var(--section-lbl); margin-bottom:.35rem; text-transform:uppercase; }
-  .card-icon  { font-size:2.2rem; margin-bottom:.7rem; line-height:1; }
-  .card-title { font-family:'Fredoka One',cursive; font-size:1.15rem; margin-bottom:.25rem; color:var(--accent,#20C997); line-height:1.2; }
-  .card-desc  { font-size:.78rem; color:var(--card-desc); font-weight:600; line-height:1.4; transition:color .4s; }
-  .card-tags  { display:flex; gap:5px; flex-wrap:wrap; margin-top:.55rem; }
-  .tag { font-size:.6rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:rgba(32,201,151,0.08); color:var(--section-lbl); border:1px solid var(--card-border); }
+  .wide-card, .lab-card {
+    grid-template-columns: 5.5rem 1fr auto;
+    grid-template-areas: "icon body act";
+  }
+  a.card[href]:hover, a.wide-card[href]:hover, a.lab-card[href]:hover { box-shadow: 0 4px 14px rgba(15, 42, 82, .16); }
 
-  /* Graded badge */
-  .graded-badge { font-size:.6rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; padding:2px 9px; border-radius:999px; background:var(--graded-bg); color:var(--graded-color); border:1px solid var(--graded-border); transition:all .4s; }
-
-  .card-arrow { position:absolute; bottom:1rem; right:1.1rem; font-size:1rem; opacity:0; transform:translateX(-6px); transition:opacity .2s,transform .2s; color:var(--accent,#20C997); }
-  .card:hover .card-arrow { opacity:1; transform:translateX(0); }
-
-  /* Coming-soon */
-  .card.soon, .wide-card.soon, .lab-card.soon { opacity:.46; pointer-events:none; cursor:default; }
-  .card.soon::after, .wide-card.soon::after, .lab-card.soon::after {
-    content:'Coming Soon'; position:absolute; top:.65rem; right:.8rem;
-    font-size:.58rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:999px;
-    padding:2px 8px; color:var(--badge-color);
+  .card-icon, .wide-icon, .lab-icon {
+    grid-area: icon; display: flex; align-items: center; justify-content: center;
+    background: var(--subject);
+  }
+  .card-icon img, .wide-icon img, .lab-icon img {
+    width: 3.25rem; height: 3.25rem; padding: .5rem; border-radius: 50%; background: #fff;
   }
 
-  /* ═══ Progressive lesson unlock (IDEAS #8) ═══
-     A LOCKED card is a week that exists but Mr. EdLo has not released yet.
-     Distinct from .soon, which means the lesson is not written. Cards render
-     locked in the HTML and are opened by JS, so a slow network or a failed
-     fetch leaves them locked rather than briefly exposing the whole year. */
-  .card.locked { opacity:.5; pointer-events:none; cursor:default; }
-  .card.locked::after {
-    content:'🔒 Opens Later'; position:absolute; top:.65rem; right:.8rem;
-    font-size:.58rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:999px;
-    padding:2px 8px; color:var(--badge-color);
+  .card-num { grid-area: num; font-size: .875rem; font-weight: 700; line-height: 1.3; color: var(--ink-soft); }
+  .card-title { grid-area: title; margin-top: .125rem; }
+  .card-desc  { grid-area: desc; }
+  .card-tags  { grid-area: tags; }
+  .card-title, .wide-title, .lab-title {
+    font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--ink);
   }
-  .card.locked .card-arrow { display:none; }
+  .card-desc, .wide-desc, .lab-desc { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+  .wide-body, .lab-body { grid-area: body; min-width: 0; padding: 1rem 0; display: flex; flex-direction: column; gap: .25rem; }
+  .card-arrow { display: none; }
 
-  /* Animation delays */
-  .card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.10s}.card:nth-child(3){animation-delay:.15s}
-  .card:nth-child(4){animation-delay:.20s}.card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.30s}
-  .card:nth-child(7){animation-delay:.35s}.card:nth-child(8){animation-delay:.40s}.card:nth-child(9){animation-delay:.45s}
-  .card:nth-child(n+10){animation-delay:.50s}
-
-  /* Wide cards (activities / assessments) */
-  .wide-card {
-    flex:0 1 340px;
-    position:relative; display:flex; align-items:center; gap:1rem;
-    padding:1.1rem 1.3rem; border-radius:18px;
-    background:var(--card-bg); border:1.5px solid var(--card-border);
-    text-decoration:none; color:var(--body-color); overflow:hidden;
-    transition:transform .22s cubic-bezier(.22,.68,0,1.2),border-color .2s,box-shadow .2s,background .4s;
-    animation:riseUp .5s ease both; cursor:pointer;
+  .card-tags, .wide-foot, .lab-meta { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .375rem; }
+  .tag, .wide-badge, .lab-tag, .graded-badge {
+    display: inline-flex; align-items: center; gap: .25rem;
+    padding: .125rem .625rem; border-radius: var(--radius-pill);
+    font-size: .875rem; font-weight: 700; line-height: 1.4;
+    background: var(--soon-badge); color: var(--ink-soft);
   }
-  .wide-card:hover { transform:translateY(-5px) scale(1.015); border-color:var(--card-border-h); box-shadow:0 10px 32px var(--card-shadow); }
-  .wide-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:18px 18px 0 0; background:var(--accent,#20C997); }
-  .wide-icon  { font-size:2.1rem; flex-shrink:0; line-height:1; }
-  .wide-body  { flex:1; min-width:0; }
-  .wide-title { font-family:'Fredoka One',cursive; font-size:1.02rem; color:var(--accent,#20C997); line-height:1.2; margin-bottom:3px; }
-  .wide-desc  { font-size:.75rem; color:var(--card-desc); font-weight:600; line-height:1.4; }
-  .wide-foot  { display:flex; gap:6px; align-items:center; margin-top:.45rem; flex-wrap:wrap; }
-  .wide-badge { font-size:.6rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:var(--badge-bg); color:var(--badge-color); border:1px solid var(--badge-border); flex-shrink:0; white-space:nowrap; transition:all .4s; }
+  .graded-badge { background: var(--subject-tint); color: var(--subject); }
 
-  /* Assessment type colours */
-  .assess-quiz { --accent:#69DB7C; }
-  .assess-test { --accent:#20C997; }
-  .assess-c2-quiz { --accent:#74C0FC; }
-  .assess-c2-test { --accent:#4DABF7; }
-  .assess-c3-quiz { --accent:#FFA94D; }
-  .assess-c3-test { --accent:#FF922B; }
-  .assess-c4-quiz { --accent:#F0ABFC; }
-  .assess-c4-test { --accent:#F783AC; }
-
-  /* Std5: darker assessment accents on light themes for readability */
-  body.theme-sunny .assess-quiz,    body.theme-cloudy .assess-quiz,    body.theme-nature .assess-quiz    { --accent:#2e7d32; }
-  body.theme-sunny .assess-test,    body.theme-cloudy .assess-test,    body.theme-nature .assess-test    { --accent:#0f766e; }
-  body.theme-sunny .assess-c2-quiz, body.theme-cloudy .assess-c2-quiz, body.theme-nature .assess-c2-quiz { --accent:#1e88e5; }
-  body.theme-sunny .assess-c2-test, body.theme-cloudy .assess-c2-test, body.theme-nature .assess-c2-test { --accent:#1565c0; }
-  body.theme-sunny .assess-c3-quiz, body.theme-cloudy .assess-c3-quiz, body.theme-nature .assess-c3-quiz { --accent:#b45309; }
-  body.theme-sunny .assess-c3-test, body.theme-cloudy .assess-c3-test, body.theme-nature .assess-c3-test { --accent:#c2410c; }
-  body.theme-sunny .assess-c4-quiz, body.theme-cloudy .assess-c4-quiz, body.theme-nature .assess-c4-quiz { --accent:#a21caf; }
-  body.theme-sunny .assess-c4-test, body.theme-cloudy .assess-c4-test, body.theme-nature .assess-c4-test { --accent:#be185d; }
-
-  /* Lab cards */
-  .lab-card {
-    flex:0 1 420px;
-    position:relative; display:flex; align-items:flex-start; gap:1.1rem;
-    padding:1.3rem 1.4rem 1.2rem; border-radius:18px;
-    background:var(--card-bg); border:1.5px solid var(--card-border);
-    text-decoration:none; color:var(--body-color); overflow:hidden;
-    transition:transform .22s cubic-bezier(.22,.68,0,1.2),border-color .2s,box-shadow .2s,background .4s;
-    animation:riseUp .5s ease both; cursor:pointer;
+  /* The action on the right: Open (ready), Coming soon (not written), Opens later (not released).
+     .locked is removed by the unlock script below when Mr. EdLo releases the week. */
+  .card::after, .wide-card::after, .lab-card::after {
+    grid-area: act; align-self: center; margin: 1rem 1.25rem 1rem 0;
+    padding: .625rem 1.125rem; border-radius: var(--radius-button);
+    font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap;
+    content: 'Open \203A'; background: var(--subject); color: #fff;
   }
-  .lab-card:hover { transform:translateY(-5px) scale(1.015); border-color:var(--card-border-h); box-shadow:0 10px 32px var(--card-shadow); }
-  .lab-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:18px 18px 0 0; background:var(--accent,#20C997); }
-  .lab-icon  { font-size:2.4rem; flex-shrink:0; line-height:1; margin-top:2px; }
-  .lab-body  { flex:1; min-width:0; }
-  .lab-title { font-family:'Fredoka One',cursive; font-size:1.15rem; color:var(--accent,#20C997); line-height:1.2; margin-bottom:4px; }
-  .lab-desc  { font-size:.78rem; color:var(--card-desc); font-weight:600; line-height:1.45; }
-  .lab-meta  { display:flex; gap:6px; flex-wrap:wrap; margin-top:.55rem; }
-  .lab-tag   { font-size:.6rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; background:var(--badge-bg); color:var(--badge-color); border:1px solid var(--badge-border); }
+  .card.soon::after, .wide-card.soon::after, .lab-card.soon::after { content: 'Coming soon'; }
+  .card.locked::after { content: 'Opens later'; }
+  .soon::after, .locked::after { background: var(--soon-badge); color: var(--ink-soft); }
 
-  /* Subject Banner */
-  .subject-banner { width:100%; max-height:320px; object-fit:cover; border-radius:18px; margin-bottom:1.8rem; display:block; box-shadow:0 8px 32px rgba(0,0,0,0.35); }
- 
-  /* Footer */
-  .site-footer { position:relative; z-index:1; background:var(--footer-bg); border-top:1px solid var(--footer-border); padding:2rem max(1rem, 4vw); margin-top:3rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; transition:background .4s,border-color .4s; }
-  .site-footer::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--grad-bar); }
-  .footer-logo { display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem; }
-  .footer-logo img { height:36px; width:auto; border-radius:8px; opacity:.75; }
-  .footer-logo span { font-family:'Fredoka One',cursive; font-size:1rem; color:var(--footer-name); transition:color .4s; }
-  .footer-tagline { font-size:.82rem; font-weight:700; color:var(--footer-tag); letter-spacing:.03em; font-style:italic; transition:color .4s; text-align:center; }
-  .footer-copy    { font-size:.72rem; color:var(--footer-copy); font-weight:600; letter-spacing:.04em; margin-top:.2rem; transition:color .4s; text-align:center; }
-
-  #back-to-top { display:none; position:fixed; bottom:1.5rem; right:1.5rem; z-index:99; background:var(--back-top-bg); color:var(--back-top-c); border:none; border-radius:12px; width:42px; height:42px; font-size:1.2rem; font-weight:900; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.25); transition:background .2s,transform .2s,color .4s; align-items:center; justify-content:center; }
-  #back-to-top:hover { transform:translateY(-3px); filter:brightness(1.1); }
-
-  /* ── Zoom button ── */
-  #zoom-btn {
-    position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 99;
-    display: flex; align-items: center; gap: 6px;
-    background: var(--back-top-bg); color: var(--back-top-c);
-    border: none; border-radius: 12px;
-    padding: 0 14px; height: 42px;
-    font-family: 'Fredoka One', cursive; font-size: .9rem;
-    cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25);
-    transition: background .2s, transform .2s, color .4s;
-    user-select: none;
+  .card.soon, .wide-card.soon, .lab-card.soon, .card.locked {
+    background: var(--soon-bg); border: 1px dashed var(--line-dashed); box-shadow: none;
+    pointer-events: none; cursor: default;
   }
-  #zoom-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
-  #zoom-btn .zoom-icon { font-size: 1.1rem; line-height: 1; }
-  #zoom-btn .zoom-label { font-size: .78rem; font-weight: 900; letter-spacing: .04em; }
-  /* Zoom dots indicator */
+  .soon .card-title, .soon .wide-title, .soon .lab-title, .locked .card-title,
+  .soon .card-desc, .soon .wide-desc, .soon .lab-desc, .locked .card-desc,
+  .soon .card-num, .locked .card-num { color: var(--ink-muted); }
+  .soon .card-icon, .soon .wide-icon, .soon .lab-icon, .locked .card-icon { background: var(--line-dashed); }
+  .soon .card-icon img, .soon .wide-icon img, .soon .lab-icon img, .locked .card-icon img { opacity: .6; }
+  .soon .graded-badge { background: var(--soon-badge); color: var(--ink-soft); }
+
+  /* Fixed buttons: back to top (right) and text size (left) */
+  #back-to-top, #zoom-btn {
+    position: fixed; bottom: 1.5rem; z-index: 99;
+    align-items: center; justify-content: center;
+    min-width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--radius-button);
+    background: var(--aqua-700); color: #fff; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 42, 82, .25);
+  }
+  #back-to-top:hover, #zoom-btn:hover { background: var(--aqua-800); }
+  #back-to-top { display: none; right: 1.5rem; font-size: 1.25rem; }
+  #zoom-btn { display: flex; left: 1.5rem; gap: .375rem; padding: 0 .875rem; font-family: var(--font-body); font-weight: 700; }
+  #zoom-btn .zoom-icon { font-size: 1.25rem; }
+  #zoom-btn .zoom-label { font-size: .875rem; }
   #zoom-btn .zoom-dots { display: flex; gap: 3px; align-items: center; }
-  #zoom-btn .zoom-dots span {
-    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--back-top-c); opacity: .35;
-    transition: opacity .2s, transform .2s;
+  #zoom-btn .zoom-dots span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .4; }
+  #zoom-btn .zoom-dots span.on { opacity: 1; }
+  #zoom-btn::after {
+    content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 0;
+    padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+    background: var(--navy-900); color: #fff; font-size: .875rem; font-weight: 700;
+    opacity: 0; pointer-events: none;
   }
-  #zoom-btn .zoom-dots span.on { opacity: 1; transform: scale(1.25); }
+  #zoom-btn:hover::after, #zoom-btn:focus-visible::after { opacity: 1; }
 
-  /* Zoom levels applied to html root */
+  /* Text-size levels (zoom button) */
   html.zoom-1 { font-size: 115%; }
   html.zoom-2 { font-size: 130%; }
   html.zoom-3 { font-size: 150%; }
 
-  /* Tooltip on hover */
-  #zoom-btn::after {
-    content: attr(data-tip);
-    position: absolute; bottom: calc(100% + 8px); left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0,0,0,.75); color: #fff;
-    font-family: 'Nunito', sans-serif; font-size: .7rem; font-weight: 700;
-    padding: 4px 10px; border-radius: 8px; white-space: nowrap;
-    opacity: 0; pointer-events: none;
-    transition: opacity .2s;
-  }
-  #zoom-btn:hover::after { opacity: 1; }
+  .vc-main { padding-bottom: 6rem; }   /* room above the fixed buttons */
+  .vc-subject-page .vc-footer { padding-bottom: 5.5rem; }   /* footer text clears the fixed buttons */
 
-  @media (max-width:640px) {
-    .wrapper { padding:0 1rem 2rem; }
-    .site-footer { padding:1.5rem 1rem; }
-    .site-header { flex-direction:column; align-items:flex-start; gap:.5rem; }
-    .lab-card { flex:0 1 100%; }
-    .wide-card { flex:0 1 100%; }
-    .subject-banner { max-height:200px; }
-    .cycle-divider { flex-wrap:wrap; gap:.4rem; }
-    .cycle-divider-label { white-space:normal; flex-shrink:1; }
-    .cycle-divider-line { display:none; }
-  }
-  @media (max-width:480px) {
-    .grid .card { flex:0 1 100%; }
+  @media (max-width: 600px) {
+    .cycle-divider-line { display: none; }
+    .tab-btn { padding: .5rem .875rem; }
+    /* Phones: narrower block, the action drops under the text */
+    .card {
+      grid-template-columns: 4rem 1fr;
+      grid-template-rows: 1rem auto auto auto auto auto 1rem;
+      grid-template-areas: "icon ." "icon num" "icon title" "icon desc" "icon tags" "icon act" "icon .";
+    }
+    .wide-card, .lab-card { grid-template-columns: 4rem 1fr; grid-template-areas: "icon body" "icon act"; }
+    .card, .wide-card, .lab-card { padding-right: 1rem; }
+    .wide-body, .lab-body { padding-bottom: 0; }
+    .card-icon, .wide-icon, .lab-icon { align-items: flex-start; padding-top: 1rem; }
+    .card-icon img, .wide-icon img, .lab-icon img { width: 2.75rem; height: 2.75rem; padding: .375rem; }
+    .card::after, .wide-card::after, .lab-card::after { justify-self: start; margin: .75rem 1rem 1rem 0; padding: .5rem 1rem; }
+    .card-title, .wide-title, .lab-title { font-size: 1.125rem; }
   }
 </style>
 </head>
-<body class="theme-night">
+<body class="vc-subject-page">
 
-<div class="stars" id="stars"></div>
-<canvas id="mol-canvas"></canvas>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard5/" aria-label="Back to Standard 5"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Standard 5</span></a>
+        <!-- Signed out (default) -->
+        <a class="vc-nav-link vc-pill" id="navLogin" href="/login/?next=%2Fstandard5%2Fscience%2F"><i class="ph-bold ph-sign-in" aria-hidden="true"></i>Log in</a>
+        <!-- Signed in (shown by the script below) -->
+        <a class="vc-nav-link vc-pill" id="navDashboard" href="/dashboard/" hidden><i class="ph-bold ph-user-circle" aria-hidden="true"></i><span class="vc-hide-on-phone" id="navDashboardName"></span><span>My dashboard</span></a>
+        <button type="button" class="vc-nav-link vc-icon-on-phone" id="navLogout" aria-label="Log out" hidden><i class="ph-bold ph-sign-out" aria-hidden="true"></i><span class="vc-nav-label">Log out</span></button>
+      </div>
+    </nav>
 
-<div class="theme-bar">
-  <button class="theme-btn active" onclick="setTheme('night',this)">🌙 Night</button>
-  <button class="theme-btn" onclick="setTheme('sunny',this)">☀️ Sunny</button>
-  <button class="theme-btn" onclick="setTheme('cloudy',this)">☁️ Cloudy</button>
-  <button class="theme-btn" onclick="setTheme('nature',this)">🌿 Nature</button>
-</div>
-
-<div class="wrapper">
-
-  <div class="site-header">
-    <a class="site-header-logo" href="/standard5/">
-      <img src="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" alt="Mr. EdLo Logo">
-      <span>Mr. EdLo's Virtual Classroom</span>
-    </a>
-    <span class="header-badge">Standard 5 &nbsp;·&nbsp; Belize</span>
-  </div>
-
-  <a class="back-link" href="/standard5/">← Back to Virtual Classroom</a>
-
-  <header>
-    <div class="badge">Standard 5 &nbsp;·&nbsp; Science &amp; Technology</div>
-    <h1>🔬 Science</h1>
-    <p class="subtitle">Lessons, activities, assessments &amp; digital labs for Standard 5</p>
-  </header>
-
-  <img src="images/hero/science-banner.png" alt="Science & Technology — Standard 5 Belize" class="subject-banner">
-
-  <div class="welcome">
-    <div class="welcome-icon">🧪</div>
-    <div class="welcome-text">
-      <strong>Welcome, Standard 5!</strong> Explore your Science &amp; Technology materials here —
-      all 30 weeks across 4 teaching cycles, rooted in Belize's climate, animals, forces,
-      the cosmos, light, and living things. All quizzes and tests count toward your grade.
+    <div class="vc-hero">
+      <h1 class="vc-page-title">Science</h1>
+      <div class="vc-greeting">
+        <img class="vc-balam" src="/assets/mascot/balam.svg" alt="Balam the jaguar, waving" width="52" height="56">
+        <p id="greeting">Hello, Standard 5! Pick a tab to find your lessons and graded work.</p>
+      </div>
     </div>
   </div>
+</header>
+
+<main class="vc-main vc-wrap">
 
   <div class="tabs-wrap">
-    <button class="tab-btn active" onclick="showTab('lessons',this)">📖 Lessons</button>
-    <button class="tab-btn"        onclick="showTab('activities',this)">🎯 Activities</button>
-    <button class="tab-btn"        onclick="showTab('assessments',this)">📝 Assessments</button>
-    <button class="tab-btn"        onclick="showTab('labs',this)">🔬 Digital Labs</button>
-    <button class="tab-btn"        onclick="showTab('powerups',this)">⚡ Power-Ups</button>
+    <button class="tab-btn active" onclick="showTab('lessons',this)"><i class="ph-bold ph-book-open" aria-hidden="true"></i>Lessons</button>
+    <button class="tab-btn" onclick="showTab('activities',this)"><i class="ph-bold ph-puzzle-piece" aria-hidden="true"></i>Activities</button>
+    <button class="tab-btn" onclick="showTab('assessments',this)"><i class="ph-bold ph-clipboard-text" aria-hidden="true"></i>Assessments</button>
+    <button class="tab-btn" onclick="showTab('labs',this)"><i class="ph-bold ph-flask" aria-hidden="true"></i>Digital Labs</button>
+    <button class="tab-btn" onclick="showTab('powerups',this)"><i class="ph-bold ph-lightning" aria-hidden="true"></i>Power-Ups</button>
   </div>
 
   <!-- ══════════════════════════════
@@ -550,77 +211,77 @@
 
     <!-- CYCLE 1 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🌦️ Cycle 1 · Patterns in Our World · Weeks 1–8</span>
+      <span class="cycle-divider-label">Cycle 1 · Patterns in Our World · Weeks 1–8</span>
       <div class="cycle-divider-line"></div>
     </div>
     <div class="grid">
 
-      <a class="card" data-week="1" href="/standard5/science/lessons/week01-technology-climate/" style="--accent:#20C997;">
+      <a class="card" data-week="1" href="/standard5/science/lessons/week01-technology-climate/">
         <div class="card-num">Week 1 · SC 1.09</div>
-        <div class="card-icon">💻</div>
+        <div class="card-icon"><img src="/assets/icons/topics/laptop.svg" alt=""></div>
         <div class="card-title">Technology &amp; Climate Change — The Two-Way Connection</div>
-        <div class="card-desc">Discover how technology can cause climate change and also help us fight it · 🌱 earn beans!</div>
+        <div class="card-desc">Discover how technology can cause climate change and also help us fight it · earn beans!</div>
         <div class="card-tags"><span class="tag">Climate</span><span class="tag">Technology</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card locked" data-week="2" data-href="/standard5/science/lessons/week02-climate-economy/" style="--accent:#4DABF7;">
+      <a class="card locked" data-week="2" data-href="/standard5/science/lessons/week02-climate-economy/">
         <div class="card-num">Week 2 · SC 1.10</div>
-        <div class="card-icon">🏝️</div>
+        <div class="card-icon"><img src="/assets/icons/topics/desert-island.svg" alt=""></div>
         <div class="card-title">Climate Change &amp; Belize's Economy — Tourism &amp; Agriculture</div>
-        <div class="card-desc">See how a changing climate touches Belize's farms, reefs and tourist towns · 🌱 earn beans!</div>
+        <div class="card-desc">See how a changing climate touches Belize's farms, reefs and tourist towns · earn beans!</div>
         <div class="card-tags"><span class="tag">Belize</span><span class="tag">Economy</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card locked" data-week="3" data-href="/standard5/science/lessons/week03-weather-vs-climate/" style="--accent:#69DB7C;">
+      <a class="card locked" data-week="3" data-href="/standard5/science/lessons/week03-weather-vs-climate/">
         <div class="card-num">Week 3 · SC 1.11</div>
-        <div class="card-icon">🌦️</div>
+        <div class="card-icon"><img src="/assets/icons/topics/sun-behind-rain-cloud.svg" alt=""></div>
         <div class="card-title">Weather vs. Climate — Telling the Difference</div>
-        <div class="card-desc">Learn what makes today's weather different from Belize's long-term climate · 🌱 earn beans!</div>
+        <div class="card-desc">Learn what makes today's weather different from Belize's long-term climate · earn beans!</div>
         <div class="card-tags"><span class="tag">Weather</span><span class="tag">Vocabulary</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FFD43B;">
+      <a class="card soon">
         <div class="card-num">Week 4 · SC 1.11</div>
-        <div class="card-icon">📊</div>
+        <div class="card-icon"><img src="/assets/icons/topics/bar-chart.svg" alt=""></div>
         <div class="card-title">Reading Belize's Climate — Temperature &amp; Rainfall Data</div>
         <div class="card-desc">Read real temperature and rainfall charts like a climate scientist</div>
         <div class="card-tags"><span class="tag">Data</span><span class="tag">Charts</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FF922B;">
+      <a class="card soon">
         <div class="card-num">Week 5 · SC 6.14</div>
-        <div class="card-icon">🐦</div>
+        <div class="card-icon"><img src="/assets/icons/topics/bird.svg" alt=""></div>
         <div class="card-title">Seasonal Migration — Animals on the Move in Our Community</div>
         <div class="card-desc">Track whale sharks, warblers and sea turtles as the dry and wet seasons change</div>
         <div class="card-tags"><span class="tag">Migration</span><span class="tag">Belize</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#20C997;">
+      <a class="card soon">
         <div class="card-num">Week 6 · SC 6.11</div>
-        <div class="card-icon">🐆</div>
+        <div class="card-icon"><img src="/assets/icons/topics/leopard.svg" alt=""></div>
         <div class="card-title">Animal Diversity Across Belize's Ecosystems</div>
         <div class="card-desc">Meet the animals of the reef, rainforest, savanna and mangroves</div>
         <div class="card-tags"><span class="tag">Ecosystems</span><span class="tag">Diversity</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#9775FA;">
+      <a class="card soon">
         <div class="card-num">Week 7 · SC 6.12</div>
-        <div class="card-icon">🦎</div>
+        <div class="card-icon"><img src="/assets/icons/topics/lizard.svg" alt=""></div>
         <div class="card-title">How Local Animals Survive — Physical, Behavioural &amp; Physiological Adaptations</div>
         <div class="card-desc">Sort the amazing adaptations that keep Belizean animals alive</div>
         <div class="card-tags"><span class="tag">Adaptations</span><span class="tag">Sorting</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#F783AC;">
+      <a class="card soon">
         <div class="card-num">Week 8 · SC 6.15</div>
-        <div class="card-icon">🛡️</div>
+        <div class="card-icon"><img src="/assets/icons/topics/shield.svg" alt=""></div>
         <div class="card-title">Protecting Belize's Animals — Human Impacts &amp; How to Mitigate Them</div>
         <div class="card-desc">Investigate human impacts and design ways to protect our wildlife</div>
         <div class="card-tags"><span class="tag">Conservation</span><span class="tag">Action</span></div>
@@ -631,59 +292,59 @@
 
     <!-- CYCLE 2 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">⚙️ Cycle 2 · Forces, Circuits &amp; the Cosmos · Weeks 9–14</span>
+      <span class="cycle-divider-label">Cycle 2 · Forces, Circuits &amp; the Cosmos · Weeks 9–14</span>
       <div class="cycle-divider-line"></div>
     </div>
     <div class="grid">
 
-      <a class="card soon" style="--accent:#4DABF7;">
+      <a class="card soon">
         <div class="card-num">Week 9 · SC 2.10</div>
-        <div class="card-icon">⚙️</div>
+        <div class="card-icon"><img src="/assets/icons/topics/gear.svg" alt=""></div>
         <div class="card-title">Mechanical Systems — Simple Machines Working Together</div>
         <div class="card-desc">Find the levers, wheels and pulleys hiding inside everyday machines</div>
         <div class="card-tags"><span class="tag">Machines</span><span class="tag">Systems</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FF922B;">
+      <a class="card soon">
         <div class="card-num">Week 10 · SC 2.11</div>
-        <div class="card-icon">🛞</div>
+        <div class="card-icon"><img src="/assets/icons/topics/wheel.svg" alt=""></div>
         <div class="card-title">Force &amp; Movement — Making a Device Work</div>
         <div class="card-desc">Push, pull and test how forces make devices move</div>
         <div class="card-tags"><span class="tag">Forces</span><span class="tag">Hands-On</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FFD43B;">
+      <a class="card soon">
         <div class="card-num">Week 11 · SC 2.12</div>
-        <div class="card-icon">🔋</div>
+        <div class="card-icon"><img src="/assets/icons/topics/battery.svg" alt=""></div>
         <div class="card-title">Building a Circuit (Part 1) — The Complete Loop</div>
         <div class="card-desc">Build a working circuit and discover why the loop must be complete</div>
         <div class="card-tags"><span class="tag">Circuits</span><span class="tag">Build</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#69DB7C;">
+      <a class="card soon">
         <div class="card-num">Week 12 · SC 2.12</div>
-        <div class="card-icon">💡</div>
+        <div class="card-icon"><img src="/assets/icons/topics/light-bulb.svg" alt=""></div>
         <div class="card-title">Building a Circuit (Part 2) — Adding &amp; Explaining the Switch</div>
         <div class="card-desc">Add a switch and explain how it opens and closes the loop</div>
         <div class="card-tags"><span class="tag">Circuits</span><span class="tag">Explain</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#9775FA;">
+      <a class="card soon">
         <div class="card-num">Week 13 · SC 3.11</div>
-        <div class="card-icon">🪐</div>
+        <div class="card-icon"><img src="/assets/icons/topics/ringed-planet.svg" alt=""></div>
         <div class="card-title">Sorting the Solar System — Stars, Planets &amp; Smaller Bodies</div>
         <div class="card-desc">Sort stars, planets, moons, asteroids and meteors — and bust the shooting-star myth</div>
         <div class="card-tags"><span class="tag">Space</span><span class="tag">Sorting</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#20C997;">
+      <a class="card soon">
         <div class="card-num">Week 14 · SC 3.12</div>
-        <div class="card-icon">🌌</div>
+        <div class="card-icon"><img src="/assets/icons/topics/milky-way.svg" alt=""></div>
         <div class="card-title">How the Solar System Formed — The Nebular Theory</div>
         <div class="card-desc">Travel back billions of years to see how our solar system was born</div>
         <div class="card-tags"><span class="tag">Space</span><span class="tag">Theory</span></div>
@@ -694,68 +355,68 @@
 
     <!-- CYCLE 3 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🔭 Cycle 3 · Light, Sight &amp; the Sky · Weeks 15–21</span>
+      <span class="cycle-divider-label">Cycle 3 · Light, Sight &amp; the Sky · Weeks 15–21</span>
       <div class="cycle-divider-line"></div>
     </div>
     <div class="grid">
 
-      <a class="card soon" style="--accent:#4DABF7;">
+      <a class="card soon">
         <div class="card-num">Week 15 · SC 3.13</div>
-        <div class="card-icon">🌍</div>
+        <div class="card-icon"><img src="/assets/icons/topics/globe-showing-europe-africa.svg" alt=""></div>
         <div class="card-title">The Sun-Moon-Earth System (Part 1) — Rotation, Revolution, Day &amp; Year</div>
         <div class="card-desc">Spin and orbit your way to understanding day, night and the year</div>
         <div class="card-tags"><span class="tag">Earth</span><span class="tag">Space</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FFD43B;">
+      <a class="card soon">
         <div class="card-num">Week 16 · SC 3.13</div>
-        <div class="card-icon">🌞</div>
+        <div class="card-icon"><img src="/assets/icons/topics/sun-with-face.svg" alt=""></div>
         <div class="card-title">The Sun-Moon-Earth System (Part 2) — Why We Have Seasons</div>
         <div class="card-desc">Discover how Earth's tilt gives the world its seasons</div>
         <div class="card-tags"><span class="tag">Seasons</span><span class="tag">Tilt</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#9775FA;">
+      <a class="card soon">
         <div class="card-num">Week 17 · SC 3.14</div>
-        <div class="card-icon">🔭</div>
+        <div class="card-icon"><img src="/assets/icons/topics/telescope.svg" alt=""></div>
         <div class="card-title">Tools That Study the Universe</div>
         <div class="card-desc">Explore telescopes and the tools scientists use to study the sky</div>
         <div class="card-tags"><span class="tag">Tools</span><span class="tag">Space</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FF922B;">
+      <a class="card soon">
         <div class="card-num">Week 18 · SC 4.14</div>
-        <div class="card-icon">✨</div>
+        <div class="card-icon"><img src="/assets/icons/topics/sparkles.svg" alt=""></div>
         <div class="card-title">Light Sources — What Glows &amp; What Only Reflects</div>
         <div class="card-desc">Decide what truly makes light — and why the Moon only reflects it</div>
         <div class="card-tags"><span class="tag">Light</span><span class="tag">Sorting</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#69DB7C;">
+      <a class="card soon">
         <div class="card-num">Week 19 · SC 4.15</div>
-        <div class="card-icon">🌈</div>
+        <div class="card-icon"><img src="/assets/icons/topics/rainbow.svg" alt=""></div>
         <div class="card-title">Light as Energy — Straight Lines &amp; the Rainbow Spectrum</div>
         <div class="card-desc">Prove light travels straight and split white light into a rainbow</div>
         <div class="card-tags"><span class="tag">Light</span><span class="tag">Experiment</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#20C997;">
+      <a class="card soon">
         <div class="card-num">Week 20 · SC 4.16</div>
-        <div class="card-icon">🪞</div>
+        <div class="card-icon"><img src="/assets/icons/topics/mirror.svg" alt=""></div>
         <div class="card-title">Reflection vs. Refraction (Part 1) — Running the Experiment</div>
         <div class="card-desc">Bounce light off mirrors and bend it through water — the pencil only LOOKS bent</div>
         <div class="card-tags"><span class="tag">Experiment</span><span class="tag">Light</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#F783AC;">
+      <a class="card soon">
         <div class="card-num">Week 21 · SC 4.16</div>
-        <div class="card-icon">🥄</div>
+        <div class="card-icon"><img src="/assets/icons/topics/spoon.svg" alt=""></div>
         <div class="card-title">Reflection vs. Refraction (Part 2) — Explaining the Images</div>
         <div class="card-desc">Explain how mirrors and water make the images we see</div>
         <div class="card-tags"><span class="tag">Explain</span><span class="tag">Light</span></div>
@@ -766,86 +427,86 @@
 
     <!-- CYCLE 4 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🧠 Cycle 4 · How We Sense &amp; Sort Life · Weeks 22–30</span>
+      <span class="cycle-divider-label">Cycle 4 · How We Sense &amp; Sort Life · Weeks 22–30</span>
       <div class="cycle-divider-line"></div>
     </div>
     <div class="grid">
 
-      <a class="card soon" style="--accent:#4DABF7;">
+      <a class="card soon">
         <div class="card-num">Week 22 · SC 4.17</div>
-        <div class="card-icon">📷</div>
+        <div class="card-icon"><img src="/assets/icons/topics/camera.svg" alt=""></div>
         <div class="card-title">The Eye &amp; the Camera — How We Capture an Image</div>
         <div class="card-desc">Compare your eye to a camera, part by part</div>
         <div class="card-tags"><span class="tag">Eye</span><span class="tag">Compare</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#20C997;">
+      <a class="card soon">
         <div class="card-num">Week 23 · SC 7.09</div>
-        <div class="card-icon">🫁</div>
+        <div class="card-icon"><img src="/assets/icons/topics/lungs.svg" alt=""></div>
         <div class="card-title">Human Organ Systems (Part 1) — Breathing, Digesting, Removing Waste</div>
         <div class="card-desc">Tour the systems that keep your body fuelled and clean</div>
         <div class="card-tags"><span class="tag">Body Systems</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#9775FA;">
+      <a class="card soon">
         <div class="card-num">Week 24 · SC 7.09</div>
-        <div class="card-icon">🧠</div>
+        <div class="card-icon"><img src="/assets/icons/topics/brain.svg" alt=""></div>
         <div class="card-title">Human Organ Systems (Part 2) — Control &amp; Defence</div>
         <div class="card-desc">Meet the nervous system and the body's defence team</div>
         <div class="card-tags"><span class="tag">Body Systems</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FF922B;">
+      <a class="card soon">
         <div class="card-num">Week 25 · SC 7.09</div>
-        <div class="card-icon">🦴</div>
+        <div class="card-icon"><img src="/assets/icons/topics/bone.svg" alt=""></div>
         <div class="card-title">Human Organ Systems (Part 3) — Support &amp; Transport</div>
         <div class="card-desc">See how bones, muscles and blood keep you moving</div>
         <div class="card-tags"><span class="tag">Body Systems</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#FFD43B;">
+      <a class="card soon">
         <div class="card-num">Week 26 · SC 7.10</div>
-        <div class="card-icon">🎭</div>
+        <div class="card-icon"><img src="/assets/icons/topics/performing-arts.svg" alt=""></div>
         <div class="card-title">Show How It Works — Demonstrating an Organ System</div>
         <div class="card-desc">Demonstrate one organ system with a model, role-play or media</div>
         <div class="card-tags"><span class="tag">Demonstration</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#69DB7C;">
+      <a class="card soon">
         <div class="card-num">Week 27 · SC 6.13</div>
-        <div class="card-icon">🔑</div>
+        <div class="card-icon"><img src="/assets/icons/topics/key.svg" alt=""></div>
         <div class="card-title">Dichotomous Keys (Part 1) — Using a Key to Identify Animals</div>
         <div class="card-desc">Use a step-by-step key to identify Belizean animals</div>
         <div class="card-tags"><span class="tag">Classification</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#20C997;">
+      <a class="card soon">
         <div class="card-num">Week 28 · SC 6.13</div>
-        <div class="card-icon">🗝️</div>
+        <div class="card-icon"><img src="/assets/icons/topics/old-key.svg" alt=""></div>
         <div class="card-title">Dichotomous Keys (Part 2) — Building Your Own Key</div>
         <div class="card-desc">Build your own key for the animals of your community</div>
         <div class="card-tags"><span class="tag">Classification</span><span class="tag">Build</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#F783AC;">
+      <a class="card soon">
         <div class="card-num">Week 29 · SC 5.11</div>
-        <div class="card-icon">🛜</div>
+        <div class="card-icon"><img src="/assets/icons/topics/wireless.svg" alt=""></div>
         <div class="card-title">Good Digital Citizenship — Safe, Responsible, Ethical</div>
         <div class="card-desc">Learn the three pillars of being a good digital citizen</div>
         <div class="card-tags"><span class="tag">Digital</span><span class="tag">Citizenship</span></div>
         <span class="card-arrow">→</span>
       </a>
 
-      <a class="card soon" style="--accent:#9775FA;">
+      <a class="card soon">
         <div class="card-num">Week 30 · SC 5.12</div>
-        <div class="card-icon">✍️</div>
+        <div class="card-icon"><img src="/assets/icons/topics/writing-hand.svg" alt=""></div>
         <div class="card-title">Plagiarism — Giving Credit &amp; Doing Honest Work</div>
         <div class="card-desc">Give credit, quote fairly and do honest work online</div>
         <div class="card-tags"><span class="tag">Honesty</span><span class="tag">Digital</span></div>
@@ -863,53 +524,53 @@
 
     <!-- CYCLE 1 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🌦️ Cycle 1 Activities · Weeks 1–8</span>
+      <span class="cycle-divider-label">Cycle 1 Activities · Weeks 1–8</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
-      <a class="wide-card soon" style="--accent:#20C997;">
-        <div class="wide-icon">🗺️</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/world-map.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Climate &amp; Technology Concept Map</div>
           <div class="wide-desc">In-class concept map with a word bank — connect technology and climate ideas</div>
-          <div class="wide-foot"><span class="wide-badge">SC 1.09 · Wk 1</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 1.09 · Wk 1</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#69DB7C;">
-        <div class="wide-icon">🃏</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/joker.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Weather vs Climate Sort + Bar-Chart Read</div>
           <div class="wide-desc">Card sort and data-reading worksheet, working in Chromebook groups</div>
-          <div class="wide-foot"><span class="wide-badge">SC 1.11 · Wk 3</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 1.11 · Wk 3</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#FF922B;">
-        <div class="wide-icon">📔</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/notebook-with-decorative-cover.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Seasonal Migration Field Log — Project</div>
           <div class="wide-desc">Observation log of local birds, insects and the whale shark, with a short share-out</div>
-          <div class="wide-foot"><span class="wide-badge">SC 6.14 · Wk 5</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 6.14 · Wk 5</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#4DABF7;">
-        <div class="wide-icon">🖼️</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/framed-picture.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">My Ecosystem &amp; Its Animals — Project</div>
           <div class="wide-desc">Poster or labelled map of a Belizean ecosystem and the animals that live there</div>
-          <div class="wide-foot"><span class="wide-badge">SC 6.11 · Wk 6</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 6.11 · Wk 6</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#F783AC;">
-        <div class="wide-icon">📣</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/megaphone.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Protect Our Diversity Mini-Campaign — Project</div>
           <div class="wide-desc">Your own mitigation message for Belize's wildlife — poster, skit or written piece</div>
-          <div class="wide-foot"><span class="wide-badge">SC 6.15 · Wk 8</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 6.15 · Wk 8</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -917,53 +578,53 @@
 
     <!-- CYCLE 2 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">⚙️ Cycle 2 Activities · Weeks 9–14</span>
+      <span class="cycle-divider-label">Cycle 2 Activities · Weeks 9–14</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
-      <a class="wide-card soon" style="--accent:#4DABF7;">
-        <div class="wide-icon">🚲</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/bicycle.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Simple Machines in a Bicycle</div>
           <div class="wide-desc">Labelling worksheet with a word bank — identify the machines working together</div>
-          <div class="wide-foot"><span class="wide-badge">SC 2.10 · Wk 9</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 2.10 · Wk 9</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#FF922B;">
-        <div class="wide-icon">📋</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Force &amp; Movement Investigation Log</div>
           <div class="wide-desc">Hands-on station record sheet — push and pull to make a device work</div>
-          <div class="wide-foot"><span class="wide-badge">SC 2.11 · Wk 10</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 2.11 · Wk 10</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#20C997;">
-        <div class="wide-icon">🧩</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/puzzle-piece.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Mechanical System Model — Project</div>
           <div class="wide-desc">Group model built from simple machines — demonstrate and describe it</div>
-          <div class="wide-foot"><span class="wide-badge">SC 2.10 · Wk 11</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 2.10 · Wk 11</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#FFD43B;">
-        <div class="wide-icon">🔦</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/flashlight.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Build a Working Circuit — Project</div>
           <div class="wide-desc">Group build with battery, bulb and switch — explain how it works</div>
-          <div class="wide-foot"><span class="wide-badge">SC 2.12 · Wks 11–12</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 2.12 · Wks 11–12</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#9775FA;">
-        <div class="wide-icon">🌠</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/shooting-star.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Solar System Formation Explainer — Project</div>
           <div class="wide-desc">Group presentation explaining the Nebular Theory</div>
-          <div class="wide-foot"><span class="wide-badge">SC 3.12 · Wk 14</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 3.12 · Wk 14</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -971,53 +632,53 @@
 
     <!-- CYCLE 3 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🔭 Cycle 3 Activities · Weeks 15–21</span>
+      <span class="cycle-divider-label">Cycle 3 Activities · Weeks 15–21</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
-      <a class="wide-card soon" style="--accent:#4DABF7;">
-        <div class="wide-icon">🌗</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/last-quarter-moon.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Seasons &amp; Day-Length Diagram</div>
           <div class="wide-desc">Label-and-explain worksheet on rotation, revolution and Earth's tilt</div>
-          <div class="wide-foot"><span class="wide-badge">SC 3.13 · Wk 15</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 3.13 · Wk 15</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#FF922B;">
-        <div class="wide-icon">🔆</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/bright-button.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Emit vs Reflect Light Sort</div>
           <div class="wide-desc">Card sort with examples — what glows on its own vs what only reflects</div>
-          <div class="wide-foot"><span class="wide-badge">SC 4.14 · Wk 18</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 4.14 · Wk 18</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#9775FA;">
-        <div class="wide-icon">🔭</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/telescope.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Tools That Study the Universe — Project</div>
           <div class="wide-desc">Group presentation on telescopes and the tools that explore the sky</div>
-          <div class="wide-foot"><span class="wide-badge">SC 3.14 · Wk 17</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 3.14 · Wk 17</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#69DB7C;">
-        <div class="wide-icon">📏</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/straight-ruler.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Light Travels Straight — Experiment Project</div>
           <div class="wide-desc">Group experiment with record sheet — straight-line travel and the spectrum</div>
-          <div class="wide-foot"><span class="wide-badge">SC 4.15 · Wk 19</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 4.15 · Wk 19</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#20C997;">
-        <div class="wide-icon">🧪</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/test-tube.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Reflection / Refraction Investigation — Project</div>
           <div class="wide-desc">Group experiment and findings on how images form</div>
-          <div class="wide-foot"><span class="wide-badge">SC 4.16 · Wk 20</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 4.16 · Wk 20</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -1025,53 +686,53 @@
 
     <!-- CYCLE 4 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🧠 Cycle 4 Activities · Weeks 22–30</span>
+      <span class="cycle-divider-label">Cycle 4 Activities · Weeks 22–30</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
-      <a class="wide-card soon" style="--accent:#4DABF7;">
-        <div class="wide-icon">📷</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/camera.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Eye vs Camera Compare Chart</div>
           <div class="wide-desc">Compare-and-label worksheet — lens and retina, lid and shutter</div>
-          <div class="wide-foot"><span class="wide-badge">SC 4.17 · Wk 22</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 4.17 · Wk 22</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#20C997;">
-        <div class="wide-icon">🫀</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/anatomical-heart.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Organ Systems Match-Up</div>
           <div class="wide-desc">Match each of the six organ systems to its job in the body</div>
-          <div class="wide-foot"><span class="wide-badge">SC 7.09 · Wk 24</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 7.09 · Wk 24</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#FFD43B;">
-        <div class="wide-icon">🎭</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/performing-arts.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Organ System Demonstration — Project</div>
           <div class="wide-desc">Group role-play, model or media — show one organ system working</div>
-          <div class="wide-foot"><span class="wide-badge">SC 7.10 · Wk 26</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 7.10 · Wk 26</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#69DB7C;">
-        <div class="wide-icon">🔑</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/key.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Build a Dichotomous Key — Project</div>
           <div class="wide-desc">Group key that identifies animals from your own community</div>
-          <div class="wide-foot"><span class="wide-badge">SC 6.13 · Wk 28</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 6.13 · Wk 28</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
-      <a class="wide-card soon" style="--accent:#F783AC;">
-        <div class="wide-icon">🛜</div>
+      <a class="wide-card soon">
+        <div class="wide-icon"><img src="/assets/icons/topics/wireless.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Good Digital Citizen Campaign — Project</div>
           <div class="wide-desc">Group presentation on honest, safe and kind work online</div>
-          <div class="wide-foot"><span class="wide-badge">SC 5.11–5.12 · Wk 30</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">SC 5.11–5.12 · Wk 30</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -1085,17 +746,17 @@
 
     <!-- BEFORE CYCLE 1 — REPAIR BLOCK -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🔍 Before Cycle 1 · Repair Block · Weeks 1–3</span>
+      <span class="cycle-divider-label">Before Cycle 1 · Repair Block · Weeks 1–3</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
       <a class="wide-card assess-test" href="/standard5/science/tests/diagnostic/">
-        <div class="wide-icon">🔍</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/magnifying-glass-tilted-left.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Beginning-of-Year Check-up</div>
           <div class="wide-desc">Wk 3 · SC 1.06–1.07, 7.07–7.08 · Standard 4 foundation: scientific method, water cycle, matter, ecosystems, cells &amp; the human body, science skills · 20 questions · 20 marks · ~30 min</div>
-          <div class="wide-foot"><span class="wide-badge">Check-up · Not for marks</span><span class="graded-badge">🔐 Sign-in required</span></div>
+          <div class="wide-foot"><span class="wide-badge">Check-up · Not for marks</span><span class="graded-badge"><i class="ph-bold ph-lock-key" aria-hidden="true"></i>Sign-in required</span></div>
         </div>
       </a>
 
@@ -1103,44 +764,44 @@
 
     <!-- CYCLE 1 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🌦️ Cycle 1 Assessments · Weeks 1–8</span>
+      <span class="cycle-divider-label">Cycle 1 Assessments · Weeks 1–8</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
       <a class="wide-card assess-quiz" href="/standard5/science/quizzes/c1-adaptation/">
-        <div class="wide-icon">✏️</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/pencil.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Animal Adaptation Match-Up Quiz</div>
           <div class="wide-desc">Wk 7 · SC 6.12 · Physical, behavioural &amp; physiological adaptations of Belizean animals · 10 questions · 31 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-test" href="/standard5/science/tests/c1-unit1/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 1 — Climate &amp; Weather</div>
           <div class="wide-desc">End Wk 3 · SC 1.09–1.11 · Technology &amp; climate, Belize's economy, weather vs climate · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-test" href="/standard5/science/tests/c1-unit2/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 2 — Animal Diversity</div>
           <div class="wide-desc">End Wk 6 · SC 6.11, 6.14 · Seasonal migration and animal diversity across Belize's ecosystems · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-test" href="/standard5/science/tests/c1-review/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Cycle 1 Review Test</div>
           <div class="wide-desc">Wk 8 · All Cycle 1 outcomes · Cumulative — climate, weather, migration, diversity, adaptations &amp; protection · 20 questions · 82 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -1148,44 +809,44 @@
 
     <!-- CYCLE 2 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">⚙️ Cycle 2 Assessments · Weeks 9–14</span>
+      <span class="cycle-divider-label">Cycle 2 Assessments · Weeks 9–14</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
       <a class="wide-card assess-c2-quiz" href="/standard5/science/quizzes/c2-solar-system/">
-        <div class="wide-icon">✏️</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/pencil.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Solar System Sorting Quiz</div>
           <div class="wide-desc">Wk 13 · SC 3.11 · Stars, planets, moons, asteroids &amp; meteors — and the shooting-star myth · 10 questions · 31 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c2-test" href="/standard5/science/tests/c2-unit1/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 1 — Mechanical &amp; Electrical</div>
           <div class="wide-desc">End Wk 12 · SC 2.10–2.12 · Simple machines, force &amp; movement, the complete circuit loop &amp; switch · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c2-test" href="/standard5/science/tests/c2-unit2/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 2 — Space Science</div>
           <div class="wide-desc">End Wk 14 · SC 3.11–3.12 · Sorting the solar system and the Nebular Theory · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c2-test" href="/standard5/science/tests/c2-review/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Cycle 2 Review Test</div>
           <div class="wide-desc">Wk 14 · All Cycle 2 outcomes · Cumulative — machines, forces, circuits &amp; the cosmos · 20 questions · 83 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -1193,44 +854,44 @@
 
     <!-- CYCLE 3 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🔭 Cycle 3 Assessments · Weeks 15–21</span>
+      <span class="cycle-divider-label">Cycle 3 Assessments · Weeks 15–21</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
       <a class="wide-card assess-c3-quiz" href="/standard5/science/quizzes/c3-reflection-refraction/">
-        <div class="wide-icon">✏️</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/pencil.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Reflection &amp; Refraction Quiz</div>
           <div class="wide-desc">Wk 20 · SC 4.16 · Reflect = bounce off, refract = bend through — the pencil only looks bent · 10 questions · 31 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c3-test" href="/standard5/science/tests/c3-unit1/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 1 — Sun-Moon-Earth &amp; Sky Tools</div>
           <div class="wide-desc">End Wk 17 · SC 3.13–3.14 · Rotation, revolution, seasons and the tools that study the universe · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c3-test" href="/standard5/science/tests/c3-unit2/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 2 — Light &amp; Optics</div>
           <div class="wide-desc">End Wk 20 · SC 4.14–4.16 · Light sources, straight-line travel, the spectrum, reflection &amp; refraction · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c3-test" href="/standard5/science/tests/c3-review/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Cycle 3 Review Test</div>
           <div class="wide-desc">Wk 21 · All Cycle 3 outcomes · Cumulative — the sky, light and sight · 20 questions · 83 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -1238,44 +899,44 @@
 
     <!-- CYCLE 4 -->
     <div class="cycle-divider">
-      <span class="cycle-divider-label">🧠 Cycle 4 Assessments · Weeks 22–30</span>
+      <span class="cycle-divider-label">Cycle 4 Assessments · Weeks 22–30</span>
       <div class="cycle-divider-line"></div>
     </div>
-    <div class="grid">
+    <div class="grid grid-wide">
 
       <a class="wide-card assess-c4-quiz" href="/standard5/science/quizzes/c4-digital-citizenship/">
-        <div class="wide-icon">✏️</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/pencil.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Digital Citizenship Quiz</div>
           <div class="wide-desc">Wk 29 · SC 5.11 · Safe, responsible &amp; ethical — the three pillars of digital citizenship · 10 questions · 31 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Quiz · ~15 min</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c4-test" href="/standard5/science/tests/c4-unit1/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 1 — Eye &amp; Human Systems</div>
           <div class="wide-desc">End Wk 26 · SC 4.17, 7.09–7.10 · The eye &amp; the camera, and the human organ systems · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c4-test" href="/standard5/science/tests/c4-unit2/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Unit Test 2 — Classification &amp; Digital Integrity</div>
           <div class="wide-desc">End Wk 30 · SC 6.13, 5.11–5.12 · Dichotomous keys, digital citizenship &amp; plagiarism · 15 questions · 56 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
       <a class="wide-card assess-c4-test" href="/standard5/science/tests/c4-review/">
-        <div class="wide-icon">📋</div>
+        <div class="wide-icon"><img src="/assets/icons/topics/clipboard.svg" alt=""></div>
         <div class="wide-body">
           <div class="wide-title">Year-End Review Test — How We Sense &amp; Sort Life</div>
           <div class="wide-desc">Wk 30 · All Cycle 4 outcomes · Cumulative — before report cards · 20 questions · 83 marks</div>
-          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">⭐ Graded</span></div>
+          <div class="wide-foot"><span class="wide-badge">Test · Full Session</span><span class="graded-badge">Graded</span></div>
         </div>
       </a>
 
@@ -1287,10 +948,10 @@
   ══════════════════════════════ -->
   <div class="tab-panel" id="tab-labs">
     <p class="section-label">Digital Labs &nbsp;·&nbsp; Standard 5 Science &amp; Technology</p>
-    <div class="grid">
+    <div class="grid grid-wide">
 
-      <a class="lab-card soon" style="--accent:#20C997;">
-        <div class="lab-icon">🔬</div>
+      <a class="lab-card soon">
+        <div class="lab-icon"><img src="/assets/icons/topics/microscope.svg" alt=""></div>
         <div class="lab-body">
           <div class="lab-title">Digital Labs — Being Built</div>
           <div class="lab-desc">Hands-on virtual labs for Standard 5 are on the way — investigations, model builds and experiments rooted in Belize. Check back soon!</div>
@@ -1308,10 +969,10 @@
   ══════════════════════════════ -->
   <div class="tab-panel" id="tab-powerups">
     <p class="section-label">Power-Ups &nbsp;·&nbsp; Standard 5 Science &amp; Technology &nbsp;·&nbsp; Quick self-check worksheets</p>
-    <div class="grid">
+    <div class="grid grid-wide">
 
-      <a class="lab-card" href="power-ups/1a/" style="--accent:#FFD43B;">
-        <div class="lab-icon">⚡</div>
+      <a class="lab-card" href="power-ups/1a/">
+        <div class="lab-icon"><img src="/assets/icons/topics/high-voltage.svg" alt=""></div>
         <div class="lab-body">
           <div class="lab-title">Power-Up 1A</div>
           <div class="lab-desc">5 quick recall questions on technology &amp; climate change, the scientific method, the water cycle and states of matter — instant self-check feedback, with read-aloud audio.</div>
@@ -1322,8 +983,8 @@
         </div>
       </a>
 
-      <a class="lab-card" href="power-ups/1b/" style="--accent:#FFD43B;">
-        <div class="lab-icon">⚡</div>
+      <a class="lab-card" href="power-ups/1b/">
+        <div class="lab-icon"><img src="/assets/icons/topics/high-voltage.svg" alt=""></div>
         <div class="lab-body">
           <div class="lab-title">Power-Up 1B</div>
           <div class="lab-desc">5 more recall questions on climate-friendly technology, food chains, cells and the scientific method — with read-aloud audio on every question.</div>
@@ -1334,8 +995,8 @@
         </div>
       </a>
 
-      <a class="lab-card" href="power-ups/2a/" style="--accent:#FFD43B;">
-        <div class="lab-icon">⚡</div>
+      <a class="lab-card" href="power-ups/2a/">
+        <div class="lab-icon"><img src="/assets/icons/topics/high-voltage.svg" alt=""></div>
         <div class="lab-body">
           <div class="lab-title">Power-Up 2A</div>
           <div class="lab-desc">5 recall questions on Belize's tourism &amp; agriculture, technology's two-way effect on the climate, condensation, solutes and everyday observation — instant self-check feedback, with read-aloud audio.</div>
@@ -1346,8 +1007,8 @@
         </div>
       </a>
 
-      <a class="lab-card" href="power-ups/2b/" style="--accent:#FFD43B;">
-        <div class="lab-icon">⚡</div>
+      <a class="lab-card" href="power-ups/2b/">
+        <div class="lab-icon"><img src="/assets/icons/topics/high-voltage.svg" alt=""></div>
         <div class="lab-body">
           <div class="lab-title">Power-Up 2B</div>
           <div class="lab-desc">5 questions on coral reefs &amp; climate change, green technology, ordering the water cycle, spotting a solution, and observing outdoors — with drag-to-order, multiple choice and read-aloud audio.</div>
@@ -1358,8 +1019,8 @@
         </div>
       </a>
 
-      <a class="lab-card" href="power-ups/3a/" style="--accent:#FFD43B;">
-        <div class="lab-icon">⚡</div>
+      <a class="lab-card" href="power-ups/3a/">
+        <div class="lab-icon"><img src="/assets/icons/topics/high-voltage.svg" alt=""></div>
         <div class="lab-body">
           <div class="lab-title">Power-Up 3A</div>
           <div class="lab-desc">5 questions on weather vs climate, Belize's industries, condensation, separating mixtures and measuring tools — the first Power-Up with full photo illustrations, plus read-aloud audio.</div>
@@ -1370,8 +1031,8 @@
         </div>
       </a>
 
-      <a class="lab-card soon" style="--accent:#FFD43B;">
-        <div class="lab-icon">⚡</div>
+      <a class="lab-card soon">
+        <div class="lab-icon"><img src="/assets/icons/topics/high-voltage.svg" alt=""></div>
         <div class="lab-body">
           <div class="lab-title">More Power-Ups — Being Built</div>
           <div class="lab-desc">A new Power-Up worksheet drops each cycle, drawing questions from every week released so far. Check back soon!</div>
@@ -1384,21 +1045,19 @@
     </div>
   </div><!-- /tab-powerups -->
 
-</div><!-- /wrapper -->
+</main>
 
-<footer class="site-footer">
-  <div class="footer-logo">
-    <img src="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" alt="Mr. EdLo Logo">
-    <span>Mr. EdLo's Virtual Classroom</span>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Standard 5 Science · Belize</span>
+    <span>© 2026</span>
   </div>
-  <p class="footer-tagline">Explore, discover, and learn something new every day!</p>
-  <p class="footer-copy">© 2026 Mr. EdLo's Virtual Classroom — Standard 5 · Belize · All rights reserved.</p>
 </footer>
 
-<button id="back-to-top" title="Back to top" aria-label="Back to top">↑</button>
+<button id="back-to-top" title="Back to top" aria-label="Back to top"><i class="ph-bold ph-arrow-up" aria-hidden="true"></i></button>
 
 <button id="zoom-btn" data-tip="Normal size" aria-label="Change text size">
-  <span class="zoom-icon">🔍</span>
+  <i class="ph-bold ph-text-aa zoom-icon" aria-hidden="true"></i>
   <span class="zoom-label">A</span>
   <span class="zoom-dots">
     <span id="zd1"></span>
@@ -1406,67 +1065,8 @@
     <span id="zd3"></span>
   </span>
 </button>
+
 <script>
-/* Stars */
-const sc = document.getElementById('stars');
-for (let i = 0; i < 80; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  const sz = Math.random()*2.5+1;
-  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;--op:${(Math.random()*0.4+0.15).toFixed(2)};`;
-  sc.appendChild(s);
-}
-
-/* Molecule canvas */
-const canvas = document.getElementById('mol-canvas');
-const ctx    = canvas.getContext('2d');
-let W, H, nodes;
-
-function getMolColor() {
-  return getComputedStyle(document.body).getPropertyValue('--mol-color').trim() || 'rgba(32,201,151,0.22)';
-}
-function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-function initNodes(n) {
-  nodes = [];
-  for (let i=0;i<n;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2.5+1.5});
-}
-function drawMols() {
-  ctx.clearRect(0,0,W,H);
-  const col = getMolColor();
-  ctx.strokeStyle = col; ctx.lineWidth = 1;
-  for (let i=0;i<nodes.length;i++) {
-    for (let j=i+1;j<nodes.length;j++) {
-      const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, d=Math.sqrt(dx*dx+dy*dy);
-      if (d<140) { ctx.globalAlpha=(1-d/140)*.5; ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke(); }
-    }
-  }
-  ctx.globalAlpha=1;
-  nodes.forEach(n=>{ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill(); });
-}
-function updateNodes() { nodes.forEach(n=>{ n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>W)n.vx*=-1; if(n.y<0||n.y>H)n.vy*=-1; }); }
-function loop() { updateNodes(); drawMols(); requestAnimationFrame(loop); }
-
-resize(); initNodes(55); loop();
-window.addEventListener('resize',()=>{ resize(); initNodes(55); });
-
-/* Theme */
-const THEMES = ['night','sunny','cloudy','nature'];
-function setTheme(theme, btn) {
-  THEMES.forEach(t=>document.body.classList.remove('theme-'+t));
-  document.body.classList.add('theme-'+theme);
-  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  localStorage.setItem('vc-theme',theme);
-}
-(function(){
-  const saved=localStorage.getItem('vc-theme');
-  if(saved&&THEMES.includes(saved)){
-    THEMES.forEach(t=>document.body.classList.remove('theme-'+t));
-    document.body.classList.add('theme-'+saved);
-    document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase().includes(saved)));
-  }
-})();
-
 /* Tabs */
 function showTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -1576,6 +1176,25 @@ document.getElementById('zoom-btn').addEventListener('click', () => {
     applyZoom(saved);
   }
 })();
+</script>
+<script src="/edlo-utils.js"></script>
+<script src="/vc-mascot.js?v=2026-12-11"></script>
+<script>
+  /* Signed-in greeting + header links. Name set with textContent only (standing rule). */
+  (function () {
+    var s = (typeof vcGetSession === 'function') ? vcGetSession() : null;
+    if (!s) return;
+    var name = s.first_name || s.username;
+    document.getElementById('greeting').textContent = 'Hello, ' + name + '! Pick a tab to find your lessons and graded work.';
+    document.getElementById('navDashboardName').textContent = name + ' ·';
+    document.getElementById('navLogin').hidden = true;
+    document.getElementById('navDashboard').hidden = false;
+    var out = document.getElementById('navLogout');
+    out.hidden = false;
+    out.addEventListener('click', function () {
+      if (typeof vcLogout === 'function') vcLogout();
+    });
+  })();
 </script>
 </body>
 </html>
