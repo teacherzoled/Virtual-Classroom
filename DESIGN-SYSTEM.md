@@ -92,6 +92,8 @@ Class tools: 56px tile in `aqua-100`, 38px picture, radius `radius-card`.
 
 New site pictures come from Fluent Emoji Flat (about 3,100 objects) so they match. Coming-soon cards show their tile at 55% opacity.
 
+**Links to other websites (Edwin, 11 December 2026):** a card that opens another website shows that site's own logo instead of a Fluent picture, so pupils know where it goes. Logos live in `/assets/icons/sites/`, named after the site (`code-org.png`, `google-classroom.png`), sit in the same white circle and are never stretched (`object-fit: contain`). Such a card keeps its "Opens in a new tab" chip.
+
 **Buttons and menus: Phosphor Bold**, 20px, in `aqua-700` on light grounds and white on navy. Load it from the pinned package, then use classes:
 
 ```html

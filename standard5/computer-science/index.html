@@ -146,6 +146,10 @@
     .card-title, .wide-title, .lab-title { font-size: 1.125rem; }
   }
 
+  /* Cards that open another site show that site's own logo (rule, Edwin Dec 11), from /assets/icons/sites/.
+     contain keeps a logo that is not square (Google Classroom) from stretching. */
+  .lab-icon img.site-logo { object-fit: contain; }
+
   /* Section notes: the old welcome box and note strip, as plain text (same rule as the Maths page) */
   .section-note { margin: 1.25rem 0 .5rem; max-width: 60rem; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
   .section-note strong { color: var(--ink); }
@@ -199,6 +203,7 @@
        tags and href. Lesson pages live in  lessons/lessonNN-short-name/index.html
        To show a card before its page is ready, add the word  soon  to its class: class="card soon"
        Each card gets its own picture from /assets/icons/topics/ (rule in PROJECT-DOCS.md: repeats only for same-kind cards).
+       A card that opens another site shows that site's own logo from /assets/icons/sites/ (class="site-logo").
   ════════════════════════════════════════════════ -->
 
   <div class="cycle-divider">
@@ -273,7 +278,7 @@
   <div class="grid">
 
     <a class="lab-card" href="https://studio.code.org/" target="_blank" rel="noopener">
-      <div class="lab-icon"><img src="/assets/icons/topics/laptop.svg" alt=""></div>
+      <div class="lab-icon"><img class="site-logo" src="/assets/icons/sites/code-org.png" alt=""></div>
       <div class="lab-body">
         <div class="lab-title">Code.org</div>
         <div class="lab-desc">Sign in with your class login to open the Course E levels and save your work</div>
@@ -282,7 +287,7 @@
     </a>
 
     <a class="lab-card" href="https://classroom.google.com" target="_blank" rel="noopener">
-      <div class="lab-icon"><img src="/assets/icons/topics/outbox-tray.svg" alt=""></div>
+      <div class="lab-icon"><img class="site-logo" src="/assets/icons/sites/google-classroom.png" alt=""></div>
       <div class="lab-body">
         <div class="lab-title">Google Classroom</div>
         <div class="lab-desc">Turn in your lesson PDF: open the assignment → Add or create → File → Turn in</div>

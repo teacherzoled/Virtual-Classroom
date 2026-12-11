@@ -146,7 +146,8 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   (checked by script: no two topic cards share one). 48 new Fluent Emoji Flat files in `assets/icons/topics/`, fetched from
   microsoft/fluentui-emoji by the channel's main chat (this session's network refuses the picture hosts), metadata block
   stripped, each checked as clean SVG; plus `books.svg` (= tool-review) and `memo.svg` (= tool-worksheets). Use the same rule
-  on the Computer Science page and later subject pages.
+  on the Computer Science page and later subject pages. **Exception (Edwin Dec 11): a card that opens another website shows that
+  site's own logo**, stored in `assets/icons/sites/` (rule added to DESIGN-SYSTEM.md, Iconography).
   **Not checked in a browser here** (no browser in this session): a preview copy was published for Edwin to check at phone and
   computer width (claude.ai artifact "Maths page preview"; signed-out view only). Check signed-in on the branch before merging.
   Next: Edwin's look → merge to `main` → Standard 5 Computer Science page the same way.
@@ -160,11 +161,12 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   notes), with their words unchanged. Added, as on Maths: `/edlo-utils.js` (no tag, header sign-in only) and `/vc-mascot.js?v=2026-12-11`.
   Kept identical (checked by script against the old page): all 8 cards (href, class, target/rel on the two Quick Links), every
   card number, title, description and chip, and the text-size and back-to-top scripts (copied byte for byte).
-  Pictures: 8 cards, 8 different pictures (picture rule above): tropical-fish, waving-hand, compass, video-game, trophy, penguin
-  (lessons 3–8), laptop (Code.org), outbox-tray (Google Classroom). 7 new Fluent Emoji Flat files fetched by the channel's main
-  chat, metadata stripped, each checked as clean SVG. The teacher comment on adding a lesson now says each card gets its own picture.
-  **Not covered by DESIGN-SYSTEM.md:** the Quick Links cards open other sites in a new tab but show the same "Open ›" button
-  (the "Opens in a new tab" chip stays); the section notes are the Maths-only part still waiting for Edwin's yes.
+  Pictures: 6 lesson cards, 6 different Fluent pictures (picture rule above): tropical-fish, waving-hand, compass, video-game,
+  trophy, penguin (lessons 3–8), fetched by the channel's main chat, metadata stripped, each checked as clean SVG. The two Quick
+  Links show their site's own logo (Edwin's rule): `assets/icons/sites/code-org.png` and `google-classroom.png` (Edwin sent both;
+  Google Classroom resized to 240px wide, fitted with `object-fit: contain`). The teacher comment on adding a lesson now says each card gets its own picture.
+  **Not covered by DESIGN-SYSTEM.md:** the section notes, the Maths-only part still waiting for Edwin's yes. The Quick Links
+  keep the same "Open ›" button and their "Opens in a new tab" chip.
   **Not checked in a browser here:** preview copy published as the claude.ai artifact "Computer Science page preview"
   (signed-out view only). Check signed-in on the branch before merging.
   Next: Edwin's look → he merges to `main` in VS Code → step 6 continues with the lesson / practice pages.
