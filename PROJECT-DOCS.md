@@ -148,6 +148,9 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   stripped, each checked as clean SVG; plus `books.svg` (= tool-review) and `memo.svg` (= tool-worksheets). Use the same rule
   on the Computer Science page and later subject pages. **Exception (Edwin Dec 11): a card that opens another website shows that
   site's own logo**, stored in `assets/icons/sites/` (rule added to DESIGN-SYSTEM.md, Iconography).
+  Also applied Dec 11 (Edwin: "Fix the hub tile too") to the Standard 5 hub's "Submit work" class tool, which opens Google
+  Classroom: it now shows `google-classroom.png` (`object-fit: contain` inline, so `vc-site.css` is unchanged); `tool-submit.svg`
+  stays in the kit but is no longer used. The home page has no tiles that open another site.
   **Not checked in a browser here** (no browser in this session): a preview copy was published for Edwin to check at phone and
   computer width (claude.ai artifact "Maths page preview"; signed-out view only). Check signed-in on the branch before merging.
   Next: Edwin's look → merge to `main` → Standard 5 Computer Science page the same way.
