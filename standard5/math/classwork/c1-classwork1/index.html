@@ -602,6 +602,7 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
 .vc-header h1.vc-page-title { margin: 0; background: none; -webkit-text-fill-color: currentColor; color: var(--on-navy); animation: none; }
 .vc-header .subtitle { margin: 0; color: var(--on-navy-soft); }
 </style>
+<link rel="stylesheet" href="/vc-popups.css?v=2026-12-12">
 </head>
 <body class="theme-night">
 
@@ -610,30 +611,30 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
 <!-- PASSKEY MODAL -->
 <div class="modal-overlay hidden" id="passkeyModal">
   <div class="modal-card">
-    <div class="modal-icon">🔑</div>
+    <div class="modal-icon"><i class="ph-bold ph-key" aria-hidden="true"></i></div>
     <div class="modal-title">Enter Class Code</div>
     <div class="modal-desc">Ask Mr. EdLo for today's class code to submit your answers and see your feedback.</div>
-    <input class="modal-input" type="text" id="passkeyInput" placeholder="" autocomplete="off" spellcheck="false">
-    <button class="btn-primary" style="width:100%;margin-bottom:.5rem" onclick="validatePasskey()">Submit →</button>
-    <div class="modal-err" id="passkeyErr">❌ Wrong code — ask Mr. EdLo for the correct code.</div>
+    <input class="modal-input" type="text" id="passkeyInput" aria-label="Class code" placeholder="" autocomplete="off" spellcheck="false">
+    <button class="btn-primary" style="width:100%;margin-bottom:.5rem" onclick="validatePasskey()">Submit</button>
+    <div class="modal-err" id="passkeyErr">Wrong code. Ask Mr. EdLo for the correct code.</div>
   </div>
 </div>
 
 <!-- Blur overlay -->
 <div class="blur-overlay" id="blurOverlay" onclick="dismissBlur()">
-  <div class="blur-icon">🙈</div>
+  <div class="blur-icon"><i class="ph-bold ph-eye-slash" aria-hidden="true"></i></div>
   <div class="blur-title">Screen Hidden</div>
   <div class="blur-sub">Click anywhere to continue your check</div>
 </div>
 
 <!-- Tab-switch warning -->
 <div class="warn-overlay" id="warnOverlay">
-  <div class="warn-card">
-    <div class="warn-icon">⚠️</div>
+  <div class="warn-card" role="alertdialog" aria-modal="true" aria-label="Focus Warning">
+    <div class="warn-icon"><i class="ph-bold ph-warning" aria-hidden="true"></i></div>
     <div class="warn-title">Focus Warning</div>
     <div class="warn-msg">You left this page. This has been noted.<br>Please stay on this page until you submit.</div>
     <div class="warn-count" id="warnCount">Warning 1 of 3</div>
-    <button class="btn-primary" style="width:100%" onclick="dismissWarning()">I Understand — Return</button>
+    <button class="btn-primary" style="width:100%" onclick="dismissWarning()">I understand. Return</button>
   </div>
 </div>
 
@@ -671,19 +672,19 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
 
   <!-- LOCK SCREEN -->
   <div class="lock-screen" id="lockScreen">
-    <div class="lock-icon">🔒</div>
+    <div class="lock-icon"><i class="ph-bold ph-check-circle" aria-hidden="true"></i></div>
     <div class="lock-title">Check Already Submitted</div>
     <div class="lock-msg">You have already completed this check. Your results are saved below. Download your report or return to Mathematics.</div>
     <div class="lock-scores" id="lockScores"></div>
     <div class="lms-badge" id="lmsLockBadge"></div>
-    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <button class="btn-primary" onclick="downloadPDF()">📄 Download PDF Report</button>
-      <button class="btn-secondary" onclick="nextStudent()" style="min-height:44px;">👤 Next student</button>
-      <a class="btn-secondary" href="/standard5/math/#assessments" style="display:inline-flex;align-items:center;text-decoration:none;">← Back to Mathematics</a>
+    <div class="lock-btns">
+      <button class="btn-primary" onclick="downloadPDF()"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>Download PDF Report</button>
+      <button class="btn-secondary" onclick="nextStudent()"><i class="ph-bold ph-user" aria-hidden="true"></i>Next student</button>
+      <a class="btn-secondary" href="/standard5/math/#assessments"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Back to Mathematics</a>
     </div>
-    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px dashed var(--card-border);">
-      <p style="font-size:.7rem;font-weight:700;color:var(--section-lbl);margin-bottom:.6rem;letter-spacing:.06em;text-transform:uppercase;">Teacher Access</p>
-      <button class="btn-secondary" style="font-size:.8rem;padding:7px 20px;" onclick="teacherReset()">🔑 Reset for Testing</button>
+    <div class="lock-teacher">
+      <p>Teacher access</p>
+      <button class="btn-secondary" onclick="teacherReset()"><i class="ph-bold ph-key" aria-hidden="true"></i>Reset for Testing</button>
     </div>
   </div>
 
@@ -693,8 +694,8 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
     <div class="gate-title" id="gateTitle">Loading…</div>
     <p class="gate-msg" id="gateMsg">Getting your check ready.</p>
     <div class="gate-actions" id="gateActions" style="display:none;">
-      <button class="btn-primary" onclick="location.reload()">🔄 Reload</button>
-      <a class="btn-secondary" href="/standard5/math/#assessments" style="display:inline-flex;align-items:center;text-decoration:none;">← Back to Mathematics</a>
+      <button class="btn-primary" onclick="location.reload()"><i class="ph-bold ph-arrow-clockwise" aria-hidden="true"></i>Reload</button>
+      <a class="btn-secondary" href="/standard5/math/#assessments"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Back to Mathematics</a>
     </div>
   </div>
 

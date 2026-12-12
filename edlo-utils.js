@@ -519,10 +519,10 @@ function vcLessonSync(opts) {
     overlay.id = 'vcSyncOverlay';
     overlay.setAttribute('role', 'status');
     overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;'
-      + 'background:rgba(10,20,40,.72);padding:16px';
-    overlay.innerHTML = '<div style="background:#fff;color:#1a2433;border-radius:16px;padding:22px 26px;max-width:340px;'
-      + 'text-align:center;font:700 1.05rem/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)">'
-      + '⏳ Loading your saved work…<div style="font-weight:500;font-size:.9rem;margin-top:6px">One moment, please.</div></div>';
+      + 'background:rgba(15,42,82,.86);padding:16px';
+    overlay.innerHTML = '<div style="background:#fff;color:#15233a;border-radius:14px;padding:28px;max-width:400px;'
+      + 'text-align:center;font:700 22px/1.3 Lexend,system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45)">'
+      + 'Loading your saved work…<div style="font:400 17px/1.5 Andika,system-ui,sans-serif;color:#3f4b5e;margin-top:8px">One moment, please.</div></div>';
     document.body.appendChild(overlay);
   }
   function hideOverlay() {
@@ -678,13 +678,13 @@ function vcLessonSync(opts) {
     var d = document.createElement('div');
     d.id = 'vcSyncStale'; d.setAttribute('role', 'alert');
     d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;'
-      + 'background:rgba(10,20,40,.72);padding:16px';
-    d.innerHTML = '<div style="background:#fff;color:#1a2433;border-radius:16px;padding:22px 26px;max-width:360px;'
-      + 'text-align:center;font:700 1.05rem/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)">'
-      + 'This lesson is open in another tab.<div style="font-weight:500;font-size:.9rem;margin:6px 0 14px">'
+      + 'background:rgba(15,42,82,.86);padding:16px';
+    d.innerHTML = '<div style="background:#fff;color:#15233a;border-radius:14px;padding:28px;max-width:400px;'
+      + 'text-align:center;font:700 22px/1.3 Lexend,system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45)">'
+      + 'This lesson is open in another tab.<div style="font:400 17px/1.5 Andika,system-ui,sans-serif;color:#3f4b5e;margin:8px 0 20px">'
       + 'Reload to see your newest work here.</div>'
-      + '<button type="button" style="min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:#1971c2;'
-      + 'color:#fff;font:700 1rem system-ui,sans-serif;cursor:pointer">Reload</button></div>';
+      + '<button type="button" style="min-height:48px;padding:10px 28px;border-radius:10px;border:0;background:#0b7285;'
+      + 'color:#fff;font:700 16px Andika,system-ui,sans-serif;cursor:pointer">Reload</button></div>';
     d.querySelector('button').onclick = function () { location.reload(); };
     document.body.appendChild(d);
   });
@@ -843,21 +843,21 @@ function vcAnswerSync(opts) {
       note = document.createElement('div');
       note.id = 'vcAnswerSyncNote';
       note.setAttribute('role', 'status');
-      note.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:120;max-width:92vw;'
-        + 'padding:8px 16px;border-radius:999px;font:700 .9rem/1.3 Nunito,system-ui,sans-serif;'
+      note.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:120;width:max-content;max-width:92vw;'
+        + 'padding:10px 20px;border-radius:14px;font:700 16px/1.35 Andika,system-ui,sans-serif;'
         + 'box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center;pointer-events:none';
       document.body.appendChild(note);
     }
     if (kind === 'waiting') {
-      note.style.background = '#fff4e5'; note.style.color = '#8a4b00'; note.style.border = '1.5px solid #f59f00';
-      note.textContent = '⏳ Not saved to the server yet — keep working, it will try again by itself.';
+      note.style.background = '#fdf2d9'; note.style.color = '#6b4400'; note.style.border = '2px solid #8f5b00';
+      note.textContent = 'Not saved to the server yet. Keep working, it will try again by itself.';
       warned = true;
     } else if (kind === 'auth') {
-      note.style.background = '#fff4e5'; note.style.color = '#8a4b00'; note.style.border = '1.5px solid #f59f00';
-      note.textContent = '⚠ Saved on this computer only — your sign-in ran out. Tell Mr. EdLo.';
+      note.style.background = '#fdf2d9'; note.style.color = '#6b4400'; note.style.border = '2px solid #8f5b00';
+      note.textContent = 'Saved on this computer only. Your sign-in ran out. Tell Mr. EdLo.';
     } else {          /* 'saved' — only shown after a warning, then fades */
-      note.style.background = '#e6fcf5'; note.style.color = '#0b6e4f'; note.style.border = '1.5px solid #20c997';
-      note.textContent = '✓ Saved to the server.';
+      note.style.background = '#e3f4ea'; note.style.color = '#1e6b25'; note.style.border = '2px solid #1e6b25';
+      note.textContent = 'Saved to the server.';
       noteTimer = setTimeout(function () { if (note) note.style.display = 'none'; }, 2500);
     }
     note.style.display = 'block';

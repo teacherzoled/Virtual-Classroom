@@ -297,6 +297,7 @@ h1{font-family:var(--font-heading);font-size:clamp(1.9rem,5vw,3.1rem);line-heigh
 /* The new fonts are wider: keep the page inside a phone screen (no sideways scroll) */
 @media (max-width:600px) { .wrapper { width: 100%; min-width: 0; } .sc-group input { width: 100%; min-width: 0; } }
 </style>
+<link rel="stylesheet" href="/vc-popups.css?v=2026-12-12">
 </head>
 <body class="theme-night">
 <div class="stars" id="stars"></div>
@@ -304,12 +305,12 @@ h1{font-family:var(--font-heading);font-size:clamp(1.9rem,5vw,3.1rem);line-heigh
 <!-- PASSKEY MODAL -->
 <div class="modal-overlay hidden" id="passkeyModal">
   <div class="modal-card">
-    <div class="modal-icon">🔑</div>
+    <div class="modal-icon"><i class="ph-bold ph-key" aria-hidden="true"></i></div>
     <div class="modal-title">Enter Class Code</div>
     <div class="modal-desc">Ask Mr. EdLo for today's class code to submit your answers.</div>
-    <input class="modal-input" type="text" id="passkeyInput" placeholder="" autocomplete="off" spellcheck="false">
-    <button class="btn-primary" style="width:100%;margin-bottom:.5rem" onclick="validatePasskey()">Submit →</button>
-    <div class="modal-err" id="passkeyErr">❌ Wrong code — ask Mr. EdLo for the correct code.</div>
+    <input class="modal-input" type="text" id="passkeyInput" aria-label="Class code" placeholder="" autocomplete="off" spellcheck="false">
+    <button class="btn-primary" style="width:100%;margin-bottom:.5rem" onclick="validatePasskey()">Submit</button>
+    <div class="modal-err" id="passkeyErr">Wrong code. Ask Mr. EdLo for the correct code.</div>
   </div>
 </div>
 
@@ -345,19 +346,19 @@ h1{font-family:var(--font-heading);font-size:clamp(1.9rem,5vw,3.1rem);line-heigh
 
 <!-- Blur overlay -->
 <div class="blur-overlay" id="blurOverlay" onclick="dismissBlur()">
-  <div class="blur-icon">🙈</div>
+  <div class="blur-icon"><i class="ph-bold ph-eye-slash" aria-hidden="true"></i></div>
   <div class="blur-title">Screen Hidden</div>
   <div class="blur-sub">Click anywhere to continue your test</div>
 </div>
 
 <!-- Tab-switch warning -->
 <div class="warn-overlay" id="warnOverlay">
-  <div class="warn-card">
-    <div class="warn-icon">⚠️</div>
+  <div class="warn-card" role="alertdialog" aria-modal="true" aria-label="Focus Warning">
+    <div class="warn-icon"><i class="ph-bold ph-warning" aria-hidden="true"></i></div>
     <div class="warn-title">Focus Warning</div>
     <div class="warn-msg">You left this test page. This has been noted.<br>Please stay on this page until you have submitted your test.</div>
     <div class="warn-count" id="warnCount">Warning 1 of 3</div>
-    <button class="btn-primary" style="width:100%" onclick="dismissWarning()">I Understand — Return to Test</button>
+    <button class="btn-primary" style="width:100%" onclick="dismissWarning()">I understand. Return to test</button>
   </div>
 </div>
 
@@ -365,28 +366,28 @@ h1{font-family:var(--font-heading);font-size:clamp(1.9rem,5vw,3.1rem);line-heigh
 
   <!-- LOCK SCREEN -->
   <div class="lock-screen" id="lockScreen">
-    <div class="lock-icon">🔒</div>
+    <div class="lock-icon"><i class="ph-bold ph-check-circle" aria-hidden="true"></i></div>
     <div class="lock-title">Quiz Already Submitted</div>
     <div class="lock-msg">You have already completed this quiz. Your results are saved below. Download your PDF report or go back to Science.</div>
     <div class="lock-scores" id="lockScores"></div>
-    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <button class="btn-primary" onclick="downloadPDF()">📄 Download PDF Report</button>
-      <a class="btn-secondary" href="https://edlovirtualclassroom.com/standard5/science/">← Back to Science</a>
+    <div class="lock-btns">
+      <button class="btn-primary" onclick="downloadPDF()"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>Download PDF Report</button>
+      <a class="btn-secondary" href="https://edlovirtualclassroom.com/standard5/science/"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Back to Science</a>
     </div>
-    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px dashed var(--card-border);">
-      <p style="font-size:.7rem;font-weight:700;color:var(--section-lbl);margin-bottom:.6rem;letter-spacing:.06em;text-transform:uppercase;">Teacher Access</p>
-      <button class="btn-secondary" style="font-size:.8rem;padding:7px 20px;" onclick="teacherReset()">🔑 Reset Quiz for Testing</button>
+    <div class="lock-teacher">
+      <p>Teacher access</p>
+      <button class="btn-secondary" onclick="teacherReset()"><i class="ph-bold ph-key" aria-hidden="true"></i>Reset Quiz for Testing</button>
     </div>
   </div>
 
   <!-- GATE: CLOSED / NOT-YET-OPEN (shown until Mr. EdLo opens the test) -->
   <div class="gate-closed" id="gateClosed">
-    <div class="gate-icon">🔒</div>
+    <div class="gate-icon"><i class="ph-bold ph-lock" aria-hidden="true"></i></div>
     <div class="gate-title">This test is not open yet</div>
-    <p class="gate-msg">Mr. EdLo has not opened this test. It will appear here the moment he opens it — please wait and reload when he tells the class to begin.</p>
+    <p class="gate-msg">Mr. EdLo has not opened this test. It will appear here the moment he opens it. Please wait, and reload when he tells the class to begin.</p>
     <div class="gate-actions">
-      <button class="btn-primary" onclick="location.reload()">↻ Reload</button>
-      <a class="btn-secondary" href="https://edlovirtualclassroom.com/standard5/science/">← Back to Science</a>
+      <button class="btn-primary" onclick="location.reload()"><i class="ph-bold ph-arrow-clockwise" aria-hidden="true"></i>Reload</button>
+      <a class="btn-secondary" href="https://edlovirtualclassroom.com/standard5/science/"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Back to Science</a>
     </div>
   </div>
 

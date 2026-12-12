@@ -259,7 +259,16 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
      closing and resetting, Cancel is the button already selected. It lives in the page for now: round 3 can move it to the shared files.
      Same clicks on the old and new page in Chrome with a pretend server: every request and every number the same. Text corrected: the
      Learning Outcomes note said yellow bars are below 70%; yellow is 70% to 79%.
-  3. **Pop-ups, one shared design in `vc-site.css`:** focus warning, "Screen Hidden" and class code on 26 pages (7 Maths practice,
+  3. **Pop-ups. STEP A (looks) DONE: merged to `main` Dec 12 after Edwin's try on the preview.** One new shared file,
+     **`/vc-popups.css?v=2026-12-12`**, linked as the LAST stylesheet in `<head>` on the 26 pages: Screen Hidden, Focus Warning, class code,
+     "not open yet" and "Already Submitted". **Every new test, quiz, classwork or homework page must link it too.** It is its own file so
+     that `vc-site.css` and its version tag on 48 pages did not have to change. Screen Hidden is now solid navy (nothing can be read
+     through it). Page scripts, ids and button actions are byte for byte the same; only emoji and wording in the HTML changed. In
+     `/edlo-utils.js` only the look and words of the three saving messages changed. Checked in Chrome, old against new, on all 26 pages.
+     Found, NOT changed (page script): Problem Set 2 (`c2-set2`) says "Mr. EdLo has not opened Problem Set 1 yet" while it is closed.
+     To see the pop-ups without signing in or opening a test: `standard5/math/classwork/c1-classwork2/` (warning on leaving; Screen Hidden
+     after 90 s). Homework pages have both turned OFF on purpose; tests, Science quizzes and Maths Classwork 1 hide after 10 s.
+     **STEP B still to do:** the plain browser boxes listed below. What the scan found: focus warning, "Screen Hidden" and class code on 26 pages (7 Maths practice,
      2 Maths tests, 13 Science tests, 4 quizzes; recoloured already, but each page has its own copy and emoji pictures); the "not open yet"
      and "already submitted" panels; three messages drawn by `/edlo-utils.js` (Loading your saved work, open in another tab, Not saved
      yet: old colours / Nunito). Plain browser boxes: Teacher reset on 25 pages, Next student on 15, plus CS "Start over", "Teacher
