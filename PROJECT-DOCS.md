@@ -250,7 +250,15 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
      could send a pupil to another site after login; the address is now worked out first and must be on this site; (b) when the record
      could not load the dashboard showed 0 beans and "Nothing yet"; it now says "We could not load your record" with a Try again button,
      and the team race still shows.
-  2. **Teacher Dashboard:** `teacher/` (5 browser confirm boxes: close weeks, reset year, open / close / schedule a test).
+  2. **Teacher Dashboard:** `teacher/`. **DONE: merged to `main` Dec 12 after Edwin's OK on the preview.**
+     Teacher code on the same floating card as `/login/`; student names are real buttons.
+     One part at a time (Edwin: the page was getting too long): tabs `#marks` `#beans` `#lessons` `#tests` that stay at the top while
+     scrolling, a Back to top button, and test filters (All, Already open, one per subject; new subjects appear by themselves).
+     Closing a student's history goes back to that student's row.
+     The 5 browser confirm boxes are now one window, `ask()` (a `<dialog>`): nothing is sent until "Yes"; Cancel and Esc send nothing; for
+     closing and resetting, Cancel is the button already selected. It lives in the page for now: round 3 can move it to the shared files.
+     Same clicks on the old and new page in Chrome with a pretend server: every request and every number the same. Text corrected: the
+     Learning Outcomes note said yellow bars are below 70%; yellow is 70% to 79%.
   3. **Pop-ups, one shared design in `vc-site.css`:** focus warning, "Screen Hidden" and class code on 26 pages (7 Maths practice,
      2 Maths tests, 13 Science tests, 4 quizzes; recoloured already, but each page has its own copy and emoji pictures); the "not open yet"
      and "already submitted" panels; three messages drawn by `/edlo-utils.js` (Loading your saved work, open in another tab, Not saved

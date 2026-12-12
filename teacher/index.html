@@ -1,247 +1,377 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teacher Dashboard — Mr. EdLo's Virtual Classroom</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <style>
-  html { font-size: 17.5px; }
-  html, body { overflow-x: hidden; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Page styles only: colours, fonts and sizes come from /vc-site.css (DESIGN-SYSTEM.md). */
+  :root { --good: #1e6b25; --good-tint: #e3f4ea; --warn: var(--pe); --warn-tint: var(--pe-tint); --bad: #b71c1c; --bad-tint: #fdecec; }
+  .muted { color: var(--ink-soft); }
 
-  :root { --accent: #20C997; --accent-dark: #0CA678; }
-  [data-theme="night"]  { --bg:#0b1026; --bg2:#141b3c; --card:#1a2247; --text:#eef1ff; --muted:#aab3d6; --line:#2e3a6e; --star-op:1; --good:#51cf66; --warn:#FFD43B; --bad:#ff8787; --chip:#232c58; }
-  [data-theme="sunny"]  { --bg:#fff9e6; --bg2:#fff3c4; --card:#ffffff; --text:#4a3f16; --muted:#8a7a35; --line:#f1dd8e; --star-op:0; --good:#2b8a3e; --warn:#b08a00; --bad:#c92a2a; --chip:#fdf0c2; }
-  [data-theme="cloudy"] { --bg:#e9eef5; --bg2:#d8e1ec; --card:#ffffff; --text:#2b3a4d; --muted:#5f7288; --line:#c3d0e0; --star-op:0; --good:#2b8a3e; --warn:#b08a00; --bad:#c92a2a; --chip:#dde6f0; }
-  [data-theme="nature"] { --bg:#e8f5ec; --bg2:#d3ecd9; --card:#ffffff; --text:#1e3d29; --muted:#4e7a5d; --line:#b7dcc2; --star-op:0; --good:#2b8a3e; --warn:#b08a00; --bad:#c92a2a; --chip:#d9efe0; }
+  /* ── Teacher code: the same floating card as /login/ ── */
+  .gate-screen { flex-grow: 1; display: flex; flex-direction: column; background-size: 1280px auto; background-position: top center; }
+  .gate-mid { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: var(--space-5) var(--wrap-pad) var(--space-8); }
+  .gate-card { width: 100%; max-width: 440px; padding: 28px; background: var(--card); color: var(--ink); border-radius: var(--radius-card); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); text-align: center; }
+  .gate-card :focus-visible { outline-color: var(--aqua-700); }
+  .gate-logo { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin: 0 auto var(--space-3); border-radius: 50%; background: var(--navy-900); }
+  .gate-card h1 { font-size: 30px; line-height: 1.2; }
+  .gate-card label { display: block; margin: var(--space-3) 0; color: var(--ink-soft); }
+  .gate-card input { width: 100%; min-height: 50px; font-size: 18px; text-align: center; }
+  .gate-card .vc-button { width: 100%; min-height: 52px; margin-top: var(--space-4); font-size: 18px; }
 
-  body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh;
-         background-image:linear-gradient(var(--bg),var(--bg2)); background-attachment:fixed; }
-  #stars { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:var(--star-op); transition:opacity .4s; }
-  .wrapper { max-width:1180px; margin:0 auto; padding:0 max(1rem,2vw) 3rem; position:relative; z-index:1; min-width:0; }
+  /* ── Form fields, buttons, messages ── */
+  input, select { max-width: 100%; min-height: var(--touch-min); padding: 8px 12px; border: 2px solid var(--ink-muted); border-radius: var(--radius-button); background: var(--card); color: var(--ink); font: inherit; }
+  input::placeholder { color: var(--ink-muted); opacity: 1; }
+  input:focus, select:focus { border-color: var(--aqua-700); outline: 3px solid var(--aqua-300); outline-offset: 0; }
+  .vc-button.plain { background: var(--card); color: var(--aqua-700); box-shadow: inset 0 0 0 2px var(--aqua-700); }
+  .vc-button.plain:hover { background: var(--aqua-100); color: var(--aqua-800); }
+  .vc-button.danger { background: var(--bad); }
+  .vc-button.danger:hover { background: #8e1414; }
+  .vc-button.danger-plain { background: var(--card); color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+  .vc-button.danger-plain:hover { background: var(--bad-tint); color: #8e1414; }
+  .vc-button:disabled { background: var(--soon-badge); color: var(--ink-muted); box-shadow: none; cursor: not-allowed; }
+  .note { margin-top: var(--space-4); padding: 12px 14px; border: 2px solid var(--line-dashed); border-radius: var(--radius-button); background: var(--soon-bg); font-weight: 700; overflow-wrap: anywhere; }
+  .note.good { border-color: var(--good); background: var(--good-tint); color: var(--good); }
+  .note.bad { border-color: var(--bad); background: var(--bad-tint); color: var(--bad); }
 
-  .top-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; padding:1rem 0 .3rem; }
-  .back-link { color:var(--accent); text-decoration:none; font-weight:800; font-size:.95rem; }
-  .theme-bar { display:flex; gap:.4rem; }
-  .theme-bar button { font-size:1.05rem; background:var(--card); border:2px solid var(--line); border-radius:10px; cursor:pointer; padding:.35rem .55rem; line-height:1; min-width:44px; min-height:40px; }
-  .theme-bar button.active { border-color:var(--accent); }
+  .form-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+  .form-row label { display: block; margin-bottom: 4px; font-size: var(--fs-small); font-weight: 700; }
+  .form-row .grow { flex: 1 1 220px; min-width: 0; }
+  .form-row .grow select, .form-row .grow input { width: 100%; }
 
-  header.dash-head { text-align:center; padding:.8rem 0 1rem; }
-  h1 { font-family:'Fredoka One',cursive; font-weight:400; font-size:clamp(1.7rem,7vw,2.6rem); color:var(--accent); line-height:1.15; }
-  .sub-title { color:var(--muted); font-size:.9rem; margin-top:.4rem; font-weight:700; }
+  /* ── Sections and panels ── */
+  .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: var(--space-3); margin: calc(-1 * var(--space-3)) 0; padding: var(--space-3) 0; background: var(--page); }
+  .tabs a { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 8px 22px; border: 2px solid var(--aqua-700); border-radius: var(--radius-button); background: var(--card); color: var(--aqua-700); font-weight: 700; line-height: 1.2; text-decoration: none; }
+  .tabs a:hover { background: var(--aqua-100); }
+  .tabs a[aria-current] { background: var(--aqua-700); color: #fff; }
+  .tabs i { font-size: var(--icon-ui); }
+  .tab { display: flex; flex-direction: column; gap: var(--space-5); }
+  .to-top { position: fixed; right: 16px; bottom: 16px; z-index: 6; background: var(--navy-900); box-shadow: 0 4px 14px rgba(15, 42, 82, .4); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+  .filters button { min-height: var(--touch-min); padding: 8px 14px; border: 2px solid var(--line-dashed); border-radius: var(--radius-pill); background: var(--card); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .filters button:hover { border-color: var(--aqua-700); }
+  .filters button[aria-pressed="true"] { border-color: var(--aqua-700); background: var(--aqua-100); color: var(--aqua-800); }
+  .section-head h2 { display: flex; align-items: center; gap: 10px; font-size: var(--fs-card-title); font-weight: 700; line-height: 1.2; }
+  .section-head p { color: var(--ink-soft); }
+  .panels { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); }
+  .panel { flex: 1 1 min(480px, 100%); min-width: 0; padding: var(--space-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .panel.wide { flex-basis: 100%; }
+  #classPanel { flex: 3 1 min(660px, 100%); }
+  #loPanel { flex: 1 1 min(360px, 100%); }
+  .panel h3 { display: flex; align-items: center; gap: 10px; font-size: var(--fs-section-title); font-weight: 700; line-height: 1.2; }
+  .panel .sub { margin: 6px 0 var(--space-4); color: var(--ink-soft); }
+  .panel-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
 
-  section.panel { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.3rem clamp(1rem,3vw,1.7rem); margin-top:1.3rem; box-shadow:0 6px 22px rgba(0,0,0,.12); }
-  .panel h2 { font-family:'Fredoka One',cursive; font-weight:400; font-size:1.25rem; margin-bottom:.35rem; }
-  .panel .sub { color:var(--muted); font-size:.84rem; margin-bottom:.9rem; }
-  .section-divider { text-align:center; font-family:'Fredoka One',cursive; font-size:1.05rem; color:var(--muted); margin-top:2rem; letter-spacing:.06em; }
+  /* ── Tables ── */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; }
+  th { padding: 8px 10px; border-bottom: 2px solid var(--navy-900); font-size: var(--fs-small); text-align: left; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td:last-child { white-space: nowrap; }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover td { background: var(--aqua-100); }
+  .name-btn { min-height: 32px; padding: 0; border: 0; background: none; color: var(--aqua-700); font: inherit; font-weight: 700; text-align: left; text-decoration: underline; cursor: pointer; }
+  .pct-good { color: var(--good); font-weight: 700; }
+  .pct-warn { color: var(--warn); font-weight: 700; }
+  .pct-bad { color: var(--bad); font-weight: 700; }
+  #drill, .note, .name-btn { scroll-margin-top: 90px; }   /* clear of the tab bar */
 
-  /* Gate */
-  .gate { max-width:420px; margin:3rem auto; text-align:center; }
-  .gate input { width:100%; font-family:'Nunito',sans-serif; font-size:1.05rem; font-weight:700; padding:.8rem 1rem; border-radius:12px; border:2px solid var(--line); background:var(--chip); color:var(--text); margin-top:1rem; text-align:center; }
-  .btn { font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; background:var(--accent); color:#06281e; border:none; border-radius:12px; padding:.75rem 1.4rem; cursor:pointer; margin-top:.9rem; min-height:44px; box-shadow:0 4px 14px rgba(32,201,151,.35); }
-  .btn:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
-  .gate-err { color:var(--bad); font-weight:800; font-size:.9rem; margin-top:.7rem; display:none; }
+  /* ── Learning outcomes ── */
+  .lo-row { display: flex; align-items: center; gap: var(--space-3); margin: 8px 0; }
+  .lo-code { flex: 0 0 5.2rem; font-weight: 700; overflow-wrap: anywhere; }
+  .lo-track, .race-track { overflow: hidden; background: var(--soon-badge); border-radius: var(--radius-pill); }
+  .lo-track { flex: 1 1 auto; min-width: 0; height: 16px; }
+  .lo-fill, .race-fill { height: 100%; border-radius: var(--radius-pill); }
+  .lo-pct { flex: 0 0 3.2rem; font-weight: 700; text-align: right; }
 
-  /* Tables */
-  .tbl-wrap { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; font-size:.88rem; min-width:560px; }
-  th { text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding:.5rem .6rem; border-bottom:2px solid var(--line); }
-  td { padding:.55rem .6rem; border-bottom:1px dashed var(--line); }
-  tr.clickable { cursor:pointer; }
-  tr.clickable:hover td { background:var(--chip); }
-  .pct-good { color:var(--good); font-weight:800; } .pct-warn { color:var(--warn); font-weight:800; } .pct-bad { color:var(--bad); font-weight:800; }
-  .muted { color:var(--muted); }
+  /* ── Team totals (same rows as the students' dashboard) ── */
+  #teamRows { margin-top: var(--space-3); }
+  .race-row { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--space-3); align-items: center; padding: 8px 0; }
+  .race-label { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; }
+  .race-label img { width: 28px; height: 28px; }
+  .race-beans { grid-row: 1; grid-column: 2; font-weight: 700; }
+  .race-track { grid-column: 1 / -1; height: 18px; }
+  .race-fill { width: 0; transition: width 1s; }
+  .bean { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+  #goalLine { margin: var(--space-3) 0 0; }
+  .redeem-bal { margin-bottom: var(--space-4); }
 
-  /* Weak LOs */
-  .lo-row { display:flex; align-items:center; gap:.7rem; margin:.45rem 0; }
-  .lo-code { flex:0 0 5.2rem; font-weight:800; font-size:.85rem; }
-  .lo-track { flex:1 1 auto; background:var(--chip); border:1px solid var(--line); border-radius:999px; height:16px; overflow:hidden; min-width:0; }
-  .lo-fill { height:100%; border-radius:999px; }
-  .lo-pct { flex:0 0 3.4rem; text-align:right; font-weight:800; font-size:.84rem; }
+  /* ── Release lessons ── */
+  #unlockRows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: var(--space-3); margin-bottom: var(--space-5); }
+  .unlock-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-button); }
+  .unlock-row .vc-button { padding: 12px 14px; }
+  .unlock-name { flex: 1 1 150px; min-width: 0; }
+  .unlock-name b { display: block; line-height: 1.3; }
+  .unlock-row label { font-size: var(--fs-small); font-weight: 700; }
+  .unlock-row input { width: 68px; margin-left: 6px; font-size: var(--fs-body); font-weight: 400; }
 
-  /* Drill-down */
-  #drill { display:none; }
-  #drillClose { float:right; cursor:pointer; color:var(--muted); font-weight:800; text-decoration:underline; font-size:.8rem; }
+  /* ── Open & close tests ── */
+  .gt-group { display: flex; align-items: center; gap: 10px; margin: var(--space-6) 0 var(--space-2); font-family: var(--font-heading); font-size: 20px; font-weight: 700; }
+  .gt-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding: 14px 0; border-top: 1px solid var(--line); }
+  .gt-name { flex: 1 1 300px; min-width: 0; }
+  .gt-name b { display: block; line-height: 1.35; }
+  .gt-kind, .gt-id, .gt-when { display: block; color: var(--ink-soft); font-size: var(--fs-small); }
+  .gt-id { font-family: Consolas, monospace; word-break: break-all; }
+  .gt-state { flex: 0 1 270px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 2px solid var(--line-dashed); border-radius: var(--radius-pill); background: var(--soon-bg); color: var(--ink-soft); font-size: var(--fs-small); font-weight: 700; }
+  .pill.open { border-color: var(--good); background: var(--good-tint); color: var(--good); }
+  .pill.sched { border-color: var(--warn); background: var(--warn-tint); color: var(--warn); }
+  .gt-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  @media (min-width: 1100px) {   /* computer: name, state and buttons line up in three columns */
+    .gt-row { display: grid; grid-template-columns: minmax(0, 1fr) 250px 425px; }
+    .gt-row > .gt-actions { justify-content: flex-end; }
+    .gt-form { grid-column: 1 / -1; }
+  }
+  .gt-actions .vc-button { padding: 10px 14px; }
+  .gt-form { display: none; flex: 1 1 100%; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); padding: var(--space-4); border: 2px solid var(--aqua-700); border-radius: var(--radius-button); background: var(--aqua-100); }
+  .gt-form.show { display: flex; }
+  .gt-form label { display: block; font-size: var(--fs-small); font-weight: 700; }
+  .gt-form input { display: block; margin-top: 4px; font-size: var(--fs-body); font-weight: 400; }
+  .gt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 
-  /* Game section */
-  .race-row { display:flex; align-items:center; gap:.7rem; margin:.6rem 0; }
-  .race-label { flex:0 0 7rem; font-weight:800; font-size:.9rem; }
-  .race-track { flex:1 1 auto; background:var(--chip); border:1px solid var(--line); border-radius:999px; height:20px; overflow:hidden; min-width:0; }
-  .race-fill { height:100%; border-radius:999px; width:0%; transition:width 1s; }
-  .race-beans { flex:0 0 4.4rem; text-align:right; font-weight:800; font-size:.86rem; }
+  /* ── "Are you sure?" window ── */
+  .ask { width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 28px; overflow: auto; border: 0; border-radius: var(--radius-card); background: var(--card); color: var(--ink); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+  .ask::backdrop { background: rgba(15, 42, 82, .78); }
+  .ask-top { display: flex; align-items: center; gap: 14px; }
+  .ask-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--aqua-100); color: var(--aqua-700); font-size: 26px; }
+  .ask.danger .ask-icon { background: var(--bad-tint); color: var(--bad); }
+  .ask h2 { font-size: var(--fs-section-title); line-height: 1.25; }
+  .ask-what { margin-top: var(--space-4); padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-button); background: var(--page); overflow-wrap: anywhere; }
+  .ask-what b, .ask-what span { display: block; }
+  .ask-what span { color: var(--ink-soft); font-size: var(--fs-small); }
+  .ask-text { margin-top: var(--space-4); white-space: pre-line; }
+  .ask-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); }
 
-  .bonus-form { display:flex; flex-wrap:wrap; gap:.7rem; align-items:flex-end; }
-  .bonus-form label { display:block; font-size:.75rem; font-weight:800; color:var(--muted); margin-bottom:.25rem; }
-  .bonus-form select, .bonus-form input { font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:700; padding:.6rem .7rem; border-radius:10px; border:2px solid var(--line); background:var(--chip); color:var(--text); min-height:44px; max-width:100%; }
-  .bonus-note { font-weight:800; margin-top:.7rem; display:none; }
-  .redeem-bal { font-weight:800; font-size:.9rem; margin:.2rem 0 .8rem; color:var(--muted); }
-  .redeem-bal b { color:var(--accent); }
-
-  .load-note { text-align:center; color:var(--muted); font-weight:800; padding:2rem 0; }
-  .site-footer { text-align:center; color:var(--muted); font-size:.82rem; padding:2.2rem max(1rem,4vw) 1.4rem; position:relative; z-index:1; }
-
-
-  /* ═══ Open & Close Tests (Sept 2026) ═══ */
-  .gt-group { font-family:'Fredoka One',cursive; font-size:1.05rem; margin:1.2rem 0 .4rem; color:var(--accent); }
-  .gt-row { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; padding:.8rem .2rem; border-bottom:1px dashed var(--line); }
-  .gt-name { flex:1 1 300px; min-width:0; }
-  .gt-name b { display:block; font-size:.98rem; }
-  .gt-kind { display:block; color:var(--muted); font-size:.8rem; font-weight:800; }
-  .gt-id { display:block; color:var(--muted); font-size:.7rem; font-family:monospace; opacity:.8; word-break:break-all; }
-  .gt-state { flex:0 1 250px; }
-  .pill { display:inline-block; font-weight:800; font-size:.78rem; letter-spacing:.04em; padding:.3rem .7rem; border-radius:999px; border:2px solid var(--line); background:var(--chip); }
-  .pill.open { border-color:var(--good); color:var(--good); }
-  .pill.sched { border-color:var(--warn); color:var(--warn); }
-  .pill.closed { color:var(--muted); }
-  .gt-when { font-size:.76rem; color:var(--muted); font-weight:700; margin-top:.3rem; line-height:1.4; }
-  .gt-actions { display:flex; flex-wrap:wrap; gap:.4rem; }
-  .gt-actions .btn, .gt-form .btn { margin-top:0; padding:.5rem .9rem; font-size:.88rem; box-shadow:none; }
-  .btn.gt-close { background:#FF8787; color:#3b0a0a; }
-  .btn.gt-sched { background:var(--chip); color:var(--text); border:2px solid var(--line); }
-  .gt-form { flex:1 1 100%; display:none; flex-wrap:wrap; gap:.6rem; align-items:flex-end; background:var(--chip); border:1px solid var(--line); border-radius:12px; padding:.8rem; }
-  .gt-form.show { display:flex; }
-  .gt-form label { display:block; font-size:.72rem; font-weight:800; color:var(--muted); margin-bottom:.2rem; }
-  .gt-form input { font-family:'Nunito',sans-serif; font-size:.92rem; font-weight:700; padding:.5rem .6rem; border-radius:10px; border:2px solid var(--line); background:var(--card); color:var(--text); min-height:44px; max-width:100%; }
-  .gt-note { font-weight:800; margin-top:.8rem; display:none; }
-  @media (max-width:640px) { .gt-state { flex:1 1 100%; } .gt-form > div { flex:1 1 100%; } .gt-form input { width:100%; } }
-
-  @media (max-width:640px) {
-    .bonus-form > div { flex:1 1 100%; }
-    .bonus-form select, .bonus-form input { width:100%; }
+  @media (max-width: 640px) {
+    .panel { padding: var(--space-5) var(--space-4); }
+    .tabs { gap: 6px; }
+    .tabs a { flex: 1 1 0; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: var(--fs-small); }
+    .gate-card, .ask { padding: 20px; }
+    .form-row > div, .gt-state, .gt-form > label, .gt-form > div { flex: 1 1 100%; }
+    .form-row select, .form-row input, .gt-form input { width: 100%; }
+    .gt-actions { width: 100%; }
+    .unlock-row { padding: 12px; }
+    .unlock-name { flex-basis: calc(100% - 60px); }
+    .unlock-row input { width: 60px; }
+    .gt-actions .vc-button, .ask-btns .vc-button { flex: 1 1 auto; }
   }
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div class="wrapper">
 
-  <div class="top-row">
-    <a class="back-link" href="/">← Home</a>
-    <div class="theme-bar" id="themeBar">
-      <button data-t="night" title="Night">🌙</button>
-      <button data-t="sunny" title="Sunny">☀️</button>
-      <button data-t="cloudy" title="Cloudy">☁️</button>
-      <button data-t="nature" title="Nature">🌿</button>
+<!-- Teacher code -->
+<div class="gate-screen vc-header" id="gate">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-nav-link" href="/"><i class="ph-bold ph-squares-four" aria-hidden="true"></i>All classes</a>
+    </nav>
+  </div>
+  <div class="gate-mid">
+    <div class="gate-card">
+      <div class="gate-logo"><img src="/assets/logo/logo-mark.svg" alt="Mr. EdLo's Virtual Classroom" width="52" height="52"></div>
+      <h1>Teacher Dashboard</h1>
+      <label for="gateCode">Enter the teacher code to open the dashboard.</label>
+      <input type="password" id="gateCode" placeholder="Teacher code" autocomplete="off">
+      <button type="button" class="vc-button" id="gateBtn">Open dashboard</button>
+      <p class="note bad" id="gateErr" role="alert" hidden></p>
     </div>
   </div>
-
-  <header class="dash-head">
-    <h1>🍎 Teacher Dashboard</h1>
-    <p class="sub-title">Mr. EdLo's Virtual Classroom — class overview &amp; game management</p>
-  </header>
-
-  <!-- Passcode gate -->
-  <div class="gate" id="gate">
-    <p style="font-weight:800;">🔐 Enter the teacher code to open the dashboard.</p>
-    <input type="password" id="gateCode" placeholder="Teacher code" autocomplete="off">
-    <button class="btn" id="gateBtn">Open Dashboard</button>
-    <p class="gate-err" id="gateErr"></p>
-  </div>
-
-  <div id="dash" style="display:none;">
-    <p class="load-note" id="loadNote">Loading class data…</p>
-
-    <!-- ═══ SECTION A · MASTERY (academic — beans never shown here) ═══ -->
-    <p class="section-divider" id="divA" style="display:none;">— 🎯 MASTERY · GRADED WORK ONLY —</p>
-
-    <section class="panel" id="classPanel" style="display:none;">
-      <h2>📋 Class Overview</h2>
-      <p class="sub">Averages come from tests, quizzes and exit slips only. Tap a student for his or her full history.</p>
-      <div class="tbl-wrap"><table id="classTbl">
-        <thead><tr><th>Student</th><th>Class</th><th>Graded items</th><th>Average</th><th>Last activity</th></tr></thead>
-        <tbody></tbody>
-      </table></div>
-    </section>
-
-    <section class="panel" id="loPanel" style="display:none;">
-      <h2>🚩 Learning Outcomes — Class Average</h2>
-      <p class="sub">Red and yellow bars show where the class needs review (below 70%).</p>
-      <div id="loRows"></div>
-    </section>
-
-    <section class="panel" id="drill">
-      <span id="drillClose">✕ close</span>
-      <h2 id="drillName">Student</h2>
-      <div class="tbl-wrap"><table id="drillTbl">
-        <thead><tr><th>Date</th><th>Type</th><th>Activity</th><th>Subject · LO</th><th>Score</th></tr></thead>
-        <tbody></tbody>
-      </table></div>
-    </section>
-
-    <!-- ═══ SECTION B · GAME (engagement — never mixed with grades) ═══ -->
-    <p class="section-divider" id="divB" style="display:none;">— 🌱 CACAO BEAN GAME · ENGAGEMENT ONLY —</p>
-
-    <section class="panel" id="teamPanel" style="display:none;">
-      <h2>🏁 Team Totals</h2>
-      <div id="teamRows"></div>
-      <p class="sub" style="margin-top:.8rem;" id="goalLine"></p>
-    </section>
-
-    <section class="panel" id="bonusPanel" style="display:none;">
-      <h2>🎁 Award Bonus Beans</h2>
-      <p class="sub">Participation, kindness, a great question — you decide. Max 100 per bonus; each award writes one row to the Sheet.</p>
-      <div class="bonus-form">
-        <div><label>Student</label><select id="bonusWho"></select></div>
-        <div><label>Beans (1–100)</label><input type="number" id="bonusAmt" min="1" max="100" value="10"></div>
-        <div style="flex:1 1 220px;"><label>Reason (students see this)</label><input type="text" id="bonusWhy" placeholder="e.g. Great question in class!"></div>
-        <div><button class="btn" id="bonusBtn">Award 🌱</button></div>
-      </div>
-      <p class="bonus-note" id="bonusNote"></p>
-    </section>
-
-    <section class="panel" id="redeemPanel" style="display:none;">
-      <h2>🏪 Redeem a Prize</h2>
-      <p class="sub">Cash a student's beans for a prize from the Bean Store. Spending is deducted from the student's own balance only — team totals and the class goal never change.</p>
-      <p class="redeem-bal" id="redeemBal">Pick a student to see his or her balance.</p>
-      <div class="bonus-form">
-        <div><label>Student</label><select id="redeemWho"></select></div>
-        <div style="flex:1 1 260px;"><label>Prize</label><select id="redeemPrize"></select></div>
-        <div><button class="btn" id="redeemBtn">Redeem 🏪</button></div>
-      </div>
-      <p class="bonus-note" id="redeemNote"></p>
-    </section>
-
-    <p class="section-divider" id="divC" style="display:none;">— 🔓 LESSON RELEASE · WHAT STUDENTS CAN OPEN —</p>
-
-    <section class="panel" id="unlockPanel" style="display:none;">
-      <h2>🔓 Release Lessons</h2>
-      <p class="sub">Students can open lessons up to and including the week shown. Later weeks stay locked — for everyone, including visitors who are not logged in. Once a week is open, leave it open; at the start of a new school year, reset everything to Week 1.</p>
-      <div id="unlockRows"></div>
-      <div style="margin-top:1.1rem;">
-        <button class="btn" id="unlockResetBtn" style="background:#FF6B6B;">↩️ Reset ALL subjects to Week 1</button>
-      </div>
-      <p class="bonus-note" id="unlockNote"></p>
-    </section>
-
-    <p class="section-divider" id="divD" style="display:none;">— 🔐 TESTS · WHAT STUDENTS CAN SIT —</p>
-
-    <section class="panel" id="testsPanel" style="display:none;">
-      <h2>🔐 Open &amp; Close Tests</h2>
-      <p class="sub">Open or close any online test, quiz, classwork check or homework — or set it to open and close by itself.
-        Times are Belize time. Students see a change within about a minute (they reload the page).
-        Opening or closing by hand always turns that test's schedule off.</p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;">
-        <button class="btn gt-sched" id="testsRefresh" style="margin-top:0;">🔄 Refresh list</button>
-        <span class="muted" style="font-size:.8rem;font-weight:700;" id="testsStamp"></span>
-      </div>
-      <p class="gt-note" id="testsNote"></p>
-      <div id="testsRows"></div>
-    </section>
-  </div>
-
-  <footer class="site-footer">© 2026 Mr. EdLo's Virtual Classroom — Belize · All rights reserved.</footer>
 </div>
 
+<div id="dash" hidden>
+  <header class="vc-header">
+    <div class="vc-wrap">
+      <nav class="vc-nav" aria-label="Site">
+        <a class="vc-logo" href="/">
+          <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+          <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+        </a>
+        <div class="vc-nav-links">
+          <a class="vc-nav-link vc-icon-on-phone" href="/" aria-label="All classes"><i class="ph-bold ph-squares-four" aria-hidden="true"></i><span class="vc-nav-label">All classes</span></a>
+        </div>
+      </nav>
+      <div class="vc-hero">
+        <h1 class="vc-page-title">Teacher Dashboard</h1>
+        <div class="vc-greeting">
+          <img class="vc-balam" src="/assets/mascot/balam.svg" alt="Balam the jaguar, waving" width="52" height="56">
+          <p>Class marks, cacao beans, lessons and tests.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-main vc-wrap">
+    <!-- One part of the page at a time; the bar stays at the top while you scroll -->
+    <nav class="tabs" id="tabs" aria-label="Parts of the dashboard">
+      <a href="#marks"><i class="ph-bold ph-chart-bar" aria-hidden="true"></i>Marks</a>
+      <a href="#beans"><i class="ph-bold ph-plant" aria-hidden="true"></i>Beans</a>
+      <a href="#lessons"><i class="ph-bold ph-book-open" aria-hidden="true"></i>Lessons</a>
+      <a href="#tests"><i class="ph-bold ph-lock-key-open" aria-hidden="true"></i>Tests</a>
+    </nav>
+
+    <p class="muted" id="loadNote">Loading class data…</p>
+
+    <!-- ═══ SECTION A · MASTERY (academic — beans never shown here) ═══ -->
+    <div class="tab" id="tab-marks" hidden>
+    <div class="section-head"><div id="divA" hidden>
+      <h2><img src="/assets/icons/topics/bullseye.svg" alt="" width="32" height="32">Mastery</h2>
+      <p>Graded work only.</p>
+    </div></div>
+
+    <div class="panels">
+      <section class="panel" id="classPanel" hidden>
+        <h3><img src="/assets/icons/topics/clipboard.svg" alt="" width="28" height="28">Class Overview</h3>
+        <p class="sub">Averages come from tests, quizzes and exit slips only. Click a student to see the full history.</p>
+        <div class="tbl-wrap"><table id="classTbl">
+          <thead><tr><th>Student</th><th>Class</th><th>Graded items</th><th>Average</th><th>Last activity</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+
+      <section class="panel" id="loPanel" hidden>
+        <h3><img src="/assets/icons/topics/bar-chart.svg" alt="" width="28" height="28">Learning Outcomes: Class Average</h3>
+        <p class="sub">Red bars (below 70%) need review. Yellow bars (70% to 79%) are close.</p>
+        <div id="loRows"></div>
+      </section>
+
+      <section class="panel wide" id="drill" hidden>
+        <div class="panel-top">
+          <h3><img src="/assets/icons/topics/scroll.svg" alt="" width="28" height="28"><span id="drillName">Student</span></h3>
+          <button type="button" class="vc-button plain" id="drillClose"><i class="ph-bold ph-x" aria-hidden="true"></i>Close</button>
+        </div>
+        <div class="tbl-wrap"><table id="drillTbl">
+          <thead><tr><th>Date</th><th>Type</th><th>Activity</th><th>Subject · LO</th><th>Score</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+    </div>
+
+    </div>
+
+    <!-- ═══ SECTION B · GAME (engagement — never mixed with grades) ═══ -->
+    <div class="tab" id="tab-beans" hidden>
+    <div class="section-head"><div id="divB" hidden>
+      <h2><img src="/assets/icons/topics/seedling.svg" alt="" width="32" height="32">Cacao Bean Game</h2>
+      <p>For taking part. Beans never change marks.</p>
+    </div></div>
+
+    <div class="panels">
+      <section class="panel" id="teamPanel" hidden>
+        <h3><img src="/assets/icons/topics/chequered-flag.svg" alt="" width="28" height="28">Team Totals</h3>
+        <div id="teamRows"></div>
+        <p class="sub" id="goalLine"></p>
+      </section>
+
+      <section class="panel" id="bonusPanel" hidden>
+        <h3><img src="/assets/icons/topics/wrapped-gift.svg" alt="" width="28" height="28">Award Bonus Beans</h3>
+        <p class="sub">For taking part, kindness or a great question: you decide. Up to 100 each time. Each award adds one row to the Sheet.</p>
+        <div class="form-row">
+          <div class="grow"><label for="bonusWho">Student</label><select id="bonusWho"></select></div>
+          <div><label for="bonusAmt">Beans (1–100)</label><input type="number" id="bonusAmt" min="1" max="100" value="10"></div>
+          <div class="grow"><label for="bonusWhy">Reason (students see this)</label><input type="text" id="bonusWhy" placeholder="e.g. Great question in class!"></div>
+          <div><button type="button" class="vc-button" id="bonusBtn">Award beans</button></div>
+        </div>
+        <p class="note" id="bonusNote" role="status" hidden></p>
+      </section>
+
+      <section class="panel" id="redeemPanel" hidden>
+        <h3><img src="/assets/icons/topics/convenience-store.svg" alt="" width="28" height="28">Redeem a Prize</h3>
+        <p class="sub">Trade a student's beans for a prize from the Bean Store. The beans come off that student's balance only. Team totals and the class goal never change.</p>
+        <p class="redeem-bal" id="redeemBal">Pick a student to see the balance.</p>
+        <div class="form-row">
+          <div class="grow"><label for="redeemWho">Student</label><select id="redeemWho"></select></div>
+          <div class="grow"><label for="redeemPrize">Prize</label><select id="redeemPrize"></select></div>
+          <div><button type="button" class="vc-button" id="redeemBtn">Redeem</button></div>
+        </div>
+        <p class="note" id="redeemNote" role="status" hidden></p>
+      </section>
+    </div>
+
+    </div>
+
+    <!-- ═══ SECTION C · LESSON RELEASE ═══ -->
+    <div class="tab" id="tab-lessons" hidden>
+    <div class="section-head"><div id="divC" hidden>
+      <h2><img src="/assets/icons/topics/open-book.svg" alt="" width="32" height="32">Lesson Release</h2>
+      <p>What students can open.</p>
+    </div></div>
+
+    <p class="note bad" id="unlockErr" hidden>Could not load the lesson weeks. Check your internet and refresh the page.</p>
+    <section class="panel" id="unlockPanel" hidden>
+      <h3><img src="/assets/icons/topics/key.svg" alt="" width="28" height="28">Release Lessons</h3>
+      <p class="sub">Students can open lessons up to and including the week shown. Later weeks stay locked for everyone, including visitors who are not logged in. Once a week is open, leave it open. At the start of a new school year, reset everything to Week 1.</p>
+      <div id="unlockRows"></div>
+      <button type="button" class="vc-button danger-plain" id="unlockResetBtn"><i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i>Reset ALL subjects to Week 1</button>
+      <p class="note" id="unlockNote" role="status" hidden></p>
+    </section>
+
+    </div>
+
+    <!-- ═══ SECTION D · TESTS ═══ -->
+    <div class="tab" id="tab-tests" hidden>
+    <div class="section-head"><div id="divD" hidden>
+      <h2><img src="/assets/icons/topics/memo.svg" alt="" width="32" height="32">Tests</h2>
+      <p>What students can sit.</p>
+    </div></div>
+
+    <section class="panel" id="testsPanel" hidden>
+      <h3><img src="/assets/icons/topics/old-key.svg" alt="" width="28" height="28">Open &amp; Close Tests</h3>
+      <p class="sub">Open or close any online test, quiz, classwork check or homework, or set it to open and close by itself.
+        Times are Belize time. Students see a change within about a minute (they reload the page).
+        Opening or closing by hand always turns that test's schedule off.</p>
+      <div class="gt-tools">
+        <button type="button" class="vc-button plain" id="testsRefresh"><i class="ph-bold ph-arrows-clockwise" aria-hidden="true"></i>Refresh list</button>
+        <span class="muted" id="testsStamp"></span>
+      </div>
+      <p class="note" id="testsNote" role="status" hidden></p>
+      <div class="filters" id="testsFilters" role="group" aria-label="Show"></div>
+      <div id="testsRows"></div>
+    </section>
+    </div>
+  </main>
+
+  <button type="button" class="vc-button to-top" id="toTop" hidden><i class="ph-bold ph-arrow-up" aria-hidden="true"></i>Back to top</button>
+</div>
+
+<!-- "Are you sure?" window, filled by ask() -->
+<dialog class="ask" id="ask" aria-labelledby="askTitle">
+  <form method="dialog">
+    <div class="ask-top"><span class="ask-icon"><i id="askIcon" aria-hidden="true"></i></span><h2 id="askTitle"></h2></div>
+    <div class="ask-what" id="askWhat"><b id="askName"></b><span id="askId"></span></div>
+    <p class="ask-text" id="askText"></p>
+    <div class="ask-btns">
+      <button class="vc-button plain" id="askNo" value="no">Cancel</button>
+      <button class="vc-button" id="askYes" value="yes"></button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Belize</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
 <script src="/edlo-utils.js"></script>
+<script src="/vc-mascot.js?v=2026-12-11"></script>
 <script>
 'use strict';
 var LMS = 'https://edlo-lms.smartstandardsix.workers.dev';
 var TEAMS = {
-  jaguars:  { name: 'Jaguars',  icon: '🐆', color: '#FF922B' },
-  toucans:  { name: 'Toucans',  icon: '🦜', color: '#FFD43B' },
-  tapirs:   { name: 'Tapirs',   icon: '🦙', color: '#9775FA' },
-  manatees: { name: 'Manatees', icon: '🦭', color: '#4DABF7' }
+  jaguars:  { name: 'Jaguars',  pic: 'topics/leopard', color: '#d9731a' },
+  toucans:  { name: 'Toucans',  pic: 'topics/parrot',  color: '#d9a400' },
+  tapirs:   { name: 'Tapirs',   pic: 'topics/llama',   color: '#7c5cd6' },
+  manatees: { name: 'Manatees', pic: 'topics/seal',    color: '#2b83d6' }
 };
 var ASSESS_TYPES = { test: 1, quiz: 1, 'exit-slip': 1 };
 var teacherCode = '';
@@ -254,36 +384,42 @@ function post(path, body) {
   }).then(function (r) { return r.json(); });
 }
 
-/* ---------- Theme + stars (same engine as site) ---------- */
-(function themes() {
-  var saved = localStorage.getItem('vc-theme') || 'night';
-  document.documentElement.setAttribute('data-theme', saved);
-  Array.prototype.forEach.call(document.querySelectorAll('#themeBar button'), function (b) {
-    b.classList.toggle('active', b.getAttribute('data-t') === saved);
-    b.addEventListener('click', function () {
-      var t = b.getAttribute('data-t');
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('vc-theme', t);
-      Array.prototype.forEach.call(document.querySelectorAll('#themeBar button'), function (x) { x.classList.toggle('active', x === b); });
-    });
+/* ---------- Pictures and icons (fixed names only, never typed data) ---------- */
+function pic(name, alt, size) {
+  var i = document.createElement('img');
+  i.src = '/assets/icons/' + name + '.svg'; i.alt = alt || '';
+  i.width = i.height = size || 28;
+  return i;
+}
+function icon(name) { var i = document.createElement('i'); i.className = 'ph-bold ' + name; i.setAttribute('aria-hidden', 'true'); return i; }
+function button(cls, iconName, text) {
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'vc-button' + (cls ? ' ' + cls : '');
+  b.append(icon(iconName), text); return b;
+}
+/* Message box under a panel. kind: 'good', 'bad' or '' (still working) */
+function say(el, text, kind) { el.textContent = text; el.className = 'note' + (kind ? ' ' + kind : ''); el.hidden = false; }
+
+/* ---------- "Are you sure?" window ----------
+   ask({ title, icon, name, id, text, yes, danger }) -> Promise of true (yes) or false (Cancel or Esc).
+   Nothing is sent to a server until the answer is true. */
+function ask(o) {
+  var dlg = $('#ask');
+  dlg.className = 'ask' + (o.danger ? ' danger' : '');
+  $('#askIcon').className = 'ph-bold ' + o.icon;
+  $('#askTitle').textContent = o.title;
+  $('#askWhat').hidden = !o.name;
+  $('#askName').textContent = o.name || '';
+  $('#askId').textContent = o.id || '';
+  $('#askText').textContent = o.text;
+  $('#askYes').textContent = o.yes;
+  $('#askYes').className = 'vc-button' + (o.danger ? ' danger' : '');
+  dlg.returnValue = '';                      /* Esc leaves this empty, which counts as "no" */
+  return new Promise(function (done) {
+    dlg.addEventListener('close', function () { done(dlg.returnValue === 'yes'); }, { once: true });
+    dlg.showModal();
+    $(o.danger ? '#askNo' : '#askYes').focus();   /* Enter never closes or resets anything by accident */
   });
-})();
-(function starfield() {
-  var c = $('#stars'), ctx = c.getContext('2d'), stars = [];
-  function size() { c.width = innerWidth; c.height = innerHeight; }
-  size(); addEventListener('resize', size);
-  for (var i = 0; i < 90; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, p: Math.random() * Math.PI * 2 });
-  (function draw() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    var t = Date.now() / 1000;
-    stars.forEach(function (s) {
-      ctx.globalAlpha = .45 + .45 * Math.sin(t * 1.4 + s.p);
-      ctx.fillStyle = '#cdd7ff';
-      ctx.beginPath(); ctx.arc(s.x * c.width, s.y * c.height, s.r, 0, Math.PI * 2); ctx.fill();
-    });
-    requestAnimationFrame(draw);
-  })();
-})();
+}
 
 /* ---------- Gate ---------- */
 $('#gateBtn').addEventListener('click', tryOpen);
@@ -295,33 +431,56 @@ function tryOpen() {
   var code = $('#gateCode').value.trim();
   if (!code) return;
   $('#gateBtn').disabled = true;
-  $('#gateErr').style.display = 'none';
+  $('#gateErr').hidden = true;
   post('/teacher-data', { teacher_code: code }).then(function (res) {
     $('#gateBtn').disabled = false;
     if (!res.ok) {
       sessionStorage.removeItem('vc-teacher-code');
       $('#gateErr').textContent = res.error || 'Could not open the dashboard.';
-      $('#gateErr').style.display = 'block';
+      $('#gateErr').hidden = false;
       return;
     }
     teacherCode = code;
     sessionStorage.setItem('vc-teacher-code', code);
-    $('#gate').style.display = 'none';
-    $('#dash').style.display = 'block';
+    $('#gate').hidden = true;
+    $('#dash').hidden = false;
     DATA = res;
     render(res);
     loadLocks();
     loadTests();
   }).catch(function () {
     $('#gateBtn').disabled = false;
-    $('#gateErr').textContent = 'Network problem — try again.';
-    $('#gateErr').style.display = 'block';
+    $('#gateErr').textContent = 'Network problem. Try again.';
+    $('#gateErr').hidden = false;
   });
 }
 
+/* ---------- Tabs: #marks #beans #lessons #tests (a refresh keeps the same tab) ---------- */
+var TABS = ['marks', 'beans', 'lessons', 'tests'];
+function showTab() {
+  var now = location.hash.slice(1);
+  if (TABS.indexOf(now) < 0) now = 'marks';
+  TABS.forEach(function (t) {
+    $('#tab-' + t).hidden = t !== now;
+    var a = $('#tabs a[href="#' + t + '"]');
+    if (t === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showTab);
+showTab();
+
+/* ---------- Back to top: shows after scrolling down a little ---------- */
+window.addEventListener('scroll', function () { $('#toTop').hidden = window.scrollY < 500; }, { passive: true });
+$('#toTop').addEventListener('click', function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  $('#tabs a[aria-current]').focus({ preventScroll: true });
+});
+
 /* ---------- Render everything ---------- */
 function render(data) {
-  $('#loadNote').style.display = 'none';
+  $('#loadNote').hidden = true;
   var students = data.students;
   var results = data.results;
 
@@ -338,8 +497,8 @@ function render(data) {
   });
 
   /* SECTION A — class table */
-  $('#divA').style.display = 'block';
-  $('#classPanel').style.display = 'block';
+  $('#divA').hidden = false;
+  $('#classPanel').hidden = false;
   var tbody = $('#classTbl tbody');
   students.forEach(function (s) {
     var a = agg[s.username];
@@ -350,10 +509,11 @@ function render(data) {
     [s.full_name, s.class_id, a.mN ? a.mN : '—', avg === null ? 'no graded work' : avg + '%', a.last ? a.last.slice(0, 16) : 'never'].forEach(function (v, i) {
       var td = document.createElement('td');
       if (i === 3) td.className = cls;
-      td.textContent = v;
+      if (i === 0) { var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'name-btn'; nb.textContent = v; td.appendChild(nb); }
+      else td.textContent = v;
       tr.appendChild(td);
     });
-    tr.addEventListener('click', function () { drill(a); });
+    tr.addEventListener('click', function () { drillFrom = tr; drill(a); });
     tbody.appendChild(tr);
   });
 
@@ -366,11 +526,11 @@ function render(data) {
   });
   var los = Object.keys(byLO).sort();
   if (los.length) {
-    $('#loPanel').style.display = 'block';
+    $('#loPanel').hidden = false;
     var loRows = $('#loRows');
     los.forEach(function (lo) {
       var pct = Math.round(byLO[lo].sum / byLO[lo].n);
-      var color = pct >= 80 ? 'var(--good)' : pct >= 70 ? 'var(--warn)' : 'var(--bad)';
+      var color = pct >= 80 ? 'var(--science)' : pct >= 70 ? '#d9a400' : '#c62828';
       var row = document.createElement('div'); row.className = 'lo-row';
       var c = document.createElement('span'); c.className = 'lo-code'; c.textContent = lo;
       var track = document.createElement('div'); track.className = 'lo-track';
@@ -384,33 +544,34 @@ function render(data) {
   }
 
   /* SECTION B — team totals via leaderboard */
-  $('#divB').style.display = 'block';
+  $('#divB').hidden = false;
   vcGetLeaderboard().then(function (lb) {
     if (!lb.ok) return;
-    $('#teamPanel').style.display = 'block';
+    $('#teamPanel').hidden = false;
     var teamGoal = (Number(lb.class_goal) || 0) / 4; /* journey goal per team — full bar = reef */
     var maxB = 1;
     lb.groups.forEach(function (g) { if (g.beans > maxB) maxB = g.beans; });
     var teamRows = $('#teamRows');
     lb.groups.slice().sort(function (a, b) { return b.beans - a.beans; }).forEach(function (g) {
-      var meta = TEAMS[g.group] || { name: g.group, icon: '⭐', color: '#20C997' };
+      var meta = TEAMS[g.group] || { name: g.group, pic: 'topics/star', color: '#0b7285' };
       var row = document.createElement('div'); row.className = 'race-row';
-      var lab = document.createElement('span'); lab.className = 'race-label'; lab.textContent = meta.icon + ' ' + meta.name;
+      var lab = document.createElement('span'); lab.className = 'race-label'; lab.append(pic(meta.pic), meta.name);
       var track = document.createElement('div'); track.className = 'race-track';
       var fill = document.createElement('div'); fill.className = 'race-fill'; fill.style.background = meta.color;
       track.appendChild(fill);
-      var val = document.createElement('span'); val.className = 'race-beans'; val.textContent = g.beans + ' 🌱';
+      var val = document.createElement('span'); val.className = 'race-beans'; val.textContent = g.beans + ' ';
+      var bean = pic('topics/seedling', 'beans'); bean.className = 'bean'; val.appendChild(bean);
       row.appendChild(lab); row.appendChild(track); row.appendChild(val);
       teamRows.appendChild(row);
       var pct = teamGoal > 0 ? Math.min(100, g.beans / teamGoal * 100) : (g.beans / maxB * 100);
       setTimeout(function () { fill.style.width = Math.max(2, Math.round(pct)) + '%'; }, 60);
     });
-    $('#goalLine').textContent = 'Class total: ' + lb.class_total + ' 🌱 of the ' + lb.class_goal + ' goal (' +
+    $('#goalLine').textContent = 'Class total: ' + lb.class_total + ' beans of the ' + lb.class_goal + ' goal (' +
       (lb.class_goal ? Math.min(100, Math.round(lb.class_total / lb.class_goal * 100)) : 0) + '%). Team membership is set in the Students tab, column G.';
   });
 
   /* SECTION B — bonus awarder */
-  $('#bonusPanel').style.display = 'block';
+  $('#bonusPanel').hidden = false;
   var who = $('#bonusWho');
   students.forEach(function (s) {
     var o = document.createElement('option');
@@ -429,19 +590,14 @@ function render(data) {
       reason: $('#bonusWhy').value.trim() || 'Teacher bonus'
     }).then(function (res) {
       $('#bonusBtn').disabled = false;
-      note.style.display = 'block';
       if (res.ok) {
-        note.style.color = 'var(--good)';
-        note.textContent = '✅ ' + res.awarded + ' 🌱 awarded to ' + res.to + '. The Sheet and team totals update immediately.';
+        say(note, res.awarded + ' beans awarded to ' + res.to + '. The Sheet and team totals update immediately.', 'good');
       } else {
-        note.style.color = 'var(--bad)';
-        note.textContent = '❌ ' + (res.error || 'Could not award beans.');
+        say(note, res.error || 'Could not award beans.', 'bad');
       }
     }).catch(function () {
       $('#bonusBtn').disabled = false;
-      note.style.display = 'block';
-      note.style.color = 'var(--bad)';
-      note.textContent = '❌ Network problem — try again.';
+      say(note, 'Network problem. Try again.', 'bad');
     });
   });
 
@@ -471,7 +627,7 @@ function setupRedeem(students, agg) {
     return a ? (a.beans - a.spent) : 0;
   }
   function prizeOptionText(p) {
-    return p.prize_name + ' — ' + p.cost + ' 🌱' + (p.stock <= 0 ? ' (out of stock)' : ' (' + p.stock + ' left)');
+    return p.prize_name + ' — ' + p.cost + ' beans' + (p.stock <= 0 ? ' (out of stock)' : ' (' + p.stock + ' left)');
   }
   function refreshState() {
     var bal = balanceOf(whoSel.value);
@@ -481,23 +637,23 @@ function setupRedeem(students, agg) {
       balEl.textContent = '';
       balEl.appendChild(document.createTextNode(a.s.full_name + ' can spend '));
       var strong = document.createElement('b');
-      strong.textContent = bal + ' 🌱';
+      strong.textContent = bal + ' beans';
       balEl.appendChild(strong);
       balEl.appendChild(document.createTextNode(' (earned ' + a.beans + ' · spent ' + a.spent + ')'));
     } else {
-      balEl.textContent = 'Pick a student to see his or her balance.';
+      balEl.textContent = 'Pick a student to see the balance.';
     }
     if (!p) { btn.disabled = true; return; }
     var reason = '';
     if (p.stock <= 0) reason = 'out of stock';
-    else if (p.cost > bal) reason = 'needs ' + (p.cost - bal) + ' more 🌱';
+    else if (p.cost > bal) reason = 'needs ' + (p.cost - bal) + ' more beans';
     btn.disabled = !!reason;
-    btn.textContent = reason ? ('Redeem 🏪 — ' + reason) : 'Redeem 🏪';
+    btn.textContent = reason ? ('Redeem: ' + reason) : 'Redeem';
   }
 
   vcGetPrizes().then(function (res) {
     if (!res || !res.ok || !res.prizes || !res.prizes.length) {
-      $('#redeemPanel').style.display = 'block';
+      $('#redeemPanel').hidden = false;
       balEl.textContent = 'The prize catalog could not be loaded (check the Prizes tab and the /prizes route).';
       btn.disabled = true;
       return;
@@ -509,7 +665,7 @@ function setupRedeem(students, agg) {
       o.textContent = prizeOptionText(p);
       prizeSel.appendChild(o);
     });
-    $('#redeemPanel').style.display = 'block';
+    $('#redeemPanel').hidden = false;
     refreshState();
   });
 
@@ -522,9 +678,7 @@ function setupRedeem(students, agg) {
     var p = PRIZES[prizeName];
     if (!p) return;
     btn.disabled = true;
-    note.style.display = 'block';
-    note.style.color = 'var(--muted)';
-    note.textContent = 'Redeeming…';
+    say(note, 'Redeeming…', '');
     post('/redeem-prize', {
       teacher_code: teacherCode,
       username: username,
@@ -543,27 +697,25 @@ function setupRedeem(students, agg) {
         Array.prototype.forEach.call(prizeSel.options, function (opt) {
           if (opt.value === prizeName) opt.textContent = prizeOptionText({ prize_name: prizeName, cost: p.cost, stock: p.stock });
         });
-        note.style.color = 'var(--good)';
-        note.textContent = '✅ ' + res.to + ' redeemed "' + prizeName + '" for ' + res.spent +
-          ' 🌱. Balance now ' + res.newBalance + ' 🌱. ' + p.stock + ' left in stock.';
+        say(note, res.to + ' redeemed "' + prizeName + '" for ' + res.spent +
+          ' beans. Balance now ' + res.newBalance + ' beans. ' + p.stock + ' left in stock.', 'good');
         refreshState();
       } else {
-        note.style.color = 'var(--bad)';
-        note.textContent = '❌ ' + (res.error || 'Could not redeem.');
+        say(note, res.error || 'Could not redeem.', 'bad');
         refreshState();
       }
     }).catch(function () {
-      note.style.color = 'var(--bad)';
-      note.textContent = '❌ Network problem — try again.';
+      say(note, 'Network problem. Try again.', 'bad');
       refreshState();
     });
   });
 }
 
 /* ---------- Drill-down ---------- */
+var drillFrom = null;   /* the row that was clicked: Close goes back to it */
 function drill(a) {
-  $('#drill').style.display = 'block';
-  $('#drillName').textContent = '👤 ' + a.s.full_name + ' — full history';
+  $('#drill').hidden = false;
+  $('#drillName').textContent = a.s.full_name + ': full history';
   var tbody = $('#drillTbl tbody');
   tbody.textContent = '';
   if (!a.rows.length) {
@@ -575,8 +727,8 @@ function drill(a) {
     a.rows.slice().reverse().forEach(function (r) {
       var tr = document.createElement('tr');
       var isBean = (r.activity_type === 'lesson' || r.activity_type === 'bonus');
-      var scoreText = isBean ? '+' + r.score + ' 🌱'
-        : r.activity_type === 'redeem' ? '−' + r.score + ' 🌱'
+      var scoreText = isBean ? '+' + r.score + ' beans'
+        : r.activity_type === 'redeem' ? '−' + r.score + ' beans'
         : r.score + '/' + r.max_score + ' (' + r.percent + '%)';
       [String(r.timestamp).slice(0, 16), r.activity_type, r.activity_name,
        (r.subject || '') + (r.lo_code ? ' · ' + r.lo_code : ''),
@@ -589,7 +741,10 @@ function drill(a) {
   }
   $('#drill').scrollIntoView({ behavior: 'smooth' });
 }
-$('#drillClose').addEventListener('click', function () { $('#drill').style.display = 'none'; });
+$('#drillClose').addEventListener('click', function () {
+  $('#drill').hidden = true;
+  if (drillFrom) { var b = drillFrom.querySelector('.name-btn'); b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
+});
 
 /* ══════════════════════════════════════════════════════════════
    PROGRESSIVE LESSON UNLOCK — teacher controls (IDEAS #8)
@@ -599,26 +754,34 @@ $('#drillClose').addEventListener('click', function () { $('#drill').style.displ
    edit to this file is needed.
    ══════════════════════════════════════════════════════════════ */
 var SUBJECT_NAMES = {
-  'std5-science':    '🔬 Standard 5 · Science',
-  'std5-math':       '🔢 Standard 5 · Mathematics',
-  'std5-spanish':    '🇪🇸 Standard 5 · Spanish',
-  'std5-scriptures': '📖 Standard 5 · Scriptures',
-  'std5-computersc': '💻 Standard 5 · Computer Science',
-  'std5-pe':         '⚽ Standard 5 · Physical Education'
+  'std5-science':    'Standard 5 · Science',
+  'std5-math':       'Standard 5 · Mathematics',
+  'std5-spanish':    'Standard 5 · Spanish',
+  'std5-scriptures': 'Standard 5 · Scriptures',
+  'std5-computersc': 'Standard 5 · Computer Science',
+  'std5-pe':         'Standard 5 · Physical Education'
 };
+var SUBJECT_PICS = {
+  science: 'subjects/subject-science', math: 'subjects/subject-maths', spanish: 'subjects/subject-spanish',
+  scriptures: 'subjects/subject-scripture', computersc: 'subjects/subject-computing', pe: 'subjects/subject-pe'
+};
+function subjectPic(key) {   /* 'math' or 'std5-math'; a subject not listed shows the memo */
+  var k = key.replace(/^std\d+-/, '');
+  return Object.prototype.hasOwnProperty.call(SUBJECT_PICS, k) ? SUBJECT_PICS[k] : 'topics/memo';
+}
 var LOCKS = {};
 
 function loadLocks() {
   fetch(LMS + '/lesson-locks')
     .then(function (r) { return r.json(); })
     .then(function (res) {
-      if (!res || !res.ok || !res.locks) return;
+      if (!res || !res.ok || !res.locks) { $('#unlockErr').hidden = false; return; }
       LOCKS = res.locks;
       renderLocks();
-      $('#divC').style.display = 'block';
-      $('#unlockPanel').style.display = 'block';
+      $('#divC').hidden = false;
+      $('#unlockPanel').hidden = false;
     })
-    .catch(function () { /* panel simply stays hidden */ });
+    .catch(function () { $('#unlockErr').hidden = false; });
 }
 
 function renderLocks() {
@@ -627,54 +790,45 @@ function renderLocks() {
   Object.keys(LOCKS).forEach(function (key) {
     var week = Number(LOCKS[key]) || 1;
 
-    var row = document.createElement('div');
-    row.className = 'bonus-form';
-    row.style.cssText = 'align-items:flex-end;margin-bottom:.55rem;';
+    var row = document.createElement('div'); row.className = 'unlock-row';
+    var nameBox = document.createElement('div'); nameBox.className = 'unlock-name';
+    var lbl = document.createElement('b'); lbl.textContent = SUBJECT_NAMES[key] || key;
+    var cur = document.createElement('span'); cur.textContent = 'Open through Week ' + week;
+    nameBox.append(lbl, cur);
 
-    var nameBox = document.createElement('div');
-    nameBox.style.cssText = 'flex:1 1 230px;';
-    var lbl = document.createElement('label');
-    lbl.textContent = SUBJECT_NAMES[key] || key;
-    var cur = document.createElement('div');
-    cur.style.cssText = 'font-weight:800;font-size:.95rem;';
-    cur.textContent = 'Open through Week ' + week;
-    nameBox.appendChild(lbl); nameBox.appendChild(cur);
-
-    var inBox = document.createElement('div');
-    var inLbl = document.createElement('label');
-    inLbl.textContent = 'Set to week';
+    var inLbl = document.createElement('label'); inLbl.textContent = 'Set to week';
     var input = document.createElement('input');
     input.type = 'number'; input.min = '1'; input.max = '60';
-    input.value = week; input.style.width = '90px';
-    inBox.appendChild(inLbl); inBox.appendChild(input);
+    input.value = week;
+    inLbl.appendChild(input);
 
-    var btnBox = document.createElement('div');
-    var btn = document.createElement('button');
-    btn.className = 'btn'; btn.textContent = 'Release';
+    var btn = button('', 'ph-lock-key-open', 'Release');
     btn.addEventListener('click', function () { setWeek(key, Number(input.value), week, btn); });
-    btnBox.appendChild(btn);
-
-    row.appendChild(nameBox); row.appendChild(inBox); row.appendChild(btnBox);
+    row.append(pic(subjectPic(key), '', 40), nameBox, inLbl, btn);
     wrap.appendChild(row);
   });
 }
 
 function unlockMsg(text, ok) {
-  var note = $('#unlockNote');
-  note.textContent = text;
-  note.style.color = ok ? '' : '#FF6B6B';
-  note.style.display = 'block';
+  say($('#unlockNote'), text, ok ? 'good' : 'bad');
 }
 
 function setWeek(subject, week, current, btn) {
   if (!week || week < 1 || week > 60) { unlockMsg('Week must be a whole number from 1 to 60.', false); return; }
   /* "Once open, stays open" is classroom policy — enforced here as a prompt,
      not on the server, because the yearly reset has to be able to lower it. */
-  if (week < current &&
-      !confirm('This CLOSES weeks ' + (week + 1) + '–' + current + ' for ' +
-               (SUBJECT_NAMES[subject] || subject) + '.\n\nStudents will lose access to lessons they can open today. Continue?')) {
+  if (week < current) {
+    ask({
+      title: week + 1 === current ? 'Close week ' + current + '?' : 'Close weeks ' + (week + 1) + ' to ' + current + '?',
+      icon: 'ph-lock-key', danger: true, name: SUBJECT_NAMES[subject] || subject,
+      text: 'Students will lose lessons they can open today. Only lessons up to Week ' + week + ' will stay open.',
+      yes: 'Yes, close them'
+    }).then(function (yes) { if (yes) saveWeek(subject, week, btn); });
     return;
   }
+  saveWeek(subject, week, btn);
+}
+function saveWeek(subject, week, btn) {
   btn.disabled = true;
   post('/set-lesson-locks', { teacher_code: teacherCode, subject: subject, week: week })
     .then(function (res) {
@@ -682,24 +836,31 @@ function setWeek(subject, week, current, btn) {
       if (!res.ok) { unlockMsg(res.error || 'Could not save.', false); return; }
       LOCKS[subject] = week;
       renderLocks();
-      unlockMsg('✅ ' + (SUBJECT_NAMES[subject] || subject) + ' is now open through Week ' + week + '.', true);
+      unlockMsg((SUBJECT_NAMES[subject] || subject) + ' is now open through Week ' + week + '.', true);
     })
-    .catch(function () { btn.disabled = false; unlockMsg('Network problem — try again.', false); });
+    .catch(function () { btn.disabled = false; unlockMsg('Network problem. Try again.', false); });
 }
 
 $('#unlockResetBtn').addEventListener('click', function () {
-  if (!confirm('Reset EVERY subject back to Week 1?\n\nThis re-locks the whole year for a new class. Only Week 1 will be open.')) return;
-  var b = this; b.disabled = true;
+  var b = this;
+  ask({
+    title: 'Reset EVERY subject to Week 1?', icon: 'ph-arrow-counter-clockwise', danger: true,
+    text: 'This locks the whole year again for a new class. Only Week 1 will stay open.',
+    yes: 'Yes, reset all'
+  }).then(function (yes) { if (yes) resetAll(b); });
+});
+function resetAll(b) {
+  b.disabled = true;
   post('/set-lesson-locks', { teacher_code: teacherCode, reset_all: true })
     .then(function (res) {
       b.disabled = false;
       if (!res.ok) { unlockMsg(res.error || 'Could not reset.', false); return; }
       Object.keys(LOCKS).forEach(function (k) { LOCKS[k] = 1; });
       renderLocks();
-      unlockMsg('✅ All subjects reset to Week 1 (' + res.rows_changed + ' changed).', true);
+      unlockMsg('All subjects reset to Week 1 (' + res.rows_changed + ' changed).', true);
     })
-    .catch(function () { b.disabled = false; unlockMsg('Network problem — try again.', false); });
-});
+    .catch(function () { b.disabled = false; unlockMsg('Network problem. Try again.', false); });
+}
 
 /* ══════════════════════════════════════════════════════════════
    OPEN & CLOSE TESTS — teacher switch (Sept 29, 2026)
@@ -727,7 +888,6 @@ function bzInputValue(iso) {           /* ISO → value for <input type="datetim
 function inputToIso(v) { return v ? v + ':00' + BZ_OFFSET : ''; }
 
 var KIND_NAMES = { diag: 'Beginning-of-Year Check-up', quiz: 'Quiz', adaptquiz: 'Adaptation Quiz' };
-var SUBJ_ICONS = { science: '🔬', math: '🔢', mathematics: '🔢', spanish: '🇪🇸', scriptures: '📖', computersc: '💻', pe: '⚽' };
 function describe(t) {
   /* sy2627-std5-c1-homework1-math → { subject:'math', cycle:'1', kind:'Homework · Problem Set 1' } */
   var m = /^sy(\d{4})-std(\d+)-(?:c(\d+)-)?(?:([a-z]+?)(\d*)-)?([a-z]+)$/.exec(t.testId) || [];
@@ -743,55 +903,76 @@ function describe(t) {
 }
 function subjectTitle(key) {
   var names = { science: 'Science', math: 'Mathematics', spanish: 'Spanish', scriptures: 'Scriptures', computersc: 'Computer Science', pe: 'Physical Education' };
-  return (SUBJ_ICONS[key] || '📝') + ' ' + (names[key] || key);
+  return names[key] || key;
 }
 function fullName(t) {
   var d = describe(t);
-  return (t.title || d.kind) + '  (' + subjectTitle(d.subject).replace(/^\S+\s/, '') + ' · ' + d.kind + (d.cycle ? ' · Cycle ' + d.cycle : '') + ')';
+  return (t.title || d.kind) + '  (' + subjectTitle(d.subject) + ' · ' + d.kind + (d.cycle ? ' · Cycle ' + d.cycle : '') + ')';
 }
 function stateOf(t) {
-  if (t.bad) return { cls: 'closed', text: '⚠️ CANNOT READ', when: 'This KV entry is not valid JSON — re-paste it from its file.' };
-  if (!t.gated) return { cls: 'closed', text: 'ℹ️ NOT SWITCHABLE', when: 'This page keeps its questions in the page itself, so the switch cannot hide them.' };
+  if (t.bad) return { cls: 'closed', icon: 'ph-warning', text: 'CANNOT READ', when: 'This KV entry is not valid JSON. Re-paste it from its file.' };
+  if (!t.gated) return { cls: 'closed', icon: 'ph-info', text: 'NOT SWITCHABLE', when: 'This page keeps its questions in the page itself, so the switch cannot hide them.' };
   var s = t.schedule;
   if (s && s.enabled) {
     var when = 'Opens ' + bzText(s.from) + ' · closes ' + bzText(s.until);
-    if (t.openNow) return { cls: 'open', text: '🟢 OPEN · ON SCHEDULE', when: when };
-    if (Date.now() < Date.parse(s.from)) return { cls: 'sched', text: '⏰ SCHEDULED', when: when };
-    return { cls: 'closed', text: '🔒 CLOSED · SCHEDULE ENDED', when: when };
+    if (t.openNow) return { cls: 'open', icon: 'ph-lock-open', text: 'OPEN · ON SCHEDULE', when: when };
+    if (Date.now() < Date.parse(s.from)) return { cls: 'sched', icon: 'ph-clock', text: 'SCHEDULED', when: when };
+    return { cls: 'closed', icon: 'ph-lock', text: 'CLOSED · SCHEDULE ENDED', when: when };
   }
-  return t.open ? { cls: 'open', text: '🟢 OPEN', when: 'Opened by hand — stays open until you close it.' }
-                : { cls: 'closed', text: '🔒 CLOSED', when: '' };
+  return t.open ? { cls: 'open', icon: 'ph-lock-open', text: 'OPEN', when: 'Opened by hand. Stays open until you close it.' }
+                : { cls: 'closed', icon: 'ph-lock', text: 'CLOSED', when: '' };
 }
 function testsMsg(text, ok) {
-  var n = $('#testsNote'); n.textContent = text; n.style.color = ok ? 'var(--good)' : 'var(--bad)'; n.style.display = 'block';
+  say($('#testsNote'), text, ok ? 'good' : 'bad');
+  if (!ok) $('#testsNote').scrollIntoView({ block: 'nearest' });   /* never miss an error from far down the list */
 }
 
 function loadTests() {
-  $('#divD').style.display = 'block';
-  $('#testsPanel').style.display = 'block';
+  $('#divD').hidden = false;
+  $('#testsPanel').hidden = false;
   $('#testsStamp').textContent = 'Loading tests…';
   gemini({ mode: 'tests', teacherCode: teacherCode }).then(function (res) {
     if (!res.ok) {
       $('#testsStamp').textContent = '';
       if (res.error === 'TEACHER_CODE_NOT_SET' || res.error === 'BAD_TEACHER_CODE') {
-        testsMsg('❌ The test switch needs your teacher code saved on the edlo-gemini Worker too (Cloudflare → Workers → edlo-gemini → Settings → Variables and Secrets → add secret TEACHER_CODE with the same code you use here).', false);
-      } else { testsMsg('❌ ' + (res.message || res.error || 'Could not load the tests.'), false); }
+        testsMsg('The test switch needs your teacher code saved on the edlo-gemini Worker too (Cloudflare → Workers → edlo-gemini → Settings → Variables and Secrets → add secret TEACHER_CODE with the same code you use here).', false);
+      } else { testsMsg((res.message || res.error || 'Could not load the tests.'), false); }
       return;
     }
     TESTS = res.tests || [];
-    $('#testsNote').style.display = 'none';
+    $('#testsNote').hidden = true;
     $('#testsStamp').textContent = TESTS.length + ' tests · loaded ' + bzText(new Date().toISOString());
     renderTests();
-  }).catch(function () { $('#testsStamp').textContent = ''; testsMsg('❌ Network problem — press Refresh.', false); });
+  }).catch(function () { $('#testsStamp').textContent = ''; testsMsg('Network problem. Press Refresh.', false); });
 }
 $('#testsRefresh').addEventListener('click', loadTests);
 
+var FILTER = 'all';   /* 'all', 'open' or a subject key */
+function shows(t, f) { return f === 'all' || (f === 'open' ? stateOf(t).cls === 'open' : describe(t).subject === f); }
+function renderFilters() {
+  var bar = $('#testsFilters'), keys = ['all', 'open'];
+  bar.textContent = '';
+  TESTS.forEach(function (t) { var k = describe(t).subject; if (keys.indexOf(k) < 0) keys.push(k); });
+  if (keys.indexOf(FILTER) < 0) FILTER = 'all';
+  keys.slice(0, 2).concat(keys.slice(2).sort()).forEach(function (k) {
+    var n = TESTS.filter(function (t) { return shows(t, k); }).length;
+    var b = document.createElement('button'); b.type = 'button';
+    b.textContent = (k === 'all' ? 'All' : k === 'open' ? 'Already open' : subjectTitle(k)) + ' (' + n + ')';
+    b.setAttribute('aria-pressed', String(k === FILTER));
+    b.addEventListener('click', function () { FILTER = k; renderTests(); $('#testsFilters [aria-pressed="true"]').focus(); });
+    bar.appendChild(b);
+  });
+}
+
 function renderTests() {
+  renderFilters();
   var wrap = $('#testsRows'); wrap.textContent = '';
   var groups = {};
-  TESTS.forEach(function (t) { var d = describe(t); (groups[d.subject] = groups[d.subject] || []).push(t); });
+  var list = TESTS.filter(function (t) { return shows(t, FILTER); });
+  if (!list.length) { var none = document.createElement('p'); none.className = 'sub'; none.textContent = FILTER === 'open' ? 'No test is open now.' : 'No tests to show.'; wrap.appendChild(none); }
+  list.forEach(function (t) { var d = describe(t); (groups[d.subject] = groups[d.subject] || []).push(t); });
   Object.keys(groups).sort().forEach(function (g) {
-    var h = document.createElement('div'); h.className = 'gt-group'; h.textContent = subjectTitle(g); wrap.appendChild(h);
+    var h = document.createElement('h4'); h.className = 'gt-group'; h.append(pic(subjectPic(g), '', 32), subjectTitle(g)); wrap.appendChild(h);
     groups[g].sort(function (a, b) {
       var da = describe(a), db = describe(b);
       return (Number(da.cycle) || 0) - (Number(db.cycle) || 0) || a.testId.localeCompare(b.testId);
@@ -810,7 +991,7 @@ function testRow(t) {
   name.appendChild(b); name.appendChild(k); name.appendChild(id);
 
   var state = document.createElement('div'); state.className = 'gt-state';
-  var pill = document.createElement('span'); pill.className = 'pill ' + st.cls; pill.textContent = st.text;
+  var pill = document.createElement('span'); pill.className = 'pill ' + st.cls; pill.append(icon(st.icon), st.text);
   var when = document.createElement('div'); when.className = 'gt-when'; when.textContent = st.when;
   state.appendChild(pill); state.appendChild(when);
 
@@ -818,34 +999,38 @@ function testRow(t) {
   if (t.bad || !t.gated) return row;
 
   var acts = document.createElement('div'); acts.className = 'gt-actions';
-  var bOpen = document.createElement('button'); bOpen.className = 'btn'; bOpen.textContent = '🟢 Open now';
-  var bClose = document.createElement('button'); bClose.className = 'btn gt-close'; bClose.textContent = '🔒 Close now';
-  var bSched = document.createElement('button'); bSched.className = 'btn gt-sched'; bSched.textContent = '⏰ Schedule…';
+  var bOpen = button('', 'ph-lock-open', 'Open now');
+  var bClose = button('danger-plain', 'ph-lock', 'Close now');
+  var bSched = button('plain', 'ph-clock', 'Schedule…');
   acts.appendChild(bOpen); acts.appendChild(bClose); acts.appendChild(bSched);
   row.appendChild(acts);
 
   /* schedule form */
   var form = document.createElement('div'); form.className = 'gt-form';
   var s = t.schedule || {};
-  var f1 = document.createElement('div'), l1 = document.createElement('label'), i1 = document.createElement('input');
-  l1.textContent = 'Opens (Belize time)'; i1.type = 'datetime-local'; f1.appendChild(l1); f1.appendChild(i1);
-  var f2 = document.createElement('div'), l2 = document.createElement('label'), i2 = document.createElement('input');
-  l2.textContent = 'Closes (Belize time)'; i2.type = 'datetime-local'; f2.appendChild(l2); f2.appendChild(i2);
-  var f3 = document.createElement('div');
-  var bSave = document.createElement('button'); bSave.className = 'btn'; bSave.textContent = 'Save schedule';
-  var bCancel = document.createElement('button'); bCancel.className = 'btn gt-sched'; bCancel.textContent = 'Cancel'; bCancel.style.marginLeft = '.4rem';
-  f3.appendChild(bSave); f3.appendChild(bCancel);
-  form.appendChild(f1); form.appendChild(f2); form.appendChild(f3);
+  var l1 = document.createElement('label'), i1 = document.createElement('input');
+  l1.textContent = 'Opens (Belize time)'; i1.type = 'datetime-local'; l1.appendChild(i1);
+  var l2 = document.createElement('label'), i2 = document.createElement('input');
+  l2.textContent = 'Closes (Belize time)'; i2.type = 'datetime-local'; l2.appendChild(i2);
+  var f3 = document.createElement('div'); f3.className = 'gt-actions';
+  var bSave = button('', 'ph-check', 'Save schedule');
+  var bCancel = button('plain', 'ph-x', 'Cancel');
+  f3.append(bSave, bCancel);
+  form.append(l1, l2, f3);
   row.appendChild(form);
 
-  var label = fullName(t) + '\n' + t.testId;
   bOpen.addEventListener('click', function () {
-    if (!confirm('OPEN this for students now?\n\n' + label + '\n\nAny schedule on this test is turned off.')) return;
-    setGate(t, { action: 'open' }, row, 'is now OPEN');
+    ask({
+      title: 'Open this for students now?', icon: 'ph-lock-open', name: fullName(t), id: t.testId,
+      text: 'Any schedule on this test is turned off.', yes: 'Yes, open it'
+    }).then(function (yes) { if (yes) setGate(t, { action: 'open' }, row, 'is now OPEN'); });
   });
   bClose.addEventListener('click', function () {
-    if (!confirm('CLOSE this now?\n\n' + label + '\n\nStudents who already have it on screen can still finish and submit. Any schedule on this test is turned off.')) return;
-    setGate(t, { action: 'close' }, row, 'is now CLOSED');
+    ask({
+      title: 'Close this now?', icon: 'ph-lock', danger: true, name: fullName(t), id: t.testId,
+      text: 'Students who already have it on screen can still finish and submit. Any schedule on this test is turned off.',
+      yes: 'Yes, close it'
+    }).then(function (yes) { if (yes) setGate(t, { action: 'close' }, row, 'is now CLOSED'); });
   });
   bSched.addEventListener('click', function () {
     i1.value = s.from ? bzInputValue(s.from) : '';
@@ -854,11 +1039,13 @@ function testRow(t) {
   });
   bCancel.addEventListener('click', function () { form.classList.remove('show'); });
   bSave.addEventListener('click', function () {
-    if (!i1.value || !i2.value) { testsMsg('❌ Fill in both the opening and the closing time.', false); return; }
+    if (!i1.value || !i2.value) { testsMsg('Fill in both the opening and the closing time.', false); return; }
     var from = inputToIso(i1.value), until = inputToIso(i2.value);
-    if (Date.parse(until) <= Date.parse(from)) { testsMsg('❌ The closing time must be after the opening time.', false); return; }
-    if (!confirm('SCHEDULE this?\n\n' + label + '\n\nOpens:  ' + bzText(from) + '\nCloses: ' + bzText(until) + '\n(Belize time)')) return;
-    setGate(t, { action: 'schedule', from: from, until: until }, row, 'is scheduled');
+    if (Date.parse(until) <= Date.parse(from)) { testsMsg('The closing time must be after the opening time.', false); return; }
+    ask({
+      title: 'Schedule this?', icon: 'ph-clock', name: fullName(t), id: t.testId,
+      text: 'Opens: ' + bzText(from) + '\nCloses: ' + bzText(until) + '\n(Belize time)', yes: 'Yes, schedule it'
+    }).then(function (yes) { if (yes) setGate(t, { action: 'schedule', from: from, until: until }, row, 'is scheduled'); });
   });
   return row;
 }
@@ -870,16 +1057,16 @@ function setGate(t, extra, row, doneText) {
   gemini(body).then(function (res) {
     if (!res.ok) {
       Array.prototype.forEach.call(row.querySelectorAll('button'), function (x) { x.disabled = false; });
-      testsMsg('❌ ' + (res.message || res.error || 'Could not save.'), false); return;
+      testsMsg((res.message || res.error || 'Could not save.'), false); return;
     }
     for (var i = 0; i < TESTS.length; i++) if (TESTS[i].testId === t.testId) TESTS[i] = res.test;
     renderTests();
     var st = stateOf(res.test);
-    testsMsg('✅ ' + (res.test.title || describe(res.test).kind) + ' ' + doneText + (st.when && extra.action === 'schedule' ? ' — ' + st.when : '') +
+    testsMsg((res.test.title || describe(res.test).kind) + ' ' + doneText + (st.when && extra.action === 'schedule' ? ': ' + st.when : '') +
              '. Students see this within about a minute.', true);
   }).catch(function () {
     Array.prototype.forEach.call(row.querySelectorAll('button'), function (x) { x.disabled = false; });
-    testsMsg('❌ Network problem — nothing was changed. Try again.', false);
+    testsMsg('Network problem. Nothing was changed. Try again.', false);
   });
 }
 </script>
