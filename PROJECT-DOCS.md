@@ -239,8 +239,28 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
 - **Step 7 is BLOCKED:** `standard6/index.html` still loads `vc-icons.js` and `vc-constellation.css`, and Standard 6 is on halt.
   No page loads `vc-theme.css`, so that one can go at any time (the "Shared stylesheet" section below must be retired with it).
   Delete the other two when the Standard 6 hub is redone.
-- **Old look still in use outside Standard 6:** `dashboard/`, `login/`, `teacher/`, `portfolios/`, `science/`, `spanish/`, `404.html`,
-  the Computer Club pages, and `standard5/science/lessons/_mechanics-lab/`.
+- **WHOLE-SITE SCAN (Dec 11, after the assessments merge): 101 pages = 45 in the new design, 56 not.** Proposed rounds, waiting for
+  Edwin's yes (he asked for the scan; school is on Christmas vacation, no test soon):
+  1. **Login + pupil dashboard:** `login/`, `dashboard/`. **BUILT Dec 11 on branch `redesign-login-dashboard`, not merged: waiting for
+     Edwin's look.** Sign-in code and every sum on the dashboard unchanged (old and new pages gave the same results side by side in Chrome
+     with a pretend server: full record, empty record, server offline, wrong password, `?next=`, log out). New: the login is a
+     white card floating alone on the navy star sky, logo and Balam on the card (Edwin chose this, Dec 11, over a form in the page);
+     three number cards, "Your team" mark in the race, 14 more pictures in `assets/icons/topics/` (Fluent Emoji, MIT).
+     Two old problems fixed the same day at Edwin's request: (a) the login `?next=` check let `/\other-site` through, so a crafted link
+     could send a pupil to another site after login; the address is now worked out first and must be on this site; (b) when the record
+     could not load the dashboard showed 0 beans and "Nothing yet"; it now says "We could not load your record" with a Try again button,
+     and the team race still shows.
+  2. **Teacher Dashboard:** `teacher/` (5 browser confirm boxes: close weeks, reset year, open / close / schedule a test).
+  3. **Pop-ups, one shared design in `vc-site.css`:** focus warning, "Screen Hidden" and class code on 26 pages (7 Maths practice,
+     2 Maths tests, 13 Science tests, 4 quizzes; recoloured already, but each page has its own copy and emoji pictures); the "not open yet"
+     and "already submitted" panels; three messages drawn by `/edlo-utils.js` (Loading your saved work, open in another tab, Not saved
+     yet: old colours / Nunito). Plain browser boxes: Teacher reset on 25 pages, Next student on 15, plus CS "Start over", "Teacher
+     preview" and clear-answers boxes. Replacing a browser box means changing page scripts, so it needs its own plan and tests.
+  4. **Computer Club:** 6 pages + `computer-club/club.js` (XP bar, badge message, timer, big full-screen message, pop-out timer).
+  5. **Small pages:** `404.html`; the three "Page moved" pages `portfolios/`, `science/`, `spanish/`; `_mechanics-lab` (the lesson test
+     bed: new lessons copied from it come out in the old look).
+  6. **PDF reports** on 26 pages still use the old teal / blue bars (in the page scripts).
+  7. **Standard 6: 42 pages**, on halt. Its hub blocks deleting `vc-icons.js` + `vc-constellation.css` (step 7).
 - **NEXT:** check the live page (edlovirtualclassroom.com/standard5/) signed out and signed in as test.student.
   Then brief step 4 (hubs `index.html`, `standard6/index.html`). `DESIGN-SYSTEM.md` copied to the repo root (the source for all
   visual decisions, see the standing rule above); `EdLo design kit/` added to `.gitignore` (kept locally only).

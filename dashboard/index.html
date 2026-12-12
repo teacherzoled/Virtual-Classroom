@@ -1,250 +1,305 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Dashboard — Mr. EdLo's Virtual Classroom</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <style>
-  html { font-size: 17.5px; }
-  html, body { overflow-x: hidden; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Page styles only: colours, fonts and sizes come from /vc-site.css (DESIGN-SYSTEM.md). */
+  .bean { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+  .load-note, .empty-note { color: var(--ink-soft); }
 
-  :root { --accent: #20C997; --accent-dark: #0CA678; }
-  [data-theme="night"]  { --bg:#0b1026; --bg2:#141b3c; --card:#1a2247; --text:#eef1ff; --muted:#aab3d6; --line:#2e3a6e; --star-op:1; --good:#51cf66; --warn:#FFD43B; --bad:#ff8787; --chip:#232c58; }
-  [data-theme="sunny"]  { --bg:#fff9e6; --bg2:#fff3c4; --card:#ffffff; --text:#4a3f16; --muted:#6d5f1d; --line:#f1dd8e; --star-op:0; --good:#2b8a3e; --warn:#b08a00; --bad:#c92a2a; --chip:#fdf0c2; }
-  [data-theme="cloudy"] { --bg:#e9eef5; --bg2:#d8e1ec; --card:#ffffff; --text:#2b3a4d; --muted:#45566a; --line:#c3d0e0; --star-op:0; --good:#2b8a3e; --warn:#b08a00; --bad:#c92a2a; --chip:#dde6f0; }
-  [data-theme="nature"] { --bg:#e8f5ec; --bg2:#d3ecd9; --card:#ffffff; --text:#1e3d29; --muted:#3a5c45; --line:#b7dcc2; --star-op:0; --good:#2b8a3e; --warn:#b08a00; --bad:#c92a2a; --chip:#d9efe0; }
+  .load-error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-5); background: #fdecec; border: 2px solid #c62828; border-radius: var(--radius-card); }
+  .load-error[hidden] { display: none; }
+  .load-error > div { flex: 1 1 260px; }
+  .load-error h2 { color: #9b1c1c; font-size: var(--fs-tool-title); font-weight: 700; }
 
-  body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh;
-         background-image:linear-gradient(var(--bg),var(--bg2)); background-attachment:fixed; }
-  #stars { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:var(--star-op); transition:opacity .4s; }
-  .wrapper { max-width:1180px; margin:0 auto; padding:0 max(1rem,2vw) 3rem; position:relative; z-index:1; min-width:0; }
+  /* My numbers */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-4); }
+  .stat { display: flex; align-items: center; gap: 14px; padding: var(--space-4) var(--space-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .stat-value { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-card-title); line-height: 1.2; }
+  .stat .vc-tool-text { font-size: var(--fs-body); }
 
-  .top-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; padding:1rem 0 .3rem; }
-  .back-link { color:var(--accent); text-decoration:none; font-weight:800; font-size:.95rem; padding:.5rem .6rem .5rem 0; }
-  .back-link:hover { text-decoration:underline; }
-  .theme-bar { display:flex; gap:.4rem; }
-  .theme-bar button { font-size:1.05rem; background:var(--card); border:2px solid var(--line); border-radius:10px; cursor:pointer; padding:.35rem .55rem; line-height:1; min-width:44px; min-height:40px; }
-  .theme-bar button.active { border-color:var(--accent); }
+  /* Panels: two columns on a computer */
+  .panels { display: grid; gap: var(--space-5); }
+  .panel { min-width: 0; padding: var(--space-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .panel h2 { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: var(--fs-section-title); line-height: 1.2; }
+  .panel .sub { margin: 6px 0 var(--space-4); color: var(--ink-soft); }
+  @media (min-width: 1000px) {
+    .panels { grid-template-columns: 1fr 1fr; }
+    .panel.wide { grid-column: 1 / -1; }
+  }
 
-  header.dash-head { text-align:center; padding:.8rem 0 1rem; }
-  h1 { font-family:'Fredoka One',cursive; font-weight:400; font-size:clamp(1.8rem,8vw,2.8rem); color:var(--accent); line-height:1.15; }
-  .chip-row { display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
-  .chip { background:var(--chip); border:1px solid var(--line); color:var(--text); font-size:.85rem; font-weight:800; border-radius:999px; padding:.42rem .95rem; }
-  .chip small { color:var(--muted); font-weight:800; }
-  .logout-link { font-size:.8rem; color:var(--muted); text-decoration:underline; cursor:pointer; }
+  .race-track, .goal-track { overflow: hidden; background: var(--soon-badge); border-radius: var(--radius-pill); }
+  .race-fill, .goal-fill { width: 0; height: 100%; border-radius: var(--radius-pill); transition: width 1s; }
 
-  section.panel { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.3rem clamp(1rem,3vw,1.7rem); margin-top:1.3rem; box-shadow:0 6px 22px rgba(0,0,0,.12); }
-  .panel h2 { font-family:'Fredoka One',cursive; font-weight:400; font-size:1.3rem; margin-bottom:.4rem; }
-  .panel .sub { color:var(--muted); font-size:.85rem; margin-bottom:.9rem; }
-
-  /* Team race */
-  .race-row { display:flex; align-items:center; gap:.7rem; margin:.65rem 0; }
-  .race-label { flex:0 0 7.2rem; font-weight:800; font-size:.9rem; display:flex; align-items:center; gap:.35rem; }
-  .race-track { flex:1 1 auto; background:var(--chip); border:1px solid var(--line); border-radius:999px; height:22px; overflow:hidden; position:relative; min-width:0; }
-  .race-fill { height:100%; border-radius:999px; width:0%; transition:width 1s cubic-bezier(.22,.68,0,1.1); }
-  .race-beans { flex:0 0 4.6rem; text-align:right; font-weight:800; font-size:.88rem; }
-  .race-row.mine .race-label::after { content:'★'; color:var(--warn); }
-  .eco-labels { display:flex; justify-content:space-between; margin-top:.6rem; padding-left:7.9rem; padding-right:5.3rem; color:var(--muted); font-size:.72rem; font-weight:800; }
+  /* Team race: name and beans on one line, the bar under them */
+  .race-row { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--space-3); align-items: center; padding: 10px 12px; border-radius: var(--radius-button); }
+  .race-row.mine { background: var(--aqua-100); }
+  .race-label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-weight: 700; }
+  .race-label img { width: 28px; height: 28px; }
+  .race-label .you { padding: 2px 10px; border-radius: var(--radius-pill); background: var(--aqua-700); color: #fff; font-size: var(--fs-small); }
+  .race-beans { grid-row: 1; grid-column: 2; font-weight: 700; }
+  .race-track { grid-column: 1 / -1; height: 18px; }
+  .eco-labels { display: flex; justify-content: space-between; gap: 4px; padding: 6px 12px 0; color: var(--ink-soft); font-size: var(--fs-small); }
+  .eco-labels span { display: flex; align-items: center; gap: 4px; }
+  .eco-labels img { width: 20px; height: 20px; }
 
   /* Class goal */
-  .goal-track { background:var(--chip); border:1px solid var(--line); border-radius:999px; height:26px; overflow:hidden; margin-top:.4rem; }
-  .goal-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-dark)); border-radius:999px; width:0%; transition:width 1s; }
-  .goal-nums { display:flex; justify-content:space-between; font-size:.8rem; font-weight:800; color:var(--muted); margin-top:.35rem; }
+  .goal-track { height: 26px; }
+  .goal-fill { background: var(--aqua-700); }
+  .goal-nums { display: flex; justify-content: space-between; margin-top: var(--space-2); font-weight: 700; }
 
-  /* Mastery cards */
-  .subject-grid { display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; }
-  .subj-card { flex:0 1 200px; background:var(--chip); border:1px solid var(--line); border-radius:14px; padding:.9rem; text-align:center; }
-  .subj-card .s-name { font-weight:800; font-size:.92rem; }
-  .subj-card .s-pct { font-family:'Fredoka One',cursive; font-size:1.7rem; margin:.3rem 0; }
-  .subj-card .s-meta { font-size:.75rem; color:var(--muted); font-weight:700; }
-  .pct-good { color:var(--good); } .pct-warn { color:var(--warn); } .pct-bad { color:var(--bad); }
+  /* Mastery, in each subject's colour */
+  .subject-grid { display: flex; flex-direction: column; gap: var(--space-3); }
+  .subj-card { --subject: var(--aqua-700); --subject-tint: var(--aqua-100); display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: 1px solid var(--line); border-left: 6px solid var(--subject); border-radius: var(--radius-button); }
+  .subj-card .vc-tile.tool { background: var(--subject-tint); }
+  .subj-card.science { --subject: var(--science); --subject-tint: var(--science-tint); }
+  .subj-card.maths { --subject: var(--maths); --subject-tint: var(--maths-tint); }
+  .subj-card.computing { --subject: var(--computing); --subject-tint: var(--computing-tint); }
+  .subj-card.spanish { --subject: var(--spanish); --subject-tint: var(--spanish-tint); }
+  .subj-card.scripture { --subject: var(--scripture); --subject-tint: var(--scripture-tint); }
+  .subj-card.pe { --subject: var(--pe); --subject-tint: var(--pe-tint); }
+  .s-body { flex: 1; min-width: 0; }
+  .s-name { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-tool-title); }
+  .s-meta { color: var(--ink-soft); font-size: var(--fs-small); }
+  .s-pct { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-card-title); }
+  .pct-good { color: #1e6b25; }
+  .pct-warn { color: var(--pe); }
+  .pct-bad { color: #b71c1c; }
 
-  /* Streak */
-  .streak-row { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; }
-  .streak-badge { background:var(--chip); border:1px solid var(--line); border-radius:12px; padding:.55rem .8rem; text-align:center; font-size:.78rem; font-weight:800; color:var(--muted); }
-  .streak-badge.hit { border-color:var(--accent); color:var(--text); }
-  .streak-badge .big { display:block; font-size:1.2rem; }
+  /* Weekly streak */
+  .streak-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+  .streak-badge { padding: 12px 4px; border: 2px dashed var(--line-dashed); border-radius: var(--radius-button); background: var(--soon-bg); color: var(--ink-muted); font-size: var(--fs-small); text-align: center; }
+  .streak-badge.hit { border: 2px solid var(--aqua-700); background: var(--card); color: var(--ink); font-weight: 700; }
+  .streak-badge .big { display: flex; align-items: center; justify-content: center; height: 40px; margin-bottom: 4px; }
+  .streak-badge .big img { width: 36px; height: 36px; }
 
-  /* Feed */
-  .feed-item { display:flex; align-items:center; gap:.7rem; padding:.55rem 0; border-bottom:1px dashed var(--line); font-size:.9rem; }
-  .feed-icon { flex:0 0 1.6rem; text-align:center; font-size:1.1rem; }
-  .feed-main { flex:1 1 auto; min-width:0; }
-  .feed-name { font-weight:800; }
-  .feed-meta { color:var(--muted); font-size:.75rem; font-weight:700; }
-  .feed-score { flex:0 0 auto; font-weight:800; font-size:.88rem; }
+  /* Recent activity */
+  .panel h2 + #feedList { margin-top: var(--space-3); }
+  .feed-item { display: flex; align-items: center; gap: var(--space-3); padding: 10px 0; border-top: 1px solid var(--line); }
+  .feed-item:first-child { border-top: 0; }
+  .feed-icon { flex-shrink: 0; }
+  .feed-icon img { display: block; width: 28px; height: 28px; }
+  .feed-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .feed-name { font-weight: 700; line-height: 1.35; }
+  .feed-meta { color: var(--ink-soft); font-size: var(--fs-small); }
+  .feed-score { font-weight: 700; white-space: nowrap; }
 
   /* Bean Store */
-  .store-balance { text-align:center; margin-bottom:1rem; }
-  .store-balance .bal-big { font-family:'Fredoka One',cursive; font-size:2.2rem; color:var(--accent); line-height:1; }
-  .store-balance .bal-meta { color:var(--muted); font-size:.78rem; font-weight:800; margin-top:.35rem; }
-  .store-cat { font-weight:800; font-size:.9rem; margin:1.1rem 0 .5rem; display:flex; align-items:center; gap:.4rem; }
-  .store-grid { display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; }
-  .prize-card { flex:0 1 220px; background:var(--chip); border:1px solid var(--line); border-radius:14px; padding:.85rem .9rem; position:relative; text-align:center; }
-  .prize-card.locked { opacity:.5; }
-  .prize-name { font-weight:800; font-size:.9rem; line-height:1.25; }
-  .prize-cost { font-family:'Fredoka One',cursive; font-size:1.15rem; margin-top:.4rem; }
-  .prize-state { font-size:.72rem; font-weight:800; margin-top:.35rem; }
-  .prize-state.ok   { color:var(--good); }
-  .prize-state.need { color:var(--muted); }
-  .prize-state.out  { color:var(--bad); }
-  .cat-quick  { color:var(--good); }
-  .cat-medium { color:var(--warn); }
-  .cat-big    { color:var(--accent); }
+  .store-balance { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-3); }
+  .bal-big { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-page-title); line-height: 1.1; }
+  .bal-meta { color: var(--ink-soft); }
+  .store-cat { margin: var(--space-5) 0 var(--space-3); font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-tool-title); }
+  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: var(--space-3); }
+  /* Computer: one column per prize group, side by side */
+  @media (min-width: 1000px) {
+    #storeCats { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-6); }
+    #storeCats .store-grid { align-content: start; }
+  }
+  .prize-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 2px solid var(--aqua-700); border-radius: var(--radius-card); background: var(--card); }
+  .prize-card.locked { border: 2px dashed var(--line-dashed); background: var(--soon-bg); color: var(--ink-muted); }
+  .prize-card.locked .bean { opacity: .55; }
+  .prize-name { flex: 1; font-weight: 700; line-height: 1.35; }
+  .prize-cost { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-section-title); }
+  .prize-state { display: flex; align-items: center; gap: 6px; font-size: var(--fs-small); font-weight: 700; }
+  .prize-state.ok { color: #1e6b25; }
 
-  .empty-note { color:var(--muted); font-size:.9rem; text-align:center; padding:.8rem 0; }
-  .load-note { text-align:center; color:var(--muted); font-weight:800; padding:2rem 0; }
-
-  .site-footer { text-align:center; color:var(--muted); font-size:.82rem; padding:2.2rem max(1rem,4vw) 1.4rem; position:relative; z-index:1; }
-
-  @media (max-width:640px) {
-    .race-label { flex-basis:5.6rem; font-size:.8rem; }
-    .race-beans { flex-basis:3.6rem; font-size:.8rem; }
-    .eco-labels { padding-left:6.3rem; padding-right:4.3rem; }
-    .subj-card { flex:0 1 100%; }
-    .prize-card { flex:0 1 100%; }
+  @media (max-width: 600px) {
+    .panel { padding: var(--space-5) var(--space-4); }
+    .eco-labels img { display: none; }
+    .race-row, .eco-labels { padding-left: 8px; padding-right: 8px; }
+    .streak-row { gap: 6px; }
   }
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div class="wrapper">
 
-  <div class="top-row">
-    <a class="back-link" href="/">← Home</a>
-    <div class="theme-bar" id="themeBar">
-      <button data-t="night" title="Night">🌙</button>
-      <button data-t="sunny" title="Sunny">☀️</button>
-      <button data-t="cloudy" title="Cloudy">☁️</button>
-      <button data-t="nature" title="Nature">🌿</button>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/" aria-label="All classes"><i class="ph-bold ph-squares-four" aria-hidden="true"></i><span class="vc-nav-label">All classes</span></a>
+        <button type="button" class="vc-nav-link vc-icon-on-phone" id="logoutLink" aria-label="Log out"><i class="ph-bold ph-sign-out" aria-hidden="true"></i><span class="vc-nav-label">Log out</span></button>
+      </div>
+    </nav>
+    <div class="vc-hero">
+      <h1 class="vc-page-title" id="dashTitle">My Dashboard</h1>
+      <div class="vc-greeting">
+        <img class="vc-balam" src="/assets/mascot/balam.svg" alt="Balam the jaguar, waving" width="52" height="56">
+        <p>See your beans, your scores and your team.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="vc-main vc-wrap">
+
+  <div class="stats">
+    <div class="stat" id="teamStat" hidden>
+      <div class="vc-tile tool"><img id="teamPic" src="/assets/icons/topics/star.svg" alt=""></div>
+      <div class="vc-tool-body"><span class="stat-value" id="teamChip"></span><span class="vc-tool-text">your team</span></div>
+    </div>
+    <div class="stat">
+      <div class="vc-tile tool"><img src="/assets/icons/topics/seedling.svg" alt=""></div>
+      <div class="vc-tool-body"><span class="stat-value" id="beanChip">…</span><span class="vc-tool-text" id="beanLabel">beans to spend</span></div>
+    </div>
+    <div class="stat">
+      <div class="vc-tile tool"><img src="/assets/icons/topics/bullseye.svg" alt=""></div>
+      <div class="vc-tool-body"><span class="stat-value" id="masteryChip">…</span><span class="vc-tool-text" id="masteryLabel">mastery</span></div>
     </div>
   </div>
 
-  <header class="dash-head">
-    <h1 id="dashTitle">My Dashboard</h1>
-    <div class="chip-row">
-      <span class="chip" id="teamChip" style="display:none;"></span>
-      <span class="chip" id="beanChip">🌱 … beans</span>
-      <span class="chip" id="masteryChip">🎯 … mastery</span>
-      <span class="chip"><span class="logout-link" id="logoutLink">log out</span></span>
-    </div>
-  </header>
-
   <p class="load-note" id="loadNote">Loading your progress…</p>
 
-  <section class="panel" id="racePanel" style="display:none;">
-    <h2>🏁 Team Race Across Belize</h2>
-    <p class="sub" id="raceSub">Every cacao bean your team earns moves It along the journey — from the rainforest all the way to the reef!</p>
-    <div id="raceRows"></div>
-    <div class="eco-labels"><span>🌳 Rainforest</span><span>🌾 Savanna</span><span>🌿 Mangroves</span><span>🐠 Reef</span></div>
-  </section>
-
-  <section class="panel" id="goalPanel" style="display:none;">
-    <h2>🤝 Class Goal — All Teams Together</h2>
-    <p class="sub">Rivals in the race, partners in the goal: every team's beans count toward the class reward.</p>
-    <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
-    <div class="goal-nums"><span id="goalNow">0 🌱</span><span id="goalTarget">of 0</span></div>
-  </section>
-
-  <section class="panel" id="storePanel" style="display:none;">
-    <h2>🏪 Bean Store</h2>
-    <p class="sub">Spend the cacao beans you've earned on real class prizes. Ask Mr. EdLo in class to redeem — spending never lowers your team's race or the class goal.</p>
-    <div class="store-balance">
-      <div class="bal-big" id="balBig">0 🌱</div>
-      <div class="bal-meta" id="balMeta">to spend</div>
+  <div role="alert">
+    <div class="load-error" id="loadError" hidden>
+      <div>
+        <h2>We could not load your record</h2>
+        <p>Your beans and scores are safe. Check your internet, then try again. If it keeps happening, log out and log in again.</p>
+      </div>
+      <button type="button" class="vc-button" id="retryBtn">Try again</button>
     </div>
-    <div id="storeCats"></div>
-  </section>
+  </div>
 
-  <section class="panel" id="masteryPanel" style="display:none;">
-    <h2>🎯 My Mastery by Subject</h2>
-    <p class="sub">From graded tests, quizzes and exit slips only — beans never touch these numbers.</p>
-    <div class="subject-grid" id="subjectGrid"></div>
-  </section>
+  <div class="panels">
 
-  <section class="panel" id="streakPanel" style="display:none;">
-    <h2>🔥 My Weekly Streak</h2>
-    <p class="sub">A week counts when you complete at least one activity in It.</p>
-    <div class="streak-row" id="streakRow"></div>
-  </section>
+    <section class="panel" id="racePanel" hidden>
+      <h2><img src="/assets/icons/topics/chequered-flag.svg" alt="" width="28" height="28">Team Race Across Belize</h2>
+      <p class="sub" id="raceSub">Every cacao bean your team earns moves it along the journey, from the rainforest all the way to the reef!</p>
+      <div id="raceRows"></div>
+      <div class="eco-labels">
+        <span><img src="/assets/icons/topics/deciduous-tree.svg" alt="">Rainforest</span>
+        <span><img src="/assets/icons/topics/sheaf-of-rice.svg" alt="">Savanna</span>
+        <span><img src="/assets/icons/topics/herb.svg" alt="">Mangroves</span>
+        <span><img src="/assets/icons/topics/tropical-fish.svg" alt="">Reef</span>
+      </div>
+    </section>
 
-  <section class="panel" id="feedPanel" style="display:none;">
-    <h2>📜 My Recent Activity</h2>
-    <div id="feedList"></div>
-  </section>
+    <section class="panel" id="masteryPanel" hidden>
+      <h2><img src="/assets/icons/topics/bullseye.svg" alt="" width="28" height="28">My Mastery by Subject</h2>
+      <p class="sub">From graded tests, quizzes and exit slips only. Beans never change these numbers.</p>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
 
-  <footer class="site-footer">© 2026 Mr. EdLo's Virtual Classroom — Belize · All rights reserved.</footer>
-</div>
+    <section class="panel" id="goalPanel" hidden>
+      <h2><img src="/assets/icons/topics/handshake.svg" alt="" width="28" height="28">Class Goal: All Teams Together</h2>
+      <p class="sub">Rivals in the race, partners in the goal: every team's beans count toward the class reward.</p>
+      <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+      <div class="goal-nums"><span id="goalNow">0</span><span id="goalTarget">of 0</span></div>
+    </section>
+
+    <section class="panel" id="streakPanel" hidden>
+      <h2><img src="/assets/icons/topics/fire.svg" alt="" width="28" height="28">My Weekly Streak</h2>
+      <p class="sub">A week counts when you complete at least one activity in it.</p>
+      <div class="streak-row" id="streakRow"></div>
+    </section>
+
+    <section class="panel wide" id="storePanel" hidden>
+      <h2><img src="/assets/icons/topics/convenience-store.svg" alt="" width="28" height="28">Bean Store</h2>
+      <p class="sub">Spend the cacao beans you've earned on real class prizes. Ask Mr. EdLo in class to redeem. Spending never lowers your team's race or the class goal.</p>
+      <div class="store-balance">
+        <div class="bal-big" id="balBig">0</div>
+        <div class="bal-meta" id="balMeta">to spend</div>
+      </div>
+      <div id="storeCats"></div>
+    </section>
+
+    <section class="panel wide" id="feedPanel" hidden>
+      <h2><img src="/assets/icons/topics/scroll.svg" alt="" width="28" height="28">My Recent Activity</h2>
+      <div id="feedList"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Belize</span>
+    <span>© 2026</span>
+  </div>
+</footer>
 
 <script src="/edlo-utils.js"></script>
+<script src="/vc-mascot.js?v=2026-12-11"></script>
 <script>
 'use strict';
 var session = vcRequireLogin();
 
 var TEAMS = {
-  jaguars:  { name: 'Jaguars',  icon: '🐆', color: '#FF922B' },
-  toucans:  { name: 'Toucans',  icon: '🦜', color: '#FFD43B' },
-  tapirs:   { name: 'Tapirs',   icon: '🦙', color: '#9775FA' },
-  manatees: { name: 'Manatees', icon: '🦭', color: '#4DABF7' }
+  jaguars:  { name: 'Jaguars',  pic: 'topics/leopard', color: '#d9731a' },
+  toucans:  { name: 'Toucans',  pic: 'topics/parrot',  color: '#d9a400' },
+  tapirs:   { name: 'Tapirs',   pic: 'topics/llama',   color: '#7c5cd6' },
+  manatees: { name: 'Manatees', pic: 'topics/seal',    color: '#2b83d6' }
 };
 var ASSESS_TYPES = { test: 1, quiz: 1, 'exit-slip': 1 };
-var TYPE_ICONS = { test: '📝', quiz: '❓', 'exit-slip': '🚪', lesson: '📖', bonus: '🎁', redeem: '🏪' };
+var TYPE_PICS = { test: 'memo', quiz: 'red-question-mark', 'exit-slip': 'door', lesson: 'open-book', bonus: 'wrapped-gift', redeem: 'convenience-store' };
+/* Subject name on the record -> its picture and colour. Any other name shows the star. */
+var SUBJECTS = {
+  'science':              { pic: 'subjects/subject-science',   key: 'science' },
+  'science & technology': { pic: 'subjects/subject-science',   key: 'science' },
+  'mathematics':          { pic: 'subjects/subject-maths',     key: 'maths' },
+  'math':                 { pic: 'subjects/subject-maths',     key: 'maths' },
+  'computer science':     { pic: 'subjects/subject-computing', key: 'computing' },
+  'spanish':              { pic: 'subjects/subject-spanish',   key: 'spanish' },
+  'scriptures':           { pic: 'subjects/subject-scripture', key: 'scripture' },
+  'physical education':   { pic: 'subjects/subject-pe',        key: 'pe' }
+};
 
 function $(s, r) { return (r || document).querySelector(s); }
 
-/* ---------- Theme bar ---------- */
-(function themes() {
-  var saved = localStorage.getItem('vc-theme') || 'night';
-  document.documentElement.setAttribute('data-theme', saved);
-  Array.prototype.forEach.call(document.querySelectorAll('#themeBar button'), function (b) {
-    b.classList.toggle('active', b.getAttribute('data-t') === saved);
-    b.addEventListener('click', function () {
-      var t = b.getAttribute('data-t');
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('vc-theme', t);
-      Array.prototype.forEach.call(document.querySelectorAll('#themeBar button'), function (x) { x.classList.toggle('active', x === b); });
-    });
-  });
-})();
-
-/* ---------- Starfield ---------- */
-(function starfield() {
-  var c = $('#stars'), ctx = c.getContext('2d'), stars = [];
-  function size() { c.width = innerWidth; c.height = innerHeight; }
-  size(); addEventListener('resize', size);
-  for (var i = 0; i < 90; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, p: Math.random() * Math.PI * 2 });
-  (function draw() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    var t = Date.now() / 1000;
-    stars.forEach(function (s) {
-      ctx.globalAlpha = .45 + .45 * Math.sin(t * 1.4 + s.p);
-      ctx.fillStyle = '#cdd7ff';
-      ctx.beginPath(); ctx.arc(s.x * c.width, s.y * c.height, s.r, 0, Math.PI * 2); ctx.fill();
-    });
-    requestAnimationFrame(draw);
-  })();
-})();
+/* ---------- Pictures (Fluent files; fixed names only, never pupil data) ---------- */
+function pic(name, alt) {
+  var i = document.createElement('img');
+  i.src = '/assets/icons/' + name + '.svg'; i.alt = alt || '';
+  return i;
+}
+/* Puts "<text> <bean picture>" into el. The text goes in as text, never as HTML. */
+function beans(el, text) {
+  el.textContent = text + ' ';
+  var b = pic('topics/seedling', 'beans'); b.className = 'bean'; el.appendChild(b);
+}
+function icon(name) { var i = document.createElement('i'); i.className = 'ph-bold ' + name; i.setAttribute('aria-hidden', 'true'); return i; }
 
 if (session) {
   $('#dashTitle').textContent = (session.first_name || session.username) + "'s Dashboard";
   $('#logoutLink').addEventListener('click', function () { vcLogout(); });
 
   Promise.all([
-    vcGetProgress().catch(function () { return []; }),
+    vcGetProgress().catch(function (err) { console.warn('vcGetProgress failed:', err); return null; }), /* null = could not load, [] = no work yet */
     vcGetLeaderboard(),
     vcGetPrizes().catch(function () { return { ok: false }; })
   ]).then(function (out) {
-    var rows = out[0] || [];
+    var rows = out[0];
     var lb = out[1] || { ok: false };
     var pz = out[2] || { ok: false };
+    renderTeams(lb);
+    if (!rows) { showLoadError(); return; } /* never show 0 beans when the record did not load */
     $('#loadNote').style.display = 'none';
     var wallet = renderPersonal(rows);
-    renderTeams(lb);
     renderStore(pz, wallet);
-  }).catch(function () {
-    $('#loadNote').textContent = 'Could not load your progress. Check your connection and refresh.';
-  });
+  }).catch(showLoadError);
+}
+
+/* ---------- The record did not load: say so, and offer another try ---------- */
+function showLoadError() {
+  $('#beanChip').textContent = '–';
+  $('#masteryChip').textContent = '–';
+  $('#loadNote').hidden = true;
+  $('#loadError').hidden = false;
+  $('#retryBtn').addEventListener('click', function () { location.reload(); });
 }
 
 /* ---------- Personal: beans, mastery, streak, feed ---------- */
@@ -261,25 +316,31 @@ function renderPersonal(rows) {
     }
   });
   var balance = earned - spent;
-  $('#beanChip').textContent = '🌱 ' + balance + ' bean' + (balance === 1 ? '' : 's') + ' to spend';
-  $('#masteryChip').textContent = mCount ? ('🎯 ' + Math.round(mSum / mCount) + '% mastery') : '🎯 no graded work yet';
+  $('#beanChip').textContent = balance;
+  $('#beanLabel').textContent = 'bean' + (balance === 1 ? '' : 's') + ' to spend';
+  $('#masteryChip').textContent = mCount ? (Math.round(mSum / mCount) + '%') : '–';
+  $('#masteryLabel').textContent = mCount ? 'mastery' : 'no graded work yet';
 
   /* Subject mastery cards */
   var grid = $('#subjectGrid');
   var subjects = Object.keys(bySubject);
-  $('#masteryPanel').style.display = 'block';
+  $('#masteryPanel').hidden = false;
   if (!subjects.length) {
-    grid.innerHTML = '<p class="empty-note">No graded tests or quizzes recorded yet — your scores will appear here once assessments are logged.</p>';
+    grid.innerHTML = '<p class="empty-note">No graded tests or quizzes yet. Your scores will show here.</p>';
   } else {
     subjects.forEach(function (s) {
       var pct = Math.round(bySubject[s].sum / bySubject[s].n);
       var cls = pct >= 80 ? 'pct-good' : (pct >= 60 ? 'pct-warn' : 'pct-bad');
       var card = document.createElement('div');
-      card.className = 'subj-card';
+      var look = Object.prototype.hasOwnProperty.call(SUBJECTS, s.trim().toLowerCase()) ? SUBJECTS[s.trim().toLowerCase()] : null;
+      card.className = 'subj-card' + (look ? ' ' + look.key : '');
+      var tile = document.createElement('div'); tile.className = 'vc-tile tool'; tile.appendChild(pic(look ? look.pic : 'topics/star'));
+      var body = document.createElement('div'); body.className = 's-body';
       var n1 = document.createElement('div'); n1.className = 's-name'; n1.textContent = s;
       var n2 = document.createElement('div'); n2.className = 's-pct ' + cls; n2.textContent = pct + '%';
       var n3 = document.createElement('div'); n3.className = 's-meta'; n3.textContent = bySubject[s].n + ' graded item' + (bySubject[s].n === 1 ? '' : 's');
-      card.appendChild(n1); card.appendChild(n2); card.appendChild(n3);
+      body.appendChild(n1); body.appendChild(n3);
+      card.appendChild(tile); card.appendChild(body); card.appendChild(n2);
       grid.appendChild(card);
     });
   }
@@ -297,33 +358,31 @@ function renderPersonal(rows) {
     var hit = !!weeks[weekKey(d2)];
     var b = document.createElement('div');
     b.className = 'streak-badge' + (hit ? ' hit' : '');
-    var big = document.createElement('span'); big.className = 'big'; big.textContent = hit ? '🔥' : '·';
+    var big = document.createElement('span'); big.className = 'big'; if (hit) big.appendChild(pic('topics/fire', 'Done:'));
     b.appendChild(big);
-    b.appendChild(document.createTextNode(i === 0 ? 'This week' : (i + ' wk ago')));
+    b.appendChild(document.createTextNode(i === 0 ? 'This week' : (i + (i === 1 ? ' week ago' : ' weeks ago'))));
     streakRow.appendChild(b);
   }
-  $('#streakPanel').style.display = 'block';
+  $('#streakPanel').hidden = false;
 
   /* Recent activity feed — newest 10 */
   var feed = $('#feedList');
-  $('#feedPanel').style.display = 'block';
+  $('#feedPanel').hidden = false;
   if (!rows.length) {
-    feed.innerHTML = '<p class="empty-note">Nothing yet — complete a lesson to start your record!</p>';
+    feed.innerHTML = '<p class="empty-note">Nothing yet. Finish a lesson to start your record!</p>';
   } else {
     rows.slice(-10).reverse().forEach(function (r) {
       var item = document.createElement('div'); item.className = 'feed-item';
-      var ic = document.createElement('span'); ic.className = 'feed-icon'; ic.textContent = TYPE_ICONS[r.activity_type] || '⭐';
+      var ic = document.createElement('span'); ic.className = 'feed-icon'; ic.appendChild(pic('topics/' + (TYPE_PICS[r.activity_type] || 'star')));
       var main = document.createElement('div'); main.className = 'feed-main';
       var nm = document.createElement('div'); nm.className = 'feed-name'; nm.textContent = r.activity_name || r.activity_type;
       var mt = document.createElement('div'); mt.className = 'feed-meta';
       mt.textContent = (r.subject ? r.subject + ' · ' : '') + String(r.timestamp).slice(0, 16);
       main.appendChild(nm); main.appendChild(mt);
       var sc = document.createElement('span'); sc.className = 'feed-score';
-      sc.textContent = (r.activity_type === 'lesson' || r.activity_type === 'bonus')
-        ? '+' + r.score + ' 🌱'
-        : r.activity_type === 'redeem'
-          ? '−' + r.score + ' 🌱'
-          : r.score + '/' + r.max_score + ' (' + r.percent + '%)';
+      if (r.activity_type === 'lesson' || r.activity_type === 'bonus') beans(sc, '+' + r.score);
+      else if (r.activity_type === 'redeem') beans(sc, '−' + r.score);
+      else sc.textContent = r.score + '/' + r.max_score + ' (' + r.percent + '%)';
       item.appendChild(ic); item.appendChild(main); item.appendChild(sc);
       feed.appendChild(item);
     });
@@ -337,14 +396,14 @@ function renderStore(pz, wallet) {
   if (!pz || !pz.ok || !pz.prizes || !pz.prizes.length) return; /* store offline — other panels still work */
   var balance = (wallet && wallet.balance) || 0;
 
-  $('#balBig').textContent = balance + ' 🌱';
+  beans($('#balBig'), String(balance));
   $('#balMeta').textContent = 'to spend · earned ' + ((wallet && wallet.earned) || 0) +
-    ' 🌱 · spent ' + ((wallet && wallet.spent) || 0) + ' 🌱 all-time';
+    ' · spent ' + ((wallet && wallet.spent) || 0) + ' all-time';
 
   var CATS = [
-    { key: 'quick',  label: '🟢 Quick wins',   cls: 'cat-quick'  },
-    { key: 'medium', label: '🟡 Medium saves', cls: 'cat-medium' },
-    { key: 'big',    label: '🔴 Big saves',    cls: 'cat-big'    }
+    { key: 'quick',  label: 'Quick wins',   cls: 'cat-quick'  },
+    { key: 'medium', label: 'Medium saves', cls: 'cat-medium' },
+    { key: 'big',    label: 'Big saves',    cls: 'cat-big'    }
   ];
   var wrap = $('#storeCats');
   CATS.forEach(function (cat) {
@@ -366,31 +425,30 @@ function renderStore(pz, wallet) {
       card.className = 'prize-card' + ((out || !afford) ? ' locked' : '');
 
       var nm = document.createElement('div'); nm.className = 'prize-name'; nm.textContent = p.prize_name;
-      var ct = document.createElement('div'); ct.className = 'prize-cost'; ct.textContent = p.cost + ' 🌱';
+      var ct = document.createElement('div'); ct.className = 'prize-cost'; beans(ct, String(p.cost));
       var st = document.createElement('div'); st.className = 'prize-state';
-      if (out) { st.className += ' out'; st.textContent = '🔒 out of stock'; }
-      else if (!afford) { st.className += ' need'; st.textContent = '🔒 need ' + (p.cost - balance) + ' more'; }
-      else { st.className += ' ok'; st.textContent = '✅ you can get this!'; }
+      if (out) { st.className += ' out'; st.append(icon('ph-lock-simple'), 'Out of stock'); }
+      else if (!afford) { st.className += ' need'; st.append(icon('ph-lock-simple'), 'Need ' + (p.cost - balance) + ' more'); }
+      else { st.className += ' ok'; st.append(icon('ph-check-circle'), 'You can get this!'); }
 
       card.appendChild(nm); card.appendChild(ct); card.appendChild(st);
       grid.appendChild(card);
     });
     wrap.appendChild(grid);
   });
-  $('#storePanel').style.display = 'block';
+  $('#storePanel').hidden = false;
 }
 
 /* ---------- Teams: race bars + class goal ---------- */
 function renderTeams(lb) {
   if (!lb || !lb.ok) return; /* leaderboard offline — personal panels still work */
 
-  /* My team chip */
+  /* My team */
   if (lb.my_group && TEAMS[lb.my_group]) {
     var t = TEAMS[lb.my_group];
-    var chip = $('#teamChip');
-    chip.style.display = 'inline-block';
-    chip.textContent = t.icon + ' Team ' + t.name;
-    chip.style.borderColor = t.color;
+    $('#teamChip').textContent = t.name;
+    $('#teamPic').src = '/assets/icons/' + t.pic + '.svg';
+    $('#teamStat').hidden = false;
   }
 
   /* Race bars — each team races toward its JOURNEY GOAL (class goal ÷ 4),
@@ -400,15 +458,16 @@ function renderTeams(lb) {
   lb.groups.forEach(function (g) { if (g.beans > maxBeans) maxBeans = g.beans; });
   var rowsEl = $('#raceRows');
   lb.groups.slice().sort(function (a, b) { return b.beans - a.beans; }).forEach(function (g) {
-    var meta = TEAMS[g.group] || { name: g.group, icon: '⭐', color: '#20C997' };
+    var meta = TEAMS[g.group] || { name: g.group, pic: 'topics/star', color: '#0b7285' };
     var row = document.createElement('div');
     row.className = 'race-row' + (lb.my_group === g.group ? ' mine' : '');
-    var lab = document.createElement('span'); lab.className = 'race-label'; lab.textContent = meta.icon + ' ' + meta.name;
+    var lab = document.createElement('span'); lab.className = 'race-label'; lab.append(pic(meta.pic), meta.name);
+    if (lb.my_group === g.group) { var you = document.createElement('span'); you.className = 'you'; you.textContent = 'Your team'; lab.appendChild(you); }
     var track = document.createElement('div'); track.className = 'race-track';
     var fill = document.createElement('div'); fill.className = 'race-fill';
     fill.style.background = meta.color;
     track.appendChild(fill);
-    var val = document.createElement('span'); val.className = 'race-beans'; val.textContent = g.beans + ' 🌱';
+    var val = document.createElement('span'); val.className = 'race-beans'; beans(val, String(g.beans));
     row.appendChild(lab); row.appendChild(track); row.appendChild(val);
     rowsEl.appendChild(row);
     var pct = teamGoal > 0
@@ -417,18 +476,18 @@ function renderTeams(lb) {
     setTimeout(function () { fill.style.width = Math.max(2, Math.round(pct)) + '%'; }, 60);
   });
   if (teamGoal > 0) {
-    $('#raceSub').textContent = 'Every cacao bean your team earns moves It along the journey — ' +
-      Math.round(teamGoal) + ' 🌱 takes a team from the rainforest all the way to the reef!';
+    $('#raceSub').textContent = 'Every cacao bean your team earns moves it along the journey. ' +
+      Math.round(teamGoal) + ' beans take a team from the rainforest all the way to the reef!';
   }
-  $('#racePanel').style.display = 'block';
+  $('#racePanel').hidden = false;
 
   /* Class goal */
   var goal = Number(lb.class_goal) || 0;
   var total = Number(lb.class_total) || 0;
   if (goal > 0) {
-    $('#goalPanel').style.display = 'block';
-    $('#goalNow').textContent = total + ' 🌱';
-    $('#goalTarget').textContent = 'of ' + goal + ' — ' + Math.min(100, Math.round(total / goal * 100)) + '%';
+    $('#goalPanel').hidden = false;
+    beans($('#goalNow'), String(total));
+    $('#goalTarget').textContent = 'of ' + goal + ' · ' + Math.min(100, Math.round(total / goal * 100)) + '%';
     setTimeout(function () { $('#goalFill').style.width = Math.min(100, Math.round(total / goal * 100)) + '%'; }, 60);
   }
 }
