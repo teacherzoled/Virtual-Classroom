@@ -241,8 +241,8 @@ This is an engine change to the quiz, made in the Lesson 7 clone. Why: most stud
   Delete the other two when the Standard 6 hub is redone.
 - **WHOLE-SITE SCAN (Dec 11, after the assessments merge): 101 pages = 45 in the new design, 56 not.** Proposed rounds, waiting for
   Edwin's yes (he asked for the scan; school is on Christmas vacation, no test soon):
-  1. **Login + pupil dashboard:** `login/`, `dashboard/`. **BUILT Dec 11 on branch `redesign-login-dashboard`, not merged: waiting for
-     Edwin's look.** Sign-in code and every sum on the dashboard unchanged (old and new pages gave the same results side by side in Chrome
+  1. **Login + pupil dashboard:** `login/`, `dashboard/`. **DONE: merged to `main` Dec 11 after Edwin
+     signed in on the preview as test.student.** Sign-in code and every sum on the dashboard unchanged (old and new pages gave the same results side by side in Chrome
      with a pretend server: full record, empty record, server offline, wrong password, `?next=`, log out). New: the login is a
      white card floating alone on the navy star sky, logo and Balam on the card (Edwin chose this, Dec 11, over a form in the page);
      three number cards, "Your team" mark in the race, 14 more pictures in `assets/icons/topics/` (Fluent Emoji, MIT).
