@@ -22,7 +22,7 @@ async def main():
         pg.on('console', lambda m: errs.append('console:'+m.text) if m.type=='error' and 'fonts' not in m.text and 'postimg' not in m.text else None)
         # 1 homepage
         await pg.goto(SITE+'/'); 
-        assert await pg.locator('a.grade-card[href="/computer-club/"]').count()==1
+        assert await pg.locator('a.vc-button[href="/computer-club/"]').count()==1
         await pg.screenshot(path='shots/home.png', full_page=True)
         # 2 hub signed out
         await pg.goto(SITE+'/computer-club/')
@@ -129,12 +129,6 @@ async def main():
                 sw=await pg.evaluate('document.documentElement.scrollWidth'); bw=await pg.evaluate('document.body.scrollWidth')
                 if w==360: await pg.screenshot(path=f'shots/{n}-360.png', full_page=True)
                 print(n,w,'scrollWidth',sw,bw)
-        # light theme
-        await pg.set_viewport_size({'width':1280,'height':900})
-        await pg.goto(SITE+'/computer-club/'); await pg.click('.theme-btn:has-text("Sunny")'); await pg.wait_for_timeout(600)
-        await pg.screenshot(path='shots/hub-sunny.png', full_page=True)
-        await pg.goto(SITE+'/computer-club/missions/01-shortcut-ninja/'); await pg.wait_for_timeout(600)
-        await pg.screenshot(path='shots/ninja-sunny.png', full_page=True)
         print('ERRORS:', errs)
         await b.close()
 asyncio.run(main())

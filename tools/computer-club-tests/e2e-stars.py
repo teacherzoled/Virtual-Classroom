@@ -16,7 +16,8 @@ async def main():
         for i in range(10):
             a=await pg.text_content('#action'); await pg.keyboard.press('Control+'+codes[a])
         await pg.wait_for_timeout(500)
-        print('result stars:', await pg.inner_text('#resultStars'), '| background star dots:', await pg.evaluate("document.querySelectorAll('#stars .star').length"), '| background text:', repr(await pg.evaluate("document.getElementById('stars').textContent")))
+        print('result stars:', await pg.inner_text('#resultStars'))
+        assert await pg.inner_text('#resultStars')=='★★★'
         await pg.screenshot(path='shots/ninja-stars-fixed.png')
         await b.close()
 asyncio.run(main())

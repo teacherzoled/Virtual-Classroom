@@ -74,8 +74,6 @@ async def main():
         msg=await pg.inner_text('#huntMsg'); print('hunt:', msg); assert 'You found 8 of 9' in msg
         await pg.screenshot(path='shots/kyc-hunt.png', full_page=True)
         # phone width
-        for theme in ['sunny']:
-            await pg.evaluate("setTheme('%s')" % theme)
         await pg.set_viewport_size({'width':360,'height':800}); await pg.wait_for_timeout(400)
         await pg.click('button[data-level="silver"]'); await pg.wait_for_timeout(400)
         sw=await pg.evaluate('document.documentElement.scrollWidth'); print('scrollWidth at 360:', sw); assert sw<=360

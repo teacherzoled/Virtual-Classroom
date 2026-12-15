@@ -23,6 +23,12 @@ tools/computer-club-tests/run-all.sh
 Chrome is expected at `/usr/bin/google-chrome`; otherwise `CHROME=/path/to/chrome tools/computer-club-tests/run-all.sh`.
 Each browser test writes screenshots to `tools/computer-club-tests/shots/` (ignored by git) and a log to `/tmp/cc-<test>.log`.
 
+## Try the club by hand (demo mode)
+
+`DEMO=1 node tools/computer-club-tests/server.mjs`, then open **http://localhost:5500/computer-club/teacher/**
+(teacher code `TEACH42`) and start a session. Students and PINs are the made-up ones at the top of `server.mjs`.
+Nothing reaches the live Sheet; everything is forgotten when the server stops.
+
 ## What each file checks
 
 | File | Checks |

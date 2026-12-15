@@ -4,535 +4,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Computer Club · Mr. EdLo's Virtual Classroom</title>
-<link rel="icon" href="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
+<link rel="stylesheet" href="/computer-club/club.css?v=2026-12-15">
 <style>
-  /* Computer Club hub — Nov 6, 2026. Standards 4–6, one mission a week.
-     Self-contained (links no shared CSS — Edwin's choice, Nov 6). Theme palette copied unchanged
-     from standard5/computer-science/index.html: the accent FOLLOWS THE THEME (July 21 standing rule).
-     Shared JS: /computer-club/club.js only (sign-in + unsent results). */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Hub only: shared club parts are in club.css */
+  .club-banner { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: .75rem 1.25rem; border: 2px solid var(--line-dashed); border-radius: var(--radius-card); background: var(--card); font-size: 1.0625rem; font-weight: 700; }
+  .club-banner::before { content: ""; flex-shrink: 0; width: .875rem; height: .875rem; border-radius: 50%; background: var(--bad); }
+  .club-banner.open { border-color: var(--good); background: var(--good-tint); color: var(--good); }
+  .club-banner.open::before { background: var(--good); }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  /* overflow-x:hidden goes on body (and .wrapper) — NOT on html (Mobile Rules). */
+  /* Jump to a part of the page */
+  .jump { display: flex; flex-wrap: wrap; gap: .625rem; }
+  .jump a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1rem; border: 2px solid var(--aqua-700); border-radius: var(--radius-button); background: var(--card); font-weight: 700; line-height: 1.2; text-decoration: none; }
+  .jump a:hover { background: var(--aqua-100); }
+  .jump i { font-size: 1.25rem; }
 
-  /* ═══ THEME VARIABLES — copied unchanged from standard5/science/index.html ═══ */
-  :root, body.theme-night {
-    --bg:            #0d1f1a;
-    --body-color:    #ffffff;
-    --card-bg:       rgba(255,255,255,0.06);
-    --card-border:   rgba(255,255,255,0.09);
-    --card-border-h: rgba(32,201,151,0.40);
-    --card-shadow:   rgba(0,0,0,0.45);
-    --card-desc:     rgba(255,255,255,0.48);
-    --section-lbl:   rgba(255,255,255,0.32);
-    --subtitle-c:    rgba(255,255,255,0.52);
-    --welcome-bg:    linear-gradient(135deg,#0d2b22,#102d25);
-    --welcome-border:rgba(32,201,151,0.15);
-    --welcome-text:  rgba(255,255,255,0.65);
-    --header-name:   rgba(255,255,255,0.55);
-    --badge-bg:      rgba(32,201,151,0.12);
-    --badge-border:  rgba(32,201,151,0.22);
-    --badge-color:   rgba(32,201,151,0.85);
-    --top-badge-bg:  #20C997;
-    --top-badge-c:   #0d1f1a;
-    --h1-grad:       linear-gradient(135deg,#fff 0%,#20C997 55%,#69DB7C 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.50) 100%);
-    --footer-border: rgba(255,255,255,0.07);
-    --footer-name:   rgba(255,255,255,0.38);
-    --footer-tag:    rgba(255,255,255,0.43);
-    --footer-copy:   rgba(255,255,255,0.18);
-    --back-top-bg:   #20C997;
-    --back-top-c:    #0d1f1a;
-    --back-color:    rgba(255,255,255,0.38);
-    --back-hover:    #20C997;
-    --radial1:       rgba(32,201,151,0.12);
-    --radial2:       rgba(105,219,124,0.08);
-    --star-show:     1;
-    --tab-border:    rgba(255,255,255,0.12);
-    --tab-color:     rgba(255,255,255,0.40);
-    --tab-hover-b:   rgba(32,201,151,0.35);
-    --tab-hover-c:   #20C997;
-    --tab-active-bg: #20C997;
-    --tab-active-c:  #0d1f1a;
-    --tab-shadow:    rgba(32,201,151,0.30);
-    --cycle-bg:      rgba(32,201,151,0.07);
-    --cycle-border:  rgba(32,201,151,0.18);
-    --cycle-color:   #20C997;
-    --mol-color:     rgba(32,201,151,0.25);
-    --graded-bg:     rgba(255,215,0,0.12);
-    --graded-border: rgba(255,215,0,0.28);
-    --graded-color:  #FFD43B;
-    --grad-bar:      linear-gradient(90deg,#20C997,#69DB7C,#4DABF7,#9775FA);
-  }
+  /* Our routine: number, text, start button */
+  .step { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; gap: 0 .875rem; }
+  .step > * { grid-column: 2; }
+  .step-num { display: grid; grid-row: 1 / span 4; grid-column: 1; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--club); color: #fff; font: 700 1.25rem/1 var(--font-heading); }
+  .step .btn { justify-self: start; margin-top: .875rem; }
+  .card-note { margin-top: .5rem; font-size: .875rem; color: var(--ink-soft); }
+  .timer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; color: var(--ink-soft); }
+  .timer-row p { flex: 1 1 22rem; }
 
-  body.theme-sunny {
-    --bg:            #fffbea;
-    --body-color:    #2d2000;
-    --card-bg:       rgba(255,255,255,0.75);
-    --card-border:   rgba(200,150,0,0.18);
-    --card-border-h: rgba(200,120,0,0.45);
-    --card-shadow:   rgba(180,100,0,0.18);
-    --card-desc:     rgba(80,50,0,0.55);
-    --section-lbl:   rgba(120,80,0,0.50);
-    --subtitle-c:    rgba(100,60,0,0.65);
-    --welcome-bg:    linear-gradient(135deg,#fff8d6,#ffeea0);
-    --welcome-border:rgba(200,150,0,0.25);
-    --welcome-text:  rgba(80,50,0,0.70);
-    --header-name:   #b35c00;
-    --badge-bg:      rgba(255,180,0,0.15);
-    --badge-border:  rgba(255,160,0,0.30);
-    --badge-color:   #8a4800;
-    --top-badge-bg:  #FF922B;
-    --top-badge-c:   #fff;
-    --h1-grad:       linear-gradient(135deg,#b35c00 0%,#e67e00 50%,#f5a623 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(255,200,50,0.18) 100%);
-    --footer-border: rgba(200,150,0,0.20);
-    --footer-name:   rgba(100,60,0,0.50);
-    --footer-tag:    rgba(100,60,0,0.55);
-    --footer-copy:   rgba(100,60,0,0.30);
-    --back-top-bg:   #FF922B;
-    --back-top-c:    #fff;
-    --back-color:    rgba(120,80,0,0.55);
-    --back-hover:    #b35c00;
-    --radial1:       rgba(255,220,80,0.25);
-    --radial2:       rgba(255,160,30,0.18);
-    --star-show:     0;
-    --tab-border:    rgba(200,150,0,0.30);
-    --tab-color:     rgba(120,80,0,0.60);
-    --tab-hover-b:   rgba(200,120,0,0.50);
-    --tab-hover-c:   #b35c00;
-    --tab-active-bg: #FF922B;
-    --tab-active-c:  #fff;
-    --tab-shadow:    rgba(255,146,43,0.30);
-    --cycle-bg:      rgba(255,180,0,0.12);
-    --cycle-border:  rgba(200,150,0,0.30);
-    --cycle-color:   #8a4800;
-    --mol-color:     rgba(200,140,0,0.20);
-    --graded-bg:     rgba(180,100,0,0.10);
-    --graded-border: rgba(180,100,0,0.28);
-    --graded-color:  #a05c00;
-    --grad-bar:      linear-gradient(90deg,#FF922B,#f5a623,#0077cc,#7a3abf);
-  }
+  .medal-card { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center; align-content: center; }
+  .medal-img { grid-row: span 2; width: 4rem; height: 4rem; }
+  .medal-card .card-title { align-self: end; }
+  .medal-card .card-desc { align-self: start; }
 
-  body.theme-cloudy {
-    --bg:            #e8edf2;
-    --body-color:    #1c2533;
-    --card-bg:       rgba(255,255,255,0.72);
-    --card-border:   rgba(100,130,160,0.18);
-    --card-border-h: rgba(80,110,150,0.40);
-    --card-shadow:   rgba(50,80,120,0.15);
-    --card-desc:     rgba(40,60,90,0.55);
-    --section-lbl:   rgba(60,90,130,0.50);
-    --subtitle-c:    rgba(40,65,100,0.65);
-    --welcome-bg:    linear-gradient(135deg,#dce6f0,#c8d8e8);
-    --welcome-border:rgba(100,140,180,0.22);
-    --welcome-text:  rgba(30,55,85,0.70);
-    --header-name:   #2c5282;
-    --badge-bg:      rgba(100,140,200,0.12);
-    --badge-border:  rgba(80,120,180,0.25);
-    --badge-color:   #2c5282;
-    --top-badge-bg:  #4A90D9;
-    --top-badge-c:   #fff;
-    --h1-grad:       linear-gradient(135deg,#1a365d 0%,#2b6cb0 50%,#4299e1 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(100,140,200,0.15) 100%);
-    --footer-border: rgba(80,120,180,0.18);
-    --footer-name:   rgba(30,60,100,0.50);
-    --footer-tag:    rgba(30,60,100,0.55);
-    --footer-copy:   rgba(30,60,100,0.30);
-    --back-top-bg:   #4A90D9;
-    --back-top-c:    #fff;
-    --back-color:    rgba(60,90,130,0.55);
-    --back-hover:    #2c5282;
-    --radial1:       rgba(150,190,240,0.30);
-    --radial2:       rgba(100,140,200,0.20);
-    --star-show:     0;
-    --tab-border:    rgba(80,120,180,0.28);
-    --tab-color:     rgba(60,90,130,0.60);
-    --tab-hover-b:   rgba(80,110,150,0.50);
-    --tab-hover-c:   #2c5282;
-    --tab-active-bg: #4A90D9;
-    --tab-active-c:  #fff;
-    --tab-shadow:    rgba(74,144,217,0.30);
-    --cycle-bg:      rgba(100,140,200,0.12);
-    --cycle-border:  rgba(80,120,180,0.28);
-    --cycle-color:   #2c5282;
-    --mol-color:     rgba(80,120,180,0.20);
-    --graded-bg:     rgba(100,70,0,0.08);
-    --graded-border: rgba(120,80,0,0.25);
-    --graded-color:  #7a5000;
-    --grad-bar:      linear-gradient(90deg,#4A90D9,#4299e1,#0d9488,#7c3aed);
-  }
-
-  body.theme-nature {
-    --bg:            #f0f7ee;
-    --body-color:    #1a2e10;
-    --card-bg:       rgba(255,255,255,0.72);
-    --card-border:   rgba(60,120,40,0.18);
-    --card-border-h: rgba(40,100,20,0.40);
-    --card-shadow:   rgba(20,80,10,0.15);
-    --card-desc:     rgba(30,70,15,0.55);
-    --section-lbl:   rgba(40,90,20,0.50);
-    --subtitle-c:    rgba(30,75,15,0.65);
-    --welcome-bg:    linear-gradient(135deg,#d8f0ce,#c4e8b8);
-    --welcome-border:rgba(60,140,30,0.22);
-    --welcome-text:  rgba(20,65,10,0.70);
-    --header-name:   #276221;
-    --badge-bg:      rgba(60,140,30,0.12);
-    --badge-border:  rgba(50,120,20,0.28);
-    --badge-color:   #276221;
-    --top-badge-bg:  #4CAF50;
-    --top-badge-c:   #fff;
-    --h1-grad:       linear-gradient(135deg,#1b4d0f 0%,#2e7d1a 50%,#66bb44 100%);
-    --footer-bg:     linear-gradient(180deg,transparent 0%,rgba(60,140,30,0.12) 100%);
-    --footer-border: rgba(50,120,20,0.18);
-    --footer-name:   rgba(20,70,10,0.50);
-    --footer-tag:    rgba(20,70,10,0.55);
-    --footer-copy:   rgba(20,70,10,0.30);
-    --back-top-bg:   #4CAF50;
-    --back-top-c:    #fff;
-    --back-color:    rgba(40,90,20,0.55);
-    --back-hover:    #276221;
-    --radial1:       rgba(100,200,60,0.22);
-    --radial2:       rgba(60,160,30,0.16);
-    --star-show:     0;
-    --tab-border:    rgba(50,120,20,0.28);
-    --tab-color:     rgba(40,90,20,0.60);
-    --tab-hover-b:   rgba(40,100,20,0.50);
-    --tab-hover-c:   #276221;
-    --tab-active-bg: #4CAF50;
-    --tab-active-c:  #fff;
-    --tab-shadow:    rgba(76,175,80,0.30);
-    --cycle-bg:      rgba(60,140,30,0.12);
-    --cycle-border:  rgba(50,120,20,0.28);
-    --cycle-color:   #276221;
-    --mol-color:     rgba(50,120,20,0.18);
-    --graded-bg:     rgba(80,50,0,0.08);
-    --graded-border: rgba(100,60,0,0.22);
-    --graded-color:  #6b3f00;
-    --grad-bar:      linear-gradient(90deg,#4CAF50,#66bb44,#1565c0,#4a148c);
-  }
-
-
-  /* ═══════════════════════════════════════════
-     BASE
-  ═══════════════════════════════════════════ */
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
-    color: var(--body-color);
-    min-height: 100vh;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: background 0.5s ease, color 0.5s ease;
-  }
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 20%, var(--radial1) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 80%, var(--radial2) 0%, transparent 60%);
-    pointer-events: none; z-index: 0;
-    transition: background 0.5s ease;
-  }
-
-  .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: var(--star-show,1); transition: opacity 0.5s ease; }
-  .star  { position: absolute; border-radius: 50%; background: #fff; animation: twinkle var(--d,3s) ease-in-out infinite var(--delay,0s); opacity: 0; }
-  @keyframes twinkle {
-    0%,100% { opacity:0; transform:scale(1); }
-    50%      { opacity:var(--op,0.5); transform:scale(1.3); }
-  }
-
-  
-  .wrapper { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 0 max(1rem, 4vw) 2rem; flex: 1; overflow-x: hidden; width: 100%; }
-
-  /* Theme bar */
-  .theme-bar {
-    position: relative; z-index: 10;
-    display: flex; justify-content: center; gap: 0.5rem;
-    padding: 0.55rem max(1rem, 4vw);
-    background: rgba(0,0,0,0.22);
-    border-bottom: 1px solid rgba(0,0,0,0.12);
-    flex-wrap: wrap;
-  }
-  body.theme-sunny  .theme-bar,
-  body.theme-cloudy .theme-bar,
-  body.theme-nature .theme-bar { background: rgba(0,0,0,0.05); }
-  .theme-btn {
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.85rem; padding: 5px 18px; border-radius: 999px;
-    min-height: 44px; min-width: 44px;
-    border: 2px solid transparent;
-    background: rgba(128,128,128,0.12);
-    color: var(--body-color); cursor: pointer; opacity: 0.6;
-    transition: all 0.22s ease;
-  }
-  .theme-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-  .theme-btn.active { opacity:1; background:var(--top-badge-bg); color:var(--top-badge-c); box-shadow:0 3px 12px rgba(0,0,0,.20); }
-
-  /* Site header */
-  .site-header { display:flex; align-items:center; justify-content:space-between; padding:1.2rem 0 0; gap:.75rem; flex-wrap:wrap; animation:fadeDown 0.6s ease both; }
-  .site-header-logo { display:flex; align-items:center; gap:.75rem; text-decoration:none; min-width:0; }
-  .site-header-logo img { height:48px; width:auto; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.25); }
-  .site-header-logo span { font-family:'Fredoka One',cursive; font-size:1.15rem; color:var(--header-name); letter-spacing:.02em; transition:color .4s; }
-  .header-badge { display:inline-block; background:var(--badge-bg); border:1px solid var(--badge-border); color:var(--badge-color); font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:5px 14px; border-radius:999px; transition:all .4s; }
-
-  .back-link { display:inline-flex; align-items:center; gap:6px; margin-top:1.4rem; min-height:44px; font-size:.8rem; font-weight:700; color:var(--back-color); text-decoration:none; transition:color .2s; letter-spacing:.04em; }
-  .back-link:hover { color:var(--back-hover); }
-
-  /* Header */
-  header { text-align:center; padding:2rem 0 1.5rem; animation:fadeDown .7s ease both; }
-  @keyframes fadeDown { from{opacity:0;transform:translateY(-24px)} to{opacity:1;transform:translateY(0)} }
-  .badge { display:inline-block; background:var(--top-badge-bg); color:var(--top-badge-c); font-size:.75rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 14px; border-radius:999px; margin-bottom:1rem; animation:pop .5s cubic-bezier(.36,1.5,.6,1) .3s both; }
-  @keyframes pop { from{opacity:0;transform:scale(.7)} to{opacity:1;transform:scale(1)} }
-  h1 { font-family:'Fredoka One',cursive; font-size:clamp(1.8rem,8vw,3.8rem); line-height:1.1; margin-bottom:.5rem; background:var(--h1-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  .title-ico { display:block; width:104px; height:104px; margin:0 auto .3rem; }
-  .subtitle { font-size:1.05rem; font-weight:600; color:var(--subtitle-c); transition:color .4s; }
-
-  /* Welcome */
-  .welcome { background:var(--welcome-bg); border:1.5px solid var(--welcome-border); border-radius:18px; padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1rem; margin-bottom:.5rem; animation:fadeDown .7s ease .2s both; transition:background .4s,border-color .4s; }
-  .welcome-icon { font-size:2rem; flex-shrink:0; }
-  .welcome-text { font-size:.9rem; color:var(--welcome-text); line-height:1.6; transition:color .4s; min-width:0; word-break:break-word; }
-  .welcome-text strong { color:var(--body-color); }
-
-  @keyframes riseUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-
-  /* Cycle divider */
-  .cycle-divider { display:flex; align-items:center; gap:.75rem; margin:2.2rem 0 1rem; animation:riseUp .4s ease both; }
-  .cycle-divider-label { font-family:'Fredoka One',cursive; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; background:var(--cycle-bg); border:1px solid var(--cycle-border); color:var(--cycle-color); padding:5px 14px; border-radius:999px; white-space:normal; text-align:center; flex-shrink:0; transition:all .4s; }
-  .cycle-divider-line  { flex:1; height:1px; background:var(--cycle-border); transition:background .4s; }
-
-  /* Note strip */
-  .note-strip { display:flex; align-items:flex-start; gap:.85rem; background:var(--cycle-bg); border:1.5px solid var(--cycle-border); border-radius:16px; padding:1rem 1.15rem; margin:1.5rem 0 .5rem; transition:all .4s; }
-  .note-icon { font-size:1.5rem; flex-shrink:0; line-height:1; }
-  .note-text { font-size:.82rem; color:var(--card-desc); line-height:1.55; min-width:0; word-break:break-word; }
-  .note-text strong { color:var(--body-color); }
-
-  /* Cards — the card accent is the theme's readable accent (dark on light themes) */
-  .grid { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
-  .grid .card { flex:0 1 260px; }
-  .card, .lab-card { --accent: var(--cycle-color); }
-
-  .card {
-    position:relative; display:flex; flex-direction:column; align-items:flex-start;
-    padding:1.4rem 1.3rem 1.2rem; border-radius:18px;
-    background:var(--card-bg); border:1.5px solid var(--card-border);
-    text-decoration:none; color:var(--body-color); overflow:hidden;
-    transition:transform .22s cubic-bezier(.22,.68,0,1.2),border-color .2s,box-shadow .2s,background .4s;
-    animation:riseUp .5s ease both; cursor:pointer;
-  }
-  .card:hover { transform:translateY(-6px) scale(1.02); border-color:var(--card-border-h); box-shadow:0 12px 40px var(--card-shadow); }
-  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:18px 18px 0 0; background:var(--accent); }
-  .card-num   { font-size:.68rem; font-weight:800; letter-spacing:.08em; color:var(--section-lbl); margin-bottom:.35rem; text-transform:uppercase; }
-  .card-icon  { font-size:2.2rem; margin-bottom:.7rem; line-height:1; }
-  .card-icon img { display:block; width:72px; height:72px; margin:0 auto; }
-  .lab-icon img  { display:block; width:64px; height:64px; }
-  .medal-img { display:block; width:72px; height:72px; margin:0 auto .5rem; }
-  /* picture + title centred on mission and level cards (Edwin, Nov 7) */
-  .card.mission .card-icon, .card.mission .card-title, .medal-card .medal-img, .medal-card .card-title { align-self:center; text-align:center; }
-  .badge-item .ico img { display:block; width:56px; height:56px; margin:0 auto; }
-  .card-title { font-family:'Fredoka One',cursive; font-size:1.15rem; margin-bottom:.25rem; color:var(--accent); line-height:1.2; }
-  .card-desc  { font-size:.78rem; color:var(--card-desc); font-weight:600; line-height:1.4; transition:color .4s; }
-  .card-tags  { display:flex; gap:5px; flex-wrap:wrap; margin-top:.55rem; }
-  .tag { font-size:.6rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:var(--cycle-bg); color:var(--section-lbl); border:1px solid var(--card-border); }
-  .graded-badge { font-size:.6rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; padding:2px 9px; border-radius:999px; background:var(--graded-bg); color:var(--graded-color); border:1px solid var(--graded-border); transition:all .4s; }
-
-  .card-arrow { position:absolute; bottom:1rem; right:1.1rem; font-size:1rem; opacity:0; transform:translateX(-6px); transition:opacity .2s,transform .2s; color:var(--accent); }
-  .card:hover .card-arrow { opacity:1; transform:translateX(0); }
-
-  /* Coming-soon (light up a card by deleting the word  soon  from its class) */
-  .card.soon, .lab-card.soon { opacity:.46; pointer-events:none; cursor:default; padding-top:2.1rem; }
-  .card.soon::after, .lab-card.soon::after {
-    content:'Coming Soon'; position:absolute; top:.65rem; right:.8rem;
-    font-size:.58rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:999px;
-    padding:2px 8px; color:var(--badge-color);
-  }
-
-  .card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.10s}.card:nth-child(3){animation-delay:.15s}
-  .card:nth-child(4){animation-delay:.20s}.card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.30s}
-  .card:nth-child(n+7){animation-delay:.35s}
-
-  /* Lab / link cards */
-  .lab-card {
-    flex:0 1 420px;
-    position:relative; display:flex; align-items:flex-start; gap:1.1rem;
-    padding:1.3rem 1.4rem 1.2rem; border-radius:18px;
-    background:var(--card-bg); border:1.5px solid var(--card-border);
-    text-decoration:none; color:var(--body-color); overflow:hidden;
-    transition:transform .22s cubic-bezier(.22,.68,0,1.2),border-color .2s,box-shadow .2s,background .4s;
-    animation:riseUp .5s ease both; cursor:pointer;
-  }
-  .lab-card:hover { transform:translateY(-5px) scale(1.015); border-color:var(--card-border-h); box-shadow:0 10px 32px var(--card-shadow); }
-  .lab-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:18px 18px 0 0; background:var(--accent); }
-  .lab-icon  { font-size:2.4rem; flex-shrink:0; line-height:1; margin-top:2px; }
-  .lab-body  { flex:1; min-width:0; }
-  .lab-title { font-family:'Fredoka One',cursive; font-size:1.15rem; color:var(--accent); line-height:1.2; margin-bottom:4px; }
-  .lab-desc  { font-size:.78rem; color:var(--card-desc); font-weight:600; line-height:1.45; word-break:break-word; }
-  .lab-meta  { display:flex; gap:6px; flex-wrap:wrap; margin-top:.55rem; }
-  .lab-tag   { font-size:.6rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; background:var(--badge-bg); color:var(--badge-color); border:1px solid var(--badge-border); }
-
-  /* Footer */
-  .site-footer { position:relative; z-index:1; background:var(--footer-bg); border-top:1px solid var(--footer-border); padding:2rem max(1rem, 4vw); margin-top:3rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; transition:background .4s,border-color .4s; }
-  .site-footer::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--grad-bar); }
-  .footer-logo { display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem; }
-  .footer-logo img { height:36px; width:auto; border-radius:8px; opacity:.75; }
-  .footer-logo span { font-family:'Fredoka One',cursive; font-size:1rem; color:var(--footer-name); transition:color .4s; }
-  .footer-tagline { font-size:.82rem; font-weight:700; color:var(--footer-tag); letter-spacing:.03em; font-style:italic; text-align:center; transition:color .4s; }
-  .footer-copy    { font-size:.72rem; color:var(--footer-copy); font-weight:600; letter-spacing:.04em; margin-top:.2rem; text-align:center; transition:color .4s; }
-
-  #back-to-top { display:none; position:fixed; bottom:1.5rem; right:1.5rem; z-index:99; background:var(--back-top-bg); color:var(--back-top-c); border:none; border-radius:12px; width:44px; height:44px; font-size:1.2rem; font-weight:900; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.25); transition:background .2s,transform .2s,color .4s; align-items:center; justify-content:center; }
-  #back-to-top:hover { transform:translateY(-3px); filter:brightness(1.1); }
-
-  /* Zoom control */
-  #zoom-btn { position:fixed; bottom:1.5rem; left:1.5rem; z-index:99; background:var(--back-top-bg); color:var(--back-top-c); border:none; border-radius:12px; min-width:44px; height:44px; padding:0 12px; font-family:'Fredoka One',cursive; font-size:.95rem; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.25); display:flex; align-items:center; gap:7px; transition:background .2s,transform .2s,color .4s; }
-  #zoom-btn:hover { transform:translateY(-3px); filter:brightness(1.1); }
-  .zoom-dots { display:flex; gap:3px; }
-  .zoom-dot { width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.32; }
-  .zoom-dot.on { opacity:1; }
-  html.zoom-1 { font-size:115%; }
-  html.zoom-2 { font-size:130%; }
-  html.zoom-3 { font-size:150%; }
-
-  @media (max-width:700px) {
-    .grid .card, .lab-card { flex:0 1 100%; }
-  }
-  @media (max-width:640px) {
-    .cycle-divider { flex-wrap:wrap; justify-content:center; }
-    .cycle-divider-label { width:100%; text-align:center; }
-    .cycle-divider-line { display:none; }
-    .site-header { flex-direction:column; align-items:flex-start; gap:.5rem; }
-    .welcome { flex-direction:column; align-items:flex-start; }
-    #zoom-btn, #back-to-top { bottom:1rem; }
-    #zoom-btn { left:1rem; }
-    #back-to-top { right:1rem; }
-  }
-
-
-  /* ═══════════════════════════════════════════
-     COMPUTER CLUB additions (Nov 6, 2026)
-  ═══════════════════════════════════════════ */
-  body.theme-night { --good:#69DB7C; --bad:#FF6B6B; --input-bg:rgba(255,255,255,0.08); --input-c:#fff; }
-  body.theme-sunny, body.theme-cloudy, body.theme-nature { --good:#2e7d1a; --bad:#c62828; --input-bg:#ffffff; --input-c:#1c2533; }
-  :root { --bronze:#a8662f; --silver:#5f6b78; --gold:#c9970c; --skills:#1f8a5e; --create:#8340a8; --games:#c0601a; }
-
-  .status-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.6rem; margin:.4rem 0 1rem; min-height:44px; }
-  .panel { background:var(--card-bg); border:1.5px solid var(--card-border); border-radius:18px; padding:1.3rem 1.4rem; transition:background .4s; }
-  .panel p { color:var(--card-desc); font-weight:600; line-height:1.55; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:44px; padding:.6rem 1.2rem; border-radius:12px; border:0; cursor:pointer; font:800 1rem 'Nunito',sans-serif; background:var(--top-badge-bg); color:var(--top-badge-c); text-decoration:none; transition:transform .15s, filter .15s; }
-  .btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
-  .btn.ghost { background:transparent; color:var(--body-color); border:2px solid var(--top-badge-bg); }
-  .btn:disabled { opacity:.5; cursor:default; transform:none; }
-  .row-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; margin-top:1rem; }
-  .hidden { display:none !important; }
-  .good { color:var(--good); } .bad { color:var(--bad); }
-
-  .levels { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; }
-  .lvl-btn { flex:0 1 220px; min-height:44px; border:0; border-radius:14px; cursor:pointer; padding:.9rem 1rem; color:#fff; font:800 1.05rem 'Nunito',sans-serif; box-shadow:inset 0 -4px 0 rgba(0,0,0,.2); transition:transform .12s; }
-  .lvl-btn small { display:block; font-weight:700; font-size:.85rem; margin-top:.2rem; opacity:.95; }
-  .lvl-btn:hover, .lvl-btn:focus-visible { transform:translateY(-2px); }
-  .lvl-btn.bronze { background:var(--bronze); } .lvl-btn.silver { background:var(--silver); } .lvl-btn.gold { background:var(--gold); color:#1a1300; }
-
-  kbd { font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; background:#fff; color:#1e2a3a; border:2px solid #c5cfdb; border-bottom-width:4px; border-radius:8px; padding:.15rem .55rem; min-width:2.1rem; text-align:center; display:inline-block; }
-
-  .strand { display:inline-block; font-size:.62rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; color:#fff; }
-  .strand.skills { background:var(--skills); } .strand.create { background:var(--create); } .strand.games { background:var(--games); }
-
-  .field { width:100%; min-height:48px; padding:.6rem .9rem; border-radius:12px; border:2px solid var(--card-border-h); background:var(--input-bg); color:var(--input-c); font:700 1.1rem 'Nunito',sans-serif; }
-  .field:focus { outline:3px solid var(--top-badge-bg); outline-offset:1px; }
-  .msg { min-height:1.6rem; font-weight:800; margin-top:.7rem; text-align:center; }
-
-  #code-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55; transition: opacity 0.5s; }
-  .card.static { cursor: default; }
-  .card.static:hover { transform: none; box-shadow: none; border-color: var(--card-border); }
-  .step-num { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--top-badge-bg); color:var(--top-badge-c); font-family:'Fredoka One',cursive; font-size:1.3rem; margin-bottom:.7rem; }
-  .card .btn { margin-top:.9rem; font-size:.9rem; }
-  .card-note { font-size:.72rem; font-weight:700; color:var(--card-desc); margin-top:.5rem; }
-  .level-note { text-align:center; color:var(--card-desc); font-weight:700; font-size:.85rem; margin-top:.9rem; }
-  .board-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
-  .board-grid .panel { flex:0 1 420px; }
-  .panel h3 { font-family:'Fredoka One',cursive; font-weight:400; font-size:1.15rem; margin-bottom:.6rem; color:var(--cycle-color); }
-  .board { list-style:none; counter-reset:rank; }
-  .board li { counter-increment:rank; display:flex; justify-content:space-between; gap:.6rem; padding:.45rem .2rem; border-bottom:1px solid var(--card-border); font-weight:700; }
-  .board li::before { content:counter(rank) '.'; width:1.8rem; color:var(--section-lbl); }
-  .board li span:first-of-type { flex:1; min-width:0; word-break:break-word; }
-  .badge-shelf { display:flex; flex-wrap:wrap; gap:.6rem; }
-  .badge-item { flex:0 1 150px; text-align:center; padding:.7rem .5rem; border-radius:14px; border:1.5px solid var(--card-border); font-weight:800; font-size:.8rem; }
-  .badge-item .ico { display:block; font-size:2rem; margin-bottom:.2rem; }
-  .badge-item.locked { opacity:.35; filter:grayscale(1); }
-  .teacher-link { display:block; text-align:center; margin-top:2rem; }
-  .board-grid .panel.wide { flex:1 1 100%; }
-  .mini { font-size:.78rem; margin:-.3rem 0 .6rem; }
-  .lab-card.locked { opacity:.46; pointer-events:none; cursor:default; }
-  .club-banner { max-width:760px; margin:0 auto 1rem; text-align:center; font-weight:800; padding:.7rem 1rem; border-radius:14px; border:1.5px solid var(--card-border); background:var(--card-bg); }
-  .club-banner.open { border-color:var(--good); color:var(--good); }
-  .club-banner.closed { color:var(--card-desc); }
-  .card.locked { opacity:.46; pointer-events:none; cursor:default; padding-top:2.1rem; }
-  .card.locked::after {
-    content:attr(data-lock); position:absolute; top:.65rem; right:.8rem;
-    font-size:.58rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:999px;
-    padding:2px 8px; color:var(--badge-color);
-  }
-  .board.nocount li::before, .board li.empty::before { content:none; }
-  .board li.me { background:var(--badge-bg); border-radius:10px; }
-  .board li.gap { justify-content:center; color:var(--section-lbl); }
-  .board li.gap::before { content:''; width:0; }
-  .board .sub { font-size:.75rem; color:var(--card-desc); font-weight:700; margin-left:.3rem; }
-  .xp-board li { font-size:1rem; padding:.55rem .3rem; }
-  .battle-row { margin:.55rem 0; }
-  .battle-row .lbl { display:flex; justify-content:space-between; font-weight:800; font-size:.9rem; margin-bottom:.25rem; }
-  .battle-track { height:18px; border-radius:999px; background:var(--card-border); overflow:hidden; }
-  .battle-fill { height:100%; background:var(--top-badge-bg); border-radius:999px; transition:width .8s ease; }
-  .std-mini { margin-bottom:.7rem; }
-  .std-mini h4 { font-family:'Fredoka One',cursive; font-weight:400; font-size:.95rem; color:var(--section-lbl); margin-bottom:.2rem; }
-  .rules li { margin:.35rem 0 .35rem 1.1rem; font-weight:700; color:var(--card-desc); font-size:.9rem; }
-
+  /* Standings */
+  .note-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--club-tint); border-radius: var(--radius-card); }
+  .note-strip .round-icon { margin: 0; width: 3.25rem; height: 3.25rem; background: var(--card); font-size: 1.625rem; }
+  .note-strip p { flex: 1 1 18rem; }
+  .board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
+  .board-grid .wide { grid-column: 1 / -1; }
+  @media (min-width: 68rem) { .board-grid .xp-panel { grid-row: span 2; } }
+  .mini { margin-bottom: .5rem; color: var(--ink-soft); }
+  .board li.me { background: var(--club-tint); border-radius: 8px; }
+  .board li.gap { justify-content: center; color: var(--ink-soft); }
+  .battle-row { margin: .75rem 0; }
+  .battle-row .lbl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; margin-bottom: .25rem; font-weight: 700; }
+  .battle-row .lbl i { margin-right: .375rem; color: var(--gold); }
+  .battle-track { height: 1.125rem; overflow: hidden; background: var(--soon-badge); border-radius: var(--radius-pill); }
+  .battle-fill { height: 100%; background: var(--club); border-radius: var(--radius-pill); transition: width .8s ease; }
+  .std-mini h4 { margin-top: .5rem; font-size: 1rem; color: var(--ink-soft); }
+  .rules { columns: 19rem; column-gap: 2rem; }
+  .rules li { break-inside: avoid; margin: 0 0 .5rem 1.25rem; color: var(--ink-soft); }
+  .badge-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .75rem; }
+  .badge-item { padding: .75rem .5rem; border: 2px solid var(--club); border-radius: var(--radius-card); font-size: .9375rem; font-weight: 700; line-height: 1.3; text-align: center; }
+  .badge-item .ico img { display: block; width: 4rem; height: 4rem; margin: 0 auto .375rem; }
+  .badge-item.locked { border: 1px dashed var(--line-dashed); background: var(--soon-bg); color: var(--ink-muted); }
+  .badge-item.locked .ico img { opacity: .45; filter: grayscale(1); }
+  #myBests { margin-top: 1rem; font-weight: 700; }
+  @media (max-width: 600px) { .badge-shelf { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); } .jump a { flex: 1 1 40%; } }
 </style>
 </head>
-<body class="theme-night">
-<canvas id="code-canvas"></canvas>
-<div class="stars" id="stars"></div>
+<body>
 
-<div class="theme-bar">
-  <button class="theme-btn active" onclick="setTheme('night',this)">🌙 Night</button>
-  <button class="theme-btn" onclick="setTheme('sunny',this)">☀️ Sunny</button>
-  <button class="theme-btn" onclick="setTheme('cloudy',this)">☁️ Cloudy</button>
-  <button class="theme-btn" onclick="setTheme('nature',this)">🌿 Nature</button>
-</div>
-
-<div class="wrapper">
-
-  <div class="site-header">
-    <a class="site-header-logo" href="/">
-      <img src="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" alt="Mr. EdLo Logo">
-      <span>Mr. EdLo's Virtual Classroom</span>
-    </a>
-    <span class="header-badge">Computer Club &nbsp;·&nbsp; Standards 4–6</span>
-  </div>
-
-  <a class="back-link" href="/">← Back to Virtual Classroom</a>
-
-
-  <header>
-    <div class="badge">Standards 4–6 &nbsp;·&nbsp; Every week</div>
-    <img class="title-ico" src="/computer-club/assets/x3-coder.webp" width="104" height="104" alt="">   <!-- until the students' Week 7 club logo -->
-    <h1>Computer Club</h1>
-    <p class="subtitle">Type faster, work smarter, create something cool &amp; win challenges</p>
-  </header>
-
-  <div class="status-bar" id="status"></div>
-  <div class="club-banner" id="clubBanner" role="status"></div>
-
-  <div class="welcome">
-    <div class="welcome-icon">🚀</div>
-    <div class="welcome-text">
-      <strong>Welcome, club members!</strong> Sign in at the start of every club session: that is how your
-      attendance, typing tests and missions get saved. Then warm up on TypingClub for 15 minutes, take on this week's
-      mission for 25, and finish with 5 minutes of show &amp; share.
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/" aria-label="All classes"><i class="ph-bold ph-squares-four" aria-hidden="true"></i><span class="vc-nav-label">All classes</span></a>
+        <a class="vc-nav-link vc-icon-on-phone" href="/computer-club/teacher/" aria-label="Teacher dashboard"><i class="ph-bold ph-chalkboard-teacher" aria-hidden="true"></i><span class="vc-nav-label">Teacher dashboard</span></a>
+      </div>
+    </nav>
+    <div class="vc-hero">
+      <h1 class="vc-page-title">Computer Club</h1>
+      <div class="club-hero-row">
+        <div class="vc-greeting">
+          <img class="vc-balam" src="/assets/mascot/balam.svg" alt="Balam the jaguar, waving" width="52" height="56">
+          <p>Standards 4 to 6. Type faster, work smarter, create something cool and win challenges!</p>
+        </div>
+        <div class="status-bar" id="status"></div>
+      </div>
     </div>
   </div>
+</header>
+
+<main class="vc-main vc-wrap">
+
+  <div class="club-banner" id="clubBanner" role="status"></div>
+
+  <p class="section-note"><strong>Welcome, club members!</strong> Sign in at the start of every club session: that is how your
+    attendance, typing tests and missions get saved. Then warm up on TypingClub for 15 minutes, take on this week's
+    mission for 25, and finish with 5 minutes of show &amp; share.</p>
+
+  <nav class="jump" aria-label="Parts of this page">
+    <a href="#routine"><i class="ph-bold ph-timer" aria-hidden="true"></i>Routine</a>
+    <a href="#challenges"><i class="ph-bold ph-keyboard" aria-hidden="true"></i>Challenges</a>
+    <a href="#missions"><i class="ph-bold ph-target" aria-hidden="true"></i>Missions</a>
+    <a href="#standings"><i class="ph-bold ph-trophy" aria-hidden="true"></i>Standings</a>
+  </nav>
 
   <!-- ════════════════════════════════════════════════
        HOW TO ADD A MISSION: build its page in  missions/NN-mission-name/index.html  (copy the newest mission
@@ -542,50 +117,44 @@
        OPEN/CLOSE: a card opens only while the club is in session AND its mission is switched open.
   ════════════════════════════════════════════════ -->
 
-  <div class="cycle-divider">
-    <span class="cycle-divider-label">⏱️ Our Club Routine · 45 minutes</span>
-    <div class="cycle-divider-line"></div>
-  </div>
+  <h2 class="vc-section-title" id="routine">Our club routine · 45 minutes</h2>
   <div class="grid">
-    <div class="card static">
+    <div class="card step">
       <div class="step-num">1</div>
       <div class="card-title">Warm-up · 15 min</div>
       <div class="card-desc">Practise your next TypingClub lessons. Eyes on the screen, fingers on the home row!</div>
-      <a class="btn" id="tcLink" href="https://howardsmithnazarene.typingclub.com/" target="_blank" rel="noopener" data-timer="Warm-up" data-min="15" data-next="this week's mission">⌨️ Open TypingClub + start 15 min</a>
+      <a class="btn" id="tcLink" href="https://howardsmithnazarene.typingclub.com/" target="_blank" rel="noopener" data-timer="Warm-up" data-min="15" data-next="this week's mission"><i class="ph-bold ph-keyboard" aria-hidden="true"></i>Open TypingClub + start 15 min</a>
       <div class="card-note" id="tcNote">New to TypingClub? Sign in to the club first to get our class join link.</div>
     </div>
-    <div class="card static">
+    <div class="card step">
       <div class="step-num">2</div>
       <div class="card-title">Mission · 25 min</div>
       <div class="card-desc">Open this week's mission, pick your level, and finish the challenge. Your result is saved.</div>
-      <button class="btn" type="button" data-timer="Mission" data-min="25" data-next="Show &amp; Share">⏱️ Start 25 min</button>
+      <button class="btn" type="button" data-timer="Mission" data-min="25" data-next="Show &amp; Share"><i class="ph-bold ph-timer" aria-hidden="true"></i>Start 25 min</button>
     </div>
-    <div class="card static">
+    <div class="card step">
       <div class="step-num">3</div>
       <div class="card-title">Show &amp; Share · 5 min</div>
       <div class="card-desc">Show your work, teach a friend a tip, and check your new badges.</div>
-      <button class="btn" type="button" data-timer="Show &amp; Share" data-min="5" data-next="sign out and see you next week">⏱️ Start 5 min</button>
+      <button class="btn" type="button" data-timer="Show &amp; Share" data-min="5" data-next="sign out and see you next week"><i class="ph-bold ph-timer" aria-hidden="true"></i>Start 5 min</button>
     </div>
   </div>
-  <p class="level-note">Click a button to start its timer. It floats on top of your other tabs (📌 brings it back if you close it),
-    shows in this tab's name, and a soft chime plays when the time is up. <button class="btn ghost" id="soundBtn" style="font-size:.8rem;min-height:36px;padding:.2rem .8rem;margin-left:.4rem"></button></p>
+  <div class="timer-row">
+    <p>Click a button to start its timer. It floats on top of your other tabs (the pin brings it back if you close it),
+      shows in this tab's name, and a soft chime plays when the time is up.</p>
+    <button class="btn ghost" id="soundBtn"></button>
+  </div>
 
-  <div class="cycle-divider">
-    <span class="cycle-divider-label">🏅 Pick Your Level</span>
-    <div class="cycle-divider-line"></div>
-  </div>
+  <h2 class="vc-section-title" id="levels">Pick your level</h2>
   <div class="grid">
-    <div class="card static medal-card"><img class="medal-img" src="/computer-club/assets/l-bronze.webp" width="72" height="72" alt=""><div class="card-title">Bronze</div><div class="card-desc">I'm getting started. I like hints and step-by-step help.</div></div>
-    <div class="card static medal-card"><img class="medal-img" src="/computer-club/assets/l-silver.webp" width="72" height="72" alt=""><div class="card-title">Silver</div><div class="card-desc">I know the basics. I'm ready for fewer hints and more to do.</div></div>
-    <div class="card static medal-card"><img class="medal-img" src="/computer-club/assets/l-gold.webp" width="72" height="72" alt=""><div class="card-title">Gold</div><div class="card-desc">I want the expert challenge: speed rounds and no hints!</div></div>
+    <div class="card medal-card"><img class="medal-img" src="/computer-club/assets/l-bronze.webp" width="72" height="72" alt=""><div class="card-title">Bronze</div><div class="card-desc">I'm getting started. I like hints and step-by-step help.</div></div>
+    <div class="card medal-card"><img class="medal-img" src="/computer-club/assets/l-silver.webp" width="72" height="72" alt=""><div class="card-title">Silver</div><div class="card-desc">I know the basics. I'm ready for fewer hints and more to do.</div></div>
+    <div class="card medal-card"><img class="medal-img" src="/computer-club/assets/l-gold.webp" width="72" height="72" alt=""><div class="card-title">Gold</div><div class="card-desc">I want the expert challenge: speed rounds and no hints!</div></div>
   </div>
-  <p class="level-note">Any member can choose any level. Earn 3 stars, then try the next level up!</p>
+  <p class="muted">Any member can choose any level. Earn 3 stars, then try the next level up!</p>
 
-  <div class="cycle-divider">
-    <span class="cycle-divider-label">🎯 Club Challenges · saved to your record</span>
-    <div class="cycle-divider-line"></div>
-  </div>
-  <div class="grid">
+  <h2 class="vc-section-title" id="challenges">Club challenges · saved to your record</h2>
+  <div class="grid labs">
     <a class="lab-card" id="labTyping" href="/computer-club/typing-test/">
       <div class="lab-icon"><img src="/computer-club/assets/p-typing-test.webp" width="64" height="64" alt=""></div>
       <div class="lab-body">
@@ -604,12 +173,9 @@
     </a>
   </div>
 
-  <div class="cycle-divider">
-    <span class="cycle-divider-label">🗺️ Term Missions</span>
-    <div class="cycle-divider-line"></div>
-  </div>
-  <p class="level-note" id="weekNote" style="margin:-.3rem 0 1rem">Missions open during Computer Club, when Mr. EdLo switches them on.</p>
-  <div class="grid">
+  <h2 class="vc-section-title" id="missions">Term missions</h2>
+  <p class="title-note" id="weekNote">Missions open during Computer Club, when Mr. EdLo switches them on.</p>
+  <div class="grid missions">
     <a class="card mission" data-week="1" data-mission="shortcut-ninja" href="/computer-club/missions/01-shortcut-ninja/">
       <div class="card-num">Week 1</div><div class="card-icon"><img src="/computer-club/assets/m01-shortcut-ninja.webp" width="72" height="72" alt=""></div>
       <div class="card-title">Shortcut Ninja</div>
@@ -674,84 +240,49 @@
     </div>
   </div>
 
-  <div class="cycle-divider" id="standings">
-    <span class="cycle-divider-label">🏆 Club Standings · live</span>
-    <div class="cycle-divider-line"></div>
-  </div>
+  <h2 class="vc-section-title" id="standings">Club standings · live</h2>
   <div id="signedOutBoard" class="note-strip">
-    <div class="note-icon">🔒</div>
-    <div class="note-text"><strong>Sign in to join the race!</strong> Club members see their XP, level and rank, and the club boards. Only club members can see the names.</div>
+    <div class="round-icon"><i class="ph-bold ph-lock-simple" aria-hidden="true"></i></div>
+    <p><strong>Sign in to join the race!</strong> Club members see their XP, level and rank, and the club boards. Only club members can see the names.</p>
   </div>
-  <div id="signedInBoard" class="hidden">
-    <p class="level-note" id="boardUpdated" style="margin:0 0 1rem"></p>
+  <div id="signedInBoard" class="stack hidden">
+    <p class="title-note" id="boardUpdated"></p>
     <div class="board-grid">
-      <div class="panel wide"><h3>⭐ Overall XP · Top 10</h3><ol class="board xp-board nocount" id="boardXp"></ol></div>
-      <div class="panel"><h3>⚔️ Standard vs Standard</h3><p class="mini">Average XP per member, so a small group can win too.</p><div id="boardBattle"></div></div>
-      <div class="panel"><h3>📈 Most Improved Typing</h3><p class="mini">Best speed minus first speed (90%+ accuracy).</p><ol class="board" id="boardImproved"></ol></div>
-      <div class="panel"><h3>⌨️ Fastest Typist per Standard</h3><div id="boardFastest"></div></div>
-      <div class="panel"><h3>🥷 Shortcut Ninja · Gold</h3><ol class="board" id="boardNinja"></ol></div>
-      <div class="panel"><h3>🎯 How to earn XP</h3><ul class="rules" id="xpRules"></ul></div>
+      <div class="panel xp-panel"><h3><i class="ph-bold ph-star" aria-hidden="true"></i>Overall XP · Top 10</h3><ol class="board xp-board nocount" id="boardXp"></ol></div>
+      <div class="panel"><h3><i class="ph-bold ph-sword" aria-hidden="true"></i>Standard vs Standard</h3><p class="mini">Average XP per member, so a small group can win too.</p><div id="boardBattle"></div></div>
+      <div class="panel"><h3><i class="ph-bold ph-chart-line-up" aria-hidden="true"></i>Most Improved Typing</h3><p class="mini">Best speed minus first speed (90%+ accuracy).</p><ol class="board" id="boardImproved"></ol></div>
+      <div class="panel"><h3><i class="ph-bold ph-keyboard" aria-hidden="true"></i>Fastest Typist per Standard</h3><div id="boardFastest"></div></div>
+      <div class="panel"><h3><i class="ph-bold ph-target" aria-hidden="true"></i>Shortcut Ninja · Gold</h3><ol class="board" id="boardNinja"></ol></div>
+      <div class="panel wide"><h3><i class="ph-bold ph-lightbulb" aria-hidden="true"></i>How to earn XP</h3><ul class="rules" id="xpRules"></ul></div>
     </div>
-    <div class="panel" style="margin-top:1rem">
-      <h3>My badges</h3>
+    <div class="panel">
+      <h3><i class="ph-bold ph-medal" aria-hidden="true"></i>My badges</h3>
       <div class="badge-shelf" id="myBadges"></div>
-      <p id="myBests" style="margin-top:.8rem"></p>
+      <p id="myBests"></p>
     </div>
   </div>
 
-  <a class="back-link teacher-link" href="/computer-club/teacher/">🧑‍🏫 Teacher dashboard</a>
+</main>
 
-</div><!-- /wrapper -->
-
-<footer class="site-footer">
-  <div class="footer-logo">
-    <img src="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" alt="Mr. EdLo Logo">
-    <span>Mr. EdLo's Virtual Classroom</span>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Computer Club · Belize</span>
+    <span>© 2026 · All rights reserved</span>
   </div>
-  <p class="footer-tagline">Explore, discover, and learn something new every day!</p>
-  <p class="footer-copy">© 2026 Mr. EdLo's Virtual Classroom — Computer Club · Belize · All rights reserved.</p>
 </footer>
 
 <button id="zoom-btn" title="Change text size" aria-label="Change text size">
+  <i class="ph-bold ph-text-aa" aria-hidden="true"></i>
   <span id="zoom-label">A</span>
   <span class="zoom-dots">
     <span class="zoom-dot on"></span><span class="zoom-dot"></span><span class="zoom-dot"></span><span class="zoom-dot"></span>
   </span>
 </button>
 
-<button id="back-to-top" title="Back to top" aria-label="Back to top">↑</button>
+<button id="back-to-top" title="Back to top" aria-label="Back to top"><i class="ph-bold ph-arrow-up" aria-hidden="true"></i></button>
 
 
 <script>
-
-/* Stars */
-const sc = document.getElementById('stars');
-for (let i = 0; i < 80; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  const sz = Math.random()*2.5+1;
-  s.style.cssText = 'width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100)+'%;left:'+(Math.random()*100)+'%;--d:'+(Math.random()*4+2).toFixed(1)+'s;--delay:-'+(Math.random()*6).toFixed(1)+'s;--op:'+(Math.random()*0.4+0.15).toFixed(2)+';';
-  sc.appendChild(s);
-}
-
-/* Theme */
-const THEMES = ['night','sunny','cloudy','nature'];
-function setTheme(theme, btn) {
-  THEMES.forEach(t => document.body.classList.remove('theme-'+t));
-  document.body.classList.add('theme-'+theme);
-  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  try { localStorage.setItem('vc-theme', theme); } catch(e) {}
-}
-(function(){
-  let saved = null;
-  try { saved = localStorage.getItem('vc-theme'); } catch(e) {}
-  if (saved && THEMES.includes(saved)) {
-    THEMES.forEach(t => document.body.classList.remove('theme-'+t));
-    document.body.classList.add('theme-'+saved);
-    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(saved)));
-  }
-})();
 
 /* Zoom */
 const ZOOM_LABELS = ['A','A+','A++','A+++'];
@@ -777,55 +308,9 @@ const topBtn = document.getElementById('back-to-top');
 window.addEventListener('scroll', () => { topBtn.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
 topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
-/* Floating code field */
-const canvas = document.getElementById('code-canvas');
-const ctx    = canvas.getContext('2d');
-const GLYPHS = ['{ }','< >','</>','( )','[ ]',';','=','==','if','for','01','10','▶','#','&&','++','//','fn'];
-let W, H, bits;
-
-function getCodeColor() {
-  return getComputedStyle(document.body).getPropertyValue('--mol-color').trim() || 'rgba(32,201,151,0.25)';
-}
-function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-function initBits(n) {
-  bits = [];
-  for (let i=0;i<n;i++) bits.push({
-    x: Math.random()*W,
-    y: Math.random()*H,
-    vx: (Math.random()-.5)*.22,
-    vy: (Math.random()-.5)*.22,
-    size: Math.random()*14+11,
-    g: GLYPHS[Math.floor(Math.random()*GLYPHS.length)],
-    a: Math.random()*0.5+0.3
-  });
-}
-function drawBits() {
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle = getCodeColor();
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  bits.forEach(b => {
-    ctx.globalAlpha = b.a;
-    ctx.font = '700 ' + b.size + "px 'Courier New', monospace";
-    ctx.fillText(b.g, b.x, b.y);
-  });
-  ctx.globalAlpha = 1;
-}
-function updateBits() {
-  bits.forEach(b => {
-    b.x += b.vx; b.y += b.vy;
-    if (b.x < -30) b.x = W+30; if (b.x > W+30) b.x = -30;
-    if (b.y < -20) b.y = H+20; if (b.y > H+20) b.y = -20;
-  });
-}
-function loop() { updateBits(); drawBits(); requestAnimationFrame(loop); }
-
-resize(); initBits(38); loop();
-window.addEventListener('resize', () => { resize(); initBits(38); });
-
-
 </script>
-<script src="/computer-club/club.js"></script>
+<script src="/vc-mascot.js?v=2026-12-11"></script>
+<script src="/computer-club/club.js?v=2026-12-15"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -852,12 +337,12 @@ window.addEventListener('resize', () => { resize(); initBits(38); });
     var banner = $('clubBanner');
     banner.className = 'club-banner ' + (open ? 'open' : 'closed');
     banner.textContent = open
-      ? '🟢 Computer Club is in session until ' + CC.untilText(st) + '. Open missions are unlocked!'
-      : '🔴 Computer Club is closed. Missions and typing tests open during club time.';
+      ? 'Computer Club is in session until ' + CC.untilText(st) + '. Open missions are unlocked!'
+      : 'Computer Club is closed. Missions and typing tests open during club time.';
     cards.forEach(function (c) {
       if (c.tagName !== 'A' && !c.getAttribute('data-href')) return;          // not built yet: stays "Coming soon"
       var ok = CC.missionOpen(st, c.getAttribute('data-mission'));
-      lockLink(c, !ok, open ? '🔒 Locked' : '🔒 Club closed');
+      lockLink(c, !ok, open ? 'Locked' : 'Club closed');
     });
     lockLink($('labTyping'), !open, '');
     // "This week's mission" = the newest mission that is open right now
@@ -923,7 +408,9 @@ window.addEventListener('resize', () => { resize(); initBits(38); });
     st.battle.forEach(function (b, i) {
       var row = el('div', 'battle-row');
       var lbl = el('div', 'lbl');
-      lbl.appendChild(el('span', '', (i === 0 && b.avg > 0 ? '👑 ' : '') + 'Standard ' + b.standard));
+      var std = el('span', '', 'Standard ' + b.standard);
+      if (i === 0 && b.avg > 0) CC.label(std, 'crown', 'Standard ' + b.standard);
+      lbl.appendChild(std);
       lbl.appendChild(el('span', '', b.avg + ' XP avg · ' + b.members + (b.members === 1 ? ' member' : ' members')));
       var tr = el('div', 'battle-track'); var fill = el('div', 'battle-fill');
       fill.style.width = Math.round(b.avg / max * 100) + '%';

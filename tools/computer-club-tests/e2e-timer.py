@@ -26,12 +26,12 @@ async def main():
         await pg.click('button[data-timer="Mission"]'); await pg.wait_for_timeout(1200)
         print('pill:', (await pg.inner_text('.cc-timer')).replace('\n',' '))
         await pg.screenshot(path='shots/timer-pill.png')
-        # follow to mission page; then make it end in 2 s
+        # follow to mission page; then make it end in 6 s (time for a slow reload + the click)
         await pg.goto(SITE+'/computer-club/missions/01-shortcut-ninja/'); await pg.wait_for_timeout(800)
         print('pill on mission page:', (await pg.inner_text('.cc-timer')).replace('\n',' '))
         await pg.mouse.click(5,400)
-        await pg.evaluate("(()=>{const t=JSON.parse(localStorage.getItem('cc-timer')); t.end=Date.now()+61000-59000; localStorage.setItem('cc-timer',JSON.stringify(t));})()")
-        await pg.reload(); await pg.mouse.click(5,400); await pg.wait_for_timeout(3500)
+        await pg.evaluate("(()=>{const t=JSON.parse(localStorage.getItem('cc-timer')); t.end=Date.now()+6000; localStorage.setItem('cc-timer',JSON.stringify(t));})()")
+        await pg.reload(); await pg.mouse.click(5,400); await pg.wait_for_timeout(6500)
         print('flash:', (await pg.inner_text('.cc-flash')).replace('\n',' | ') if await pg.locator('.cc-flash').count() else 'NONE', '| osc', await pg.evaluate('__snd.osc'), '| pill hidden:', await pg.evaluate("document.querySelector('.cc-timer').classList.contains('cc-hidden')"))
         await pg.screenshot(path='shots/flash.png')
         await pg.click('.cc-flash'); 

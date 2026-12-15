@@ -8,9 +8,9 @@ async def main():
         ctx=await b.new_context(viewport={'width':1280,'height':900}); await ctx.route(PROD+'/**', route)
         pg=await ctx.new_page()
         await pg.goto(SITE+'/'); await pg.wait_for_timeout(2500)
-        await pg.locator('p.section-label:has-text("Clubs")').scroll_into_view_if_needed(); await pg.wait_for_timeout(800)
+        await pg.locator('#h-clubs').scroll_into_view_if_needed(); await pg.wait_for_timeout(800)
         await pg.screenshot(path='shots/home-club.png')
-        await pg.click('a.grade-card[href="/computer-club/"]'); await pg.wait_for_url(SITE+'/computer-club/')
+        await pg.click('a.vc-button[href="/computer-club/"]'); await pg.wait_for_url(SITE+'/computer-club/')
         # sign in Carla, go offline, play, recover -> chip should clear without reload of waiting
         await pg.goto(SITE+'/computer-club/sign-in/'); await pg.fill('#codeInput','BYTE7'); await pg.click('#codeBtn')
         await pg.click('.name-btn:has-text("Carla M.")'); await pg.keyboard.type('5555'); await pg.wait_for_url(SITE+'/computer-club/')

@@ -4,7 +4,8 @@
  *
  *  The ONE shared JS file for the club pages (the same exception as
  *  /edlo-utils.js: it exists only because sign-in and unsent results
- *  must carry from page to page). Every page's CSS and page JS stay inline.
+ *  must carry from page to page). The look of everything drawn here is in
+ *  /computer-club/club.css (Dec 15, 2026); each page's own JS stays inline.
  *
  *  Talks ONLY to the "computer-club-records" Worker — never to edlo-lms or
  *  edlo-gemini — so the club cannot affect class logins or grading.
@@ -25,12 +26,13 @@
  *    CC.statusChip(el, nextUrl)      → fills el with "Signed in as …" or a Sign in button
  *    CC.toastBadges(badges)          → shows a badge pop-up
  *    CC.img(name, size) / CC.badgeIcon(badge, size) / CC.levelIcon(level, size)
- *                                    → <img> from /computer-club/assets/ (badge: emoji if no picture)
+ *                                    → <img> from /computer-club/assets/ (badge: medal icon if no picture)
+ *    CC.label(el, icon, text)        → fills el with a Phosphor icon + text (textContent: safe for names)
  *    CC.refreshProgress()            → reloads the live XP bar now (also runs every 60 s)
  *    CC.cachedStatus() / CC.clubStatus() → { club_open, open_until, open_missions[], week } (cached / fresh)
  *    CC.missionOpen(status, id)      → true only if the club is in session AND that mission is switched open
- *    CC.sound.click(kind) / .chime() / .toggle(buttonEl) → key click, soft time's-up chime, 🔊 on/off (cc-sound)
- *    CC.flash(title, sub)            → big flashing notice ("⏰ Time's up!"), closes itself after 9 s
+ *    CC.sound.click(kind) / .chime() / .toggle(buttonEl) → key click, soft time's-up chime, sound on/off (cc-sound)
+ *    CC.flash(title, sub)            → big flashing notice ("Time's up!"), closes itself after 9 s
  *    CC.timer.start(label, minutes, next) / .stop() → club countdown (cc-timer): a pill on every club page,
  *                                      the countdown in the tab name, and a floating window on top of every tab
  *                                      (call start() inside a click). Chime + flash + flashing tab name at the end.
@@ -39,7 +41,7 @@
  *  and one switch per mission. Pages lock themselves from /status (kept in cc-status); the Apps Script
  *  refuses sign-in, results and typing tests while closed anyway, so the page lock is only the front door.
  *
- *  LIVE XP BAR: on every club page a signed-in student sees a sticky bar under the theme bar:
+ *  LIVE XP BAR: on every club page a signed-in student sees a sticky bar under the page header:
  *  level, XP progress to the next level, rank ("#4 of 22") and the student just ahead.
  *  Each refresh also fires a 'cc-standings' event on window (detail = the /standings answer),
  *  so a page can draw boards without asking the Worker twice. Pages opt out with
@@ -176,7 +178,7 @@
 
 
   // ── Club pictures (computer-club/assets/*.webp, 256×256, transparent) ──────────────────────
-  // Badge id → picture. A badge with no picture here still shows its emoji from the Apps Script.
+  // Badge id → picture. A badge with no picture here shows a medal icon.
   var ASSETS = '/computer-club/assets/';
   var BADGE_IMG = {
     'shortcut-ninja': 'm01-shortcut-ninja', 'know-your-computer': 'm02-know-your-computer',
@@ -198,19 +200,30 @@
     i.decoding = 'async';
     return i;
   }
-  // Picture for a badge ({id, icon, name}); falls back to the emoji in a <span>.
+  // Picture for a badge ({id, icon, name}); falls back to a medal icon.
   function badgeIcon(b, size) {
     var name = b && BADGE_IMG[b.id];
     if (name) return img(name, size || 40, '');
-    var sp = document.createElement('span');
-    sp.className = 'cc-emoji';
-    sp.textContent = (b && b.icon) || '🏅';
-    return sp;
+    var ico = document.createElement('i');
+    ico.className = 'ph-bold ph-medal cc-noimg';
+    ico.setAttribute('aria-hidden', 'true');
+    return ico;
   }
   // Picture for an XP level (1 = Rookie … 6+ = Legend).
   function levelIcon(level, size) {
     var n = Math.max(1, Math.min(Number(level) || 1, LEVEL_IMG.length));
     return img(LEVEL_IMG[n - 1], size || 28, '');
+  }
+
+  // Icon + text inside an element. The text goes in with textContent, so names are always safe.
+  function label(el, icon, text) {
+    el.textContent = '';
+    var i = document.createElement('i');
+    i.className = 'ph-bold ph-' + icon;
+    i.setAttribute('aria-hidden', 'true');
+    el.appendChild(i);
+    el.appendChild(document.createTextNode(text));
+    return el;
   }
 
   function levelKey(s) { return 'cc-last-level::' + s.id; }
@@ -223,13 +236,13 @@
     barEl.setAttribute('aria-label', 'My club progress');
     barEl.innerHTML =                                   // fixed markup only; data goes in with textContent
       '<a class="cc-xp-inner" href="/computer-club/#standings" title="See the club standings">' +
-        '<span class="cc-lvl"><img class="cc-lvl-ico" src="' + ASSETS + 'x1-rookie.webp" width="26" height="26" alt=""><span class="cc-lvl-txt">Lv 1</span></span>' +
+        '<span class="cc-lvl"><img class="cc-lvl-ico" src="' + ASSETS + 'x1-rookie.webp" width="36" height="36" alt=""><span class="cc-lvl-txt">Lv 1</span></span>' +
         '<span class="cc-track"><span class="cc-fill"></span><span class="cc-track-txt">Loading your XP…</span></span>' +
         '<span class="cc-rank"></span>' +
         '<span class="cc-ahead"></span>' +
       '</a>';
-    var themeBar = document.querySelector('.theme-bar');
-    if (themeBar && themeBar.parentNode) themeBar.parentNode.insertBefore(barEl, themeBar.nextSibling);
+    var header = document.querySelector('header.vc-header');
+    if (header && header.parentNode) header.parentNode.insertBefore(barEl, header.nextSibling);
     else document.body.insertBefore(barEl, document.body.firstChild);
     return barEl;
   }
@@ -242,10 +255,11 @@
     barEl.querySelector('.cc-fill').style.width = Math.round(m.into_level / m.per_level * 100) + '%';
     barEl.querySelector('.cc-track-txt').textContent =
       m.xp + ' XP · ' + (m.per_level - m.into_level) + ' to Level ' + (m.level + 1);
-    barEl.querySelector('.cc-rank').textContent = '🏆 #' + m.rank + ' of ' + m.total;
-    barEl.querySelector('.cc-ahead').textContent = m.ahead
-      ? '⬆️ ' + m.ahead.gap + ' XP behind ' + m.ahead.name
-      : (m.rank === 1 ? '👑 You are in first place!' : '');
+    label(barEl.querySelector('.cc-rank'), 'trophy', '#' + m.rank + ' of ' + m.total);
+    var ahead = barEl.querySelector('.cc-ahead');
+    if (m.ahead) label(ahead, 'arrow-up', m.ahead.gap + ' XP behind ' + m.ahead.name);
+    else if (m.rank === 1) label(ahead, 'crown', 'You are in first place!');
+    else ahead.textContent = '';
   }
 
   function refreshProgress() {
@@ -260,7 +274,7 @@
       drawBar(st);
       var last = Number(read(levelKey(s)) || 0);
       if (last && st.me.level > last) {
-        toastBadges([{ icon: '⭐', level: st.me.level, name: 'Level ' + st.me.level + ' · ' + st.me.level_name }], 'Level up!');
+        toastBadges([{ level: st.me.level, name: 'Level ' + st.me.level + ' · ' + st.me.level_name }], 'Level up!');
       }
       write(levelKey(s), String(st.me.level));
       try { window.dispatchEvent(new CustomEvent('cc-standings', { detail: st })); } catch (e) {}
@@ -295,7 +309,7 @@
     if (s) {
       var name = document.createElement('span');
       name.className = 'cc-chip-name';
-      name.textContent = '👤 ' + s.name;                 // textContent only — never innerHTML
+      label(name, 'user', s.name);                        // textContent only, never innerHTML
       var out = document.createElement('button');
       out.type = 'button';
       out.className = 'cc-chip-btn';
@@ -307,14 +321,14 @@
       if (n) {
         var w = document.createElement('span');
         w.className = 'cc-chip-wait';
-        w.textContent = '⏳ ' + n + ' result' + (n === 1 ? '' : 's') + ' waiting to send';
+        label(w, 'hourglass-medium', n + ' result' + (n === 1 ? '' : 's') + ' waiting to send');
         el.appendChild(w);
       }
     } else {
       var a = document.createElement('a');
       a.className = 'cc-chip-btn';
       a.href = '/computer-club/sign-in/?next=' + encodeURIComponent(nextUrl || location.pathname);
-      a.textContent = '🔑 Sign in to save your results';
+      label(a, 'sign-in', 'Sign in to save your results');
       el.appendChild(a);
     }
   }
@@ -338,46 +352,6 @@
     setTimeout(function () { box.classList.add('cc-toast-out'); }, 4500);
     setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 5200);
   }
-
-  // Toast + chip styles live here so every club page shows them the same way.
-  var css = document.createElement('style');
-  css.textContent =
-    '.cc-chip-name{font-weight:800}' +
-    '.cc-chip-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--top-badge-bg);background:transparent;color:inherit;font:800 .85rem Nunito,sans-serif;cursor:pointer;text-decoration:none}' +
-    '.cc-chip-btn:hover{background:var(--top-badge-bg);color:var(--top-badge-c)}' +
-    '.cc-chip-wait{font-size:.8rem;font-weight:700;opacity:.8}' +
-    '.cc-toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);z-index:200;background:var(--top-badge-bg);color:var(--top-badge-c);padding:1rem 1.4rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:700 1rem Nunito,sans-serif;text-align:center;max-width:90vw;animation:ccIn .35s ease}' +
-    '.cc-toast strong{display:block;font-family:"Fredoka One",cursive;font-weight:400;font-size:1.3rem;margin-bottom:.2rem}' +
-    '.cc-toast-out{opacity:0;transition:opacity .6s}' +
-    '.cc-xp{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:2px solid var(--top-badge-bg);box-shadow:0 4px 14px rgba(0,0,0,.18)}' +
-    '.cc-xp-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;max-width:1400px;margin:0 auto;padding:.5rem max(1rem,4vw);color:var(--body-color);text-decoration:none;font:800 .88rem Nunito,sans-serif}' +
-    '.cc-lvl{display:inline-flex;align-items:center;gap:.35rem;background:var(--top-badge-bg);color:var(--top-badge-c);border-radius:999px;padding:.15rem .8rem .15rem .25rem;font-family:"Fredoka One",cursive;font-weight:400;white-space:nowrap}' +
-    '.cc-lvl-ico{width:26px;height:26px;display:block}' +
-    '.cc-toast-item{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.3rem}' +
-    '.cc-toast-item .cc-img{width:44px;height:44px;flex-shrink:0}' +
-    '.cc-toast-item .cc-emoji{font-size:1.8rem;line-height:1}' +
-    '.cc-track{position:relative;flex:1 1 220px;min-width:160px;height:26px;border-radius:999px;background:var(--card-bg);border:1.5px solid var(--card-border-h);overflow:hidden}' +
-    '.cc-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--top-badge-bg);opacity:.85;transition:width .8s ease}' +
-    '.cc-track-txt{position:relative;display:block;text-align:center;line-height:23px;font-size:.8rem;text-shadow:0 0 4px var(--bg)}' +
-    '.cc-rank{white-space:nowrap}' +
-    '.cc-ahead{color:var(--cycle-color)}' +
-    '@media (max-width:480px){.cc-xp-inner{font-size:.8rem;gap:.35rem .7rem}.cc-track{flex-basis:100%;order:3}}' +
-    '.cc-hidden{display:none!important}' +
-    '.cc-timer{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:.6rem;background:var(--card-bg);backdrop-filter:blur(8px);border:2px solid var(--top-badge-bg);color:var(--body-color);border-radius:999px;padding:.35rem .5rem .35rem 1rem;font:800 .9rem Nunito,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)}' +
-    '.cc-timer-time{font-family:"Fredoka One",cursive;font-weight:400;font-size:1.25rem;min-width:3.2em;text-align:center;color:var(--cycle-color)}' +
-    '.cc-timer-low{animation:ccPulse 1s ease-in-out infinite}' +
-    '.cc-timer-pin{background:transparent!important;border:2px solid var(--top-badge-bg)!important;font-size:.95rem}' +
-    '.cc-timer-x{width:36px;height:36px;border-radius:50%;border:0;background:var(--top-badge-bg);color:var(--top-badge-c);font-weight:900;cursor:pointer}' +
-    '@keyframes ccPulse{50%{box-shadow:0 0 0 6px rgba(255,90,90,.35)}}' +
-    '.cc-flash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;background:rgba(0,0,0,.72);color:#fff;cursor:pointer;animation:ccFlash .5s ease-in-out 0s 4 alternate}' +
-    '.cc-flash-title{font-family:"Fredoka One",cursive;font-size:clamp(2.6rem,10vw,6rem);line-height:1.1;color:#FFD43B;text-shadow:0 4px 30px rgba(0,0,0,.5)}' +
-    '.cc-flash-sub{font:800 clamp(1.1rem,3vw,1.8rem) Nunito,sans-serif;margin-top:.8rem;max-width:900px}' +
-    '.cc-flash-hint{font:700 .9rem Nunito,sans-serif;opacity:.7;margin-top:1.4rem}' +
-    '@keyframes ccFlash{from{background:rgba(0,0,0,.72)}to{background:rgba(255,212,59,.35)}}' +
-    '@media (max-width:480px){.cc-timer{bottom:.6rem;font-size:.8rem}}' +
-    '@keyframes ccIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}';
-  document.head.appendChild(css);
-
 
   // ── Sounds (Web Audio, made in code: no sound files) ──
   // Browsers only allow sound after the student clicks or types on the page, so the audio is
@@ -430,11 +404,11 @@
     });
   }
 
-  // A 🔊 on/off button; el = an empty <button>.
+  // A sound on/off button; el = an empty <button>.
   function soundToggle(el) {
     if (!el) return;
     function draw() {
-      el.textContent = soundOn() ? '🔊 Sound: on' : '🔇 Sound: off';
+      label(el, soundOn() ? 'speaker-high' : 'speaker-slash', soundOn() ? 'Sound: on' : 'Sound: off');
       el.setAttribute('aria-pressed', soundOn() ? 'true' : 'false');
     }
     el.type = 'button';
@@ -443,12 +417,14 @@
   }
 
   // ── Flashing notice ("Time's up!") — big, on top of the page, closes itself ──
-  function flash(title, sub) {
+  function flash(title, sub, icon) {
     var old = document.querySelector('.cc-flash');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var box = document.createElement('div');
     box.className = 'cc-flash';
     box.setAttribute('role', 'alert');
+    var ic = document.createElement('i'); ic.className = 'cc-flash-ico ph-bold ph-' + (icon || 'alarm'); ic.setAttribute('aria-hidden', 'true');
+    box.appendChild(ic);
     var h = document.createElement('div'); h.className = 'cc-flash-title'; h.textContent = title;
     box.appendChild(h);
     if (sub) { var p = document.createElement('div'); p.className = 'cc-flash-sub'; p.textContent = sub; box.appendChild(p); }
@@ -467,7 +443,7 @@
   //    3. a FLOATING WINDOW that stays on top of every tab (Document Picture-in-Picture: Edge/Chrome).
   //       Browsers open it only from a click, so CC.timer.start() must be called inside the click
   //       handler (it also works in the same click that opens TypingClub — tested Nov 6).
-  //       Closing the floating window does not stop the timer; the 📌 button on the pill reopens it.
+  //       Closing the floating window does not stop the timer; the pin button on the pill reopens it.
   var TIMER_KEY = 'cc-timer';
   var timerEl = null, timerTick = null, pipWin = null, baseTitle = document.title, titleFlash = null;
   function readTimer() { try { return JSON.parse(read(TIMER_KEY) || 'null'); } catch (e) { return null; } }
@@ -487,15 +463,15 @@
 
   // ── floating window ──
   var PIP_CSS =
-    'html,body{margin:0;height:100%;background:#0d1f1a;color:#fff;font-family:Nunito,Segoe UI,Arial,sans-serif;overflow:hidden}' +
+    'html,body{margin:0;height:100%;background:#0f2a52;color:#fff;font-family:Lexend,Segoe UI,Arial,sans-serif;overflow:hidden}' +
     '.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}' +
-    '.l{font-weight:800;font-size:15px;opacity:.85}' +
-    '.t{font-weight:900;font-size:46px;line-height:1.05;color:#20C997;font-variant-numeric:tabular-nums;letter-spacing:1px}' +
-    '.low .t{color:#FF8787}' +
+    '.l{font-weight:700;font-size:15px}' +
+    '.t{font-weight:700;font-size:46px;line-height:1.05;color:#ffd25a;font-variant-numeric:tabular-nums;letter-spacing:1px}' +
+    '.low .t{color:#ff9a9a}' +
     '.up{animation:f .5s ease-in-out infinite alternate}' +
-    '.up .t{font-size:30px;color:#FFD43B}' +
-    '.n{font-size:13px;font-weight:700;opacity:.85;margin-top:2px}' +
-    '@keyframes f{from{background:#0d1f1a}to{background:#5c4a00}}';
+    '.up .t{font-size:30px;color:#ffd25a}' +
+    '.n{font-size:14px;margin-top:2px}' +
+    '@keyframes f{from{background:#0f2a52}to{background:#6b4bc4}}';
   function openFloat() {
     if (!canFloat() || pipWin) return;
     try {
@@ -518,14 +494,14 @@
     if (state && state.up) {
       box.className = 'w up';
       d.getElementById('l').textContent = state.label;
-      d.getElementById('t').textContent = '⏰ Time\'s up!';
+      d.getElementById('t').textContent = 'Time\'s up!';
       d.getElementById('n').textContent = state.next ? 'Next: ' + state.next : '';
       return;
     }
     if (!t) return;
     var left = t.end - Date.now();
     box.className = 'w' + (left <= 60000 ? ' low' : '');
-    d.getElementById('l').textContent = '⏱️ ' + t.label;
+    d.getElementById('l').textContent = t.label;
     d.getElementById('t').textContent = mmss(left);
     d.getElementById('n').textContent = t.next ? 'Next: ' + t.next : '';
   }
@@ -551,15 +527,15 @@
       timerEl.className = 'cc-timer';
       timerEl.setAttribute('role', 'timer');
       timerEl.innerHTML = '<span class="cc-timer-label"></span><b class="cc-timer-time"></b>' +
-                          (canFloat() ? '<button type="button" class="cc-timer-x cc-timer-pin" aria-label="Show the timer on top of every tab" title="Show on top of every tab">📌</button>' : '') +
-                          '<button type="button" class="cc-timer-x" aria-label="Stop timer" title="Stop timer">✕</button>';
+                          (canFloat() ? '<button type="button" class="cc-timer-x cc-timer-pin" aria-label="Show the timer on top of every tab" title="Show on top of every tab"><i class="ph-bold ph-push-pin" aria-hidden="true"></i></button>' : '') +
+                          '<button type="button" class="cc-timer-x" aria-label="Stop timer" title="Stop timer"><i class="ph-bold ph-x" aria-hidden="true"></i></button>';
       timerEl.querySelector('.cc-timer-x:not(.cc-timer-pin)').addEventListener('click', stopTimer);
       var pin = timerEl.querySelector('.cc-timer-pin');
       if (pin) pin.addEventListener('click', openFloat);
       document.body.appendChild(timerEl);
     }
     timerEl.classList.remove('cc-hidden');
-    timerEl.querySelector('.cc-timer-label').textContent = '⏱️ ' + t.label;
+    label(timerEl.querySelector('.cc-timer-label'), 'timer', t.label);
     function tick() {
       var left = t.end - Date.now();
       timerEl.querySelector('.cc-timer-time').textContent = mmss(left);
@@ -573,7 +549,7 @@
         // Only ring if the time ran out recently (not when coming back to the page the next day).
         if (Date.now() - t.end < 10 * 60000) {
           chime();
-          flash('⏰ Time\'s up!', t.label + ' is over.' + (t.next ? ' Next: ' + t.next + '.' : ''));
+          flash('Time\'s up!', t.label + ' is over.' + (t.next ? ' Next: ' + t.next + '.' : ''));
           flashTitle('⏰ TIME\'S UP!');
           drawFloat({ up: true, label: t.label + ' is over', next: t.next });
           setTimeout(closeFloat, 2 * 60000);   // the floating "Time's up" stays 2 minutes
@@ -601,6 +577,7 @@
     refreshProgress: refreshProgress,
     sound: { click: click, chime: chime, on: soundOn, toggle: soundToggle },
     flash: flash,
+    label: label,
     timer: { start: startTimer, stop: stopTimer, current: readTimer },
     cachedStatus: cachedStatus,
     clubStatus: clubStatus,
