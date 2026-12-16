@@ -331,6 +331,7 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
 .vc-header .subtitle { margin: 0; color: var(--on-navy-soft); }
 </style>
 <link rel="stylesheet" href="/vc-popups.css?v=2026-12-12">
+<script src="/vc-dialog.js?v=2026-12-15"></script>
 </head>
 <body class="theme-night">
 
@@ -673,7 +674,7 @@ document.addEventListener('visibilitychange',handleVisibilityChange);
 /* ═══ SUBMIT-LOCK ═══ */
 function getSavedResult(){ try{ return JSON.parse(localStorage.getItem(QUIZ_KEY)); }catch(e){ return null; } }
 function saveResult(d){ localStorage.setItem(QUIZ_KEY,JSON.stringify(d)); }
-function teacherReset(){ if(confirm('Reset this check on THIS device? The saved result will be cleared.')){ localStorage.removeItem(QUIZ_KEY); location.reload(); } }
+async function teacherReset(){ if(await vcAsk({title:'Reset this check?', text:'The result saved on this computer will be cleared.', icon:'ph-arrow-counter-clockwise', yes:'Reset', danger:true})){ localStorage.removeItem(QUIZ_KEY); location.reload(); } }
 window._savedData=null;
 
 /* ═══ COLLECT ANSWERS ═══ */

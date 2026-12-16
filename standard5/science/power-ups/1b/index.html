@@ -268,6 +268,7 @@
 .vc-header h1.vc-page-title { margin: 0; background: none; -webkit-text-fill-color: currentColor; color: var(--on-navy); animation: none; }
 .vc-header .subtitle { margin: 0; color: var(--on-navy-soft); }
 </style>
+<script src="/vc-dialog.js?v=2026-12-15"></script>
 </head>
 <body class="theme-night">
 
@@ -776,7 +777,7 @@ topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 /* ── Text-to-speech (native, no dependency) ───────────────────── */
 function speakText(text){
-  if (!('speechSynthesis' in window)) { alert('Text-to-speech is not supported in your browser.'); return; }
+  if (!('speechSynthesis' in window)) { vcTell({title:'Reading aloud does not work here', text:'This browser cannot read the words aloud. Try Chrome or Edge.', icon:'ph-speaker-slash'}); return; }
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text.replace(/\bONE\b/g,'one'));
   utter.rate = 0.95; utter.pitch = 1.0;

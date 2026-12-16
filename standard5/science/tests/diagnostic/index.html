@@ -295,6 +295,7 @@ h1{font-family:var(--font-heading);font-size:clamp(1.9rem,5vw,3.1rem);line-heigh
 @media (max-width:600px) { .wrapper { width: 100%; min-width: 0; } .sc-group input { width: 100%; min-width: 0; } }
 </style>
 <link rel="stylesheet" href="/vc-popups.css?v=2026-12-12">
+<script src="/vc-dialog.js?v=2026-12-15"></script>
 </head>
 <body class="theme-night">
 <div class="stars" id="stars"></div>
@@ -926,11 +927,9 @@ function showLockScreen(d){
   pills.forEach(p=>{const el=document.createElement('div');el.className='lock-score-pill';el.innerHTML=`<div class="lsp-label">${p.label}</div><div class="lsp-val">${p.val}</div>`;c.appendChild(el);});
   window._savedData=d; GRADED=d;
 }
-function teacherReset(){
-  const k=prompt('Teacher reset — enter reset code:');
-  if(k===null)return;
-  if(k.trim().toUpperCase()==='RESET-EDLO'){localStorage.removeItem(quizKey());location.reload();}
-  else alert('Incorrect reset code.');
+async function teacherReset(){
+  if(!await vcAskCode({title:'Teacher reset', text:'Type the reset code to clear the result saved on this computer.', icon:'ph-key', yes:'Reset', wrong:'That is not the reset code. Try again.', check:c=>c.toUpperCase()==='RESET-EDLO'})) return;
+  localStorage.removeItem(quizKey());location.reload();
 }
 
 
@@ -1097,8 +1096,8 @@ function lmsFillIdentity(){
 /* Hand the machine to the next student. Drops the site session and re-enters
    the normal login flow with ?next set, so the new student lands back here.
    Each student's own submitted paper stays sealed under his own key. */
-function nextStudent(){
-  if(!confirm('Hand this computer to the next student?\n\nYour result is already saved. The next student signs in with his or her own username.')) return;
+async function nextStudent(){
+  if(!await vcAsk({title:'Hand this computer to the next student?', text:'Your result is already saved. The next student signs in with his or her own username.', icon:'ph-user-switch', yes:'Next student'})) return;
   try{ localStorage.removeItem('vc-session'); }catch(e){}
   location.href='/login/?next='+encodeURIComponent(location.pathname);
 }

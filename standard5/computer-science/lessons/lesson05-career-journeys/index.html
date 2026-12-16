@@ -332,6 +332,7 @@ textarea:focus,input:focus,select:focus{outline:3px solid var(--bd-h);outline-of
 .site-footer a { color: var(--on-navy); }
 .site-footer .reset { border-color: rgba(255,255,255,.4); color: var(--on-navy-soft); }
 </style>
+<script src="/vc-dialog.js?v=2026-12-15"></script>
 </head>
 <body class="theme-night">
 <div class="stars" id="stars"></div>
@@ -666,10 +667,10 @@ const PREVIEW = (function(){
     if(localStorage.getItem("vc-teacher-preview") === PREVIEW_HASH) return true;
   }catch(e){}
   if(q === null) return false;
-  const c = (prompt("Teacher preview: type your teacher code") || "").trim();
-  if(fnv(c) !== PREVIEW_HASH){ if(c) alert("That is not the teacher code. The page opens as normal."); return false; }
-  try{ localStorage.setItem("vc-teacher-preview", PREVIEW_HASH); }catch(e){}
-  return true;
+  /* The page opens as normal behind the box; the right code turns preview on and loads the page again. */
+  vcAskCode({title:"Teacher preview", text:"Type your teacher code to see every part of this lesson. Cancel opens the page as normal.", icon:"ph-key", yes:"Open preview", wrong:"That is not the teacher code. Try again, or press Cancel.", check:c=>fnv(c) === PREVIEW_HASH})
+    .then(ok=>{ if(ok){ try{ localStorage.setItem("vc-teacher-preview", PREVIEW_HASH); }catch(e){} location.reload(); } });
+  return false;
 })();
 const STORE_KEY  = STORE_BASE + "::" + (PREVIEW ? "teacher-preview" : WHO);
 const GUEST_KEY  = STORE_BASE + "::guest";
@@ -1480,7 +1481,7 @@ $("addSprite").onclick = ()=>{
   S.tank.push({costume:c,x:60+Math.floor(Math.random()*28)*10,y:150+Math.floor(Math.random()*8)*10,size:100,behaviors:[],sayStart:"none",onClick:"none",onTouch:"none"});
   edited(); renderEditor();
 };
-$("resetTank").onclick = ()=>{ if(confirm("Start over with only the teacher? (Your challenge ticks stay.)")){ S.tank = STARTER(); S.sceneBg = "park"; edited(); renderEditor(); tank.clear(); $("tankStatus").textContent="Back to the starting program. Press Run."; } };
+$("resetTank").onclick = async ()=>{ if(await vcAsk({title:"Start over with only the teacher?", text:"Your challenge ticks stay.", icon:"ph-arrow-counter-clockwise", yes:"Start over", danger:true})){ S.tank = STARTER(); S.sceneBg = "park"; edited(); renderEditor(); tank.clear(); $("tankStatus").textContent="Back to the starting program. Press Run."; } };
 $("tankRun").onclick = ()=>{
   tank.run(S.tank, S.sceneBg); checkChallengesOnRun();
   $("tankStatus").textContent = S.tank.some(p=>p.onClick!=="none") ? "Running! Try clicking your sprites." : "Running! Events wait until they happen.";
@@ -1564,8 +1565,8 @@ function renderSignin(){
   if(SESSION){
     bar.innerHTML = '<span>✓ Signed in as <b>' + esc(studentName()) + '</b> · your beans 🌱 and quiz result save to your account</span>'
       + '<button type="button" class="btn alt" id="nextStudent">Next student ↪</button>';
-    $("nextStudent").onclick = ()=>{
-      if(!confirm("Hand this computer to the next student?\n\nYour work stays saved under your own name. The next student signs in with his or her own username.")) return;
+    $("nextStudent").onclick = async ()=>{
+      if(!await vcAsk({title:"Hand this computer to the next student?", text:"Your work stays saved under your own name. The next student signs in with his or her own username.", icon:"ph-user-switch", yes:"Next student"})) return;
       try{ localStorage.removeItem("vc-session"); }catch(e){}
       location.href = loginUrl();
     };
@@ -1912,8 +1913,8 @@ function printSlip(){
 }
 
 /* ---------- Teacher reset ---------- */
-$("resetAll").onclick = ()=>{
-  if(confirm("Clear ALL saved answers and quiz results for this student — on this device and on his or her account? This cannot be undone.")){
+$("resetAll").onclick = async ()=>{
+  if(await vcAsk({title:"Clear this student’s work?", text:"This clears ALL saved answers and quiz results for this student, on this computer and on the account.\n\nThis cannot be undone.", icon:"ph-trash", yes:"Clear all", danger:true})){
     try{ localStorage.removeItem(STORE_KEY); }catch(e){}
     if(SYNC) SYNC.clear().then(()=>location.reload()); else location.reload();
   }
