@@ -7,15 +7,53 @@
 <link rel="canonical" href="/standard6/spanish/">
 <title>Page moved — Mr. EdLo's Virtual Classroom</title>
 <script>location.replace('/standard6/spanish/' + location.search + location.hash);</script>
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <style>
-  body{font-family:'Nunito',system-ui,sans-serif;background:#1a1a2e;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;margin:0;}
-  a{color:#FF922B;font-weight:800;text-decoration:none;}
+  /* Page styles only: colours, fonts and sizes come from /vc-site.css (DESIGN-SYSTEM.md).
+     Same floating card on the navy star sky as the login page. */
+  body.vc-header { background-size: 1280px auto; background-position: top center; }
+  .vc-footer { background: none; }
+  .note-main { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: var(--space-5) var(--wrap-pad) var(--space-8); }
+  .note-card { width: 100%; max-width: 480px; padding: 28px; border-radius: var(--radius-card); background: var(--card); color: var(--ink); text-align: center; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+  .note-card :focus-visible { outline-color: var(--aqua-700); }
+  .note-logo { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin: 0 auto var(--space-3); border-radius: 50%; background: var(--navy-900); }
+  .note-card h1 { color: var(--ink); }
+  .note-card .vc-greeting { flex-wrap: wrap; justify-content: center; margin: var(--space-3) 0 var(--space-5); }
+  .note-card .vc-greeting p { flex-basis: 100%; color: var(--ink-soft); font-size: var(--fs-body); text-align: center; }
+  .note-btns { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .note-btns .vc-button { flex: 1 1 160px; }
+  .note-btns .wide { flex-basis: 100%; }
+  @media (max-width: 600px) { .note-card { padding: 20px; } }
 </style>
 </head>
-<body>
-  <div>
-    <p>This page has moved.</p>
-    <p><a href="/standard6/spanish/">Continue to Standard 6 · Spanish →</a></p>
+<body class="vc-header">
+
+<main class="note-main">
+  <div class="note-card">
+    <div class="note-logo"><img src="/assets/logo/logo-mark.svg" alt="Mr. EdLo's Virtual Classroom" width="52" height="52"></div>
+    <h1 class="vc-page-title">This page has moved</h1>
+    <div class="vc-greeting">
+      <img class="vc-balam" src="/assets/mascot/balam.svg" alt="Balam the jaguar, waving" width="52" height="56">
+      <p>It is now in Standard 6.</p>
+    </div>
+    <div class="note-btns">
+      <a class="vc-button wide" href="/standard6/spanish/">Go to Standard 6 Spanish<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
   </div>
+</main>
+
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Belize</span>
+    <span>© 2026</span>
+  </div>
+</footer>
 </body>
 </html>

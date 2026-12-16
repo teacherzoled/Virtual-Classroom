@@ -94,6 +94,11 @@ def main() -> int:
     p.add_argument("--force", action="store_true")
     a = p.parse_args()
 
+    # Windows: the ✓ and ✗ signs below stop the script in a plain terminal unless it prints UTF-8.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
     if not 2 <= a.week <= 30:
         print(f"✗ week must be 2-30 (a new Week 1 is not built this way)", file=sys.stderr)
         return 2
@@ -154,7 +159,8 @@ def main() -> int:
                   f"<title>Week {a.week} · {esc(a.name)} — Mr. EdLo's Virtual Classroom</title>",
                   text, count=1, flags=re.DOTALL)
     text = text.replace('<meta name="robots" content="noindex,nofollow">\n', "")
-    text = re.sub(r"<h1>.*?</h1>", f"<h1>{esc(a.name)}</h1>", text, count=1, flags=re.DOTALL)
+    # A function, not a string: a backslash in the lesson title must stay as typed.
+    text = re.sub(r"(<h1\b[^>]*>).*?</h1>", lambda m: f"{m[1]}{esc(a.name)}</h1>", text, count=1, flags=re.DOTALL)
     text = text.replace(
         '<span class="chip">🔬 Mechanics Lab</span>',
         '<span class="chip">Standard 5 · Science</span>')
@@ -187,7 +193,7 @@ def main() -> int:
         return 1
 
     folder.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    target.write_text(text, encoding="utf-8", newline="\n")
 
     print(f"✓ {target.relative_to(REPO)}")
     print(f"  Week {a.week} · {a.lo} · mechanics: {', '.join(mechanics)}")

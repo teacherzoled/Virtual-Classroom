@@ -20,6 +20,9 @@ would drift apart within a month, and the copy nobody runs is the one that rots.
 - **A dev toolbar** lets you jump to any mechanic at any tier without playing the
   calibration first. Delete that block when copying.
 
+- **New design since Dec 15, 2026** (navy header, `/vc-site.css`), same as Weeks 1 to 3. Text is never under 14px and
+  buttons are at least 44px: keep the `max(…rem,14px)` sizes when copying CSS.
+
 This file (`MECHANICS-BANK.md`) is the index: what each mechanic exercises, what its DATA
 looks like, and when to pick it.
 
@@ -185,7 +188,7 @@ var DATAR = { bronze:[ { title:'Average temperature, Belize City', unit:'°C', t
 ```
 - **The chart is drawn from the numbers** by `chartSVG()` — never an image file. A week
   supplies `labels` + `values` and gets a themed, responsive chart. Charts cannot go stale,
-  cannot arrive unreadable, and recolour with `body.theme-*`.
+  cannot arrive unreadable, and take the page's colours (one look since Dec 2026, no themes).
 - `type:'bar'` compares separate things; `type:'line'` shows change over time. Line charts
   get automatic headroom so a nearly-flat series still shows its shape.
 - viewBox is **320 × 210** and in-chart text is **11 units**, so it renders around 11px on a
