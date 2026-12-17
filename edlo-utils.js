@@ -749,6 +749,9 @@ function vcLessonSync(opts) {
  *     one — judged by the server's version number, never by a computer's clock;
  *   • internet down → keeps working; a small "not saved yet" note shows and it retries
  *     (2, 5, 10, 20, then every 30 s, and at once when the connection comes back);
+ *   • the first request for the server's copy fails → keeps asking (Dec 16, 2026). Until the server has
+ *     answered, nothing here replaces its copy: a blank paper is never sent, and answers typed
+ *     meanwhile are put together with the server's (typed here wins), then the page reloads once;
  *   • test closed, signed out, or server routes missing → stops quietly; the browser copy
  *     carries on as before. Saving never touches marking or the result row.
  *   • the pupil is the signed-in username only (checked by the server from the token).
@@ -776,6 +779,7 @@ var VC_ANS_DEBOUNCE_MS  = 3000;
 var VC_ANS_RETRY_MS     = [2000, 5000, 10000, 20000, 30000];
 var VC_ANS_TIMEOUT_MS   = 12000;
 var VC_ANS_PULL_WAIT_MS = 6000;
+var VC_ANS_LOAD_RETRY_MS = [700, 1500, 3000, 6000, 12000, 30000];
 
 function vcAnswerSync(opts) {
   opts = opts || {};
@@ -787,6 +791,8 @@ function vcAnswerSync(opts) {
   var ready = false, stopped = false, timer = 0, inFlight = false, again = false;
   var fails = 0, conflicts = 0, urgentNext = false, changedSinceLoad = false, warned = false;
   var note = null, noteTimer = 0;
+  var loaded = false;                 /* the server has told us what it holds (or took a save from here) */
+  var loadNow = null;                 /* set by pull(): ask the server for its copy again */
 
   function key() { return typeof opts.storeKey === 'function' ? String(opts.storeKey()) : String(opts.storeKey); }
   function metaKey() { return key() + '::server'; }
@@ -888,13 +894,17 @@ function vcAnswerSync(opts) {
     post('/draft-save', body({ answers: text, baseRev: Number(m.rev) || 0 }), keepalive).then(function (res) {
       inFlight = false;
       if (res.ok) {
-        fails = 0; conflicts = 0;
+        fails = 0; conflicts = 0; loaded = true;
         var m2 = meta();
         m2.rev = res.rev;
         if (sig(get(key())) === s) { m2.dirty = false; m2.sig = s; }
         setMeta(m2);
         if (m2.dirty) schedule(0);
         else if (warned) { warned = false; showNote('saved'); }
+      } else if (res.conflict && !loaded && loadNow) {
+        /* The server holds answers this computer never received (its first request failed).
+           Get them first, never write over them. */
+        loadNow();
       } else if (res.conflict) {
         /* Another computer saved in between. The pupil is working HERE now, so this copy wins:
            take the server's version number and send again (at most 3 times in a row). */
@@ -929,6 +939,30 @@ function vcAnswerSync(opts) {
     });
   }
 
+  /* The server's answers with the ones typed here on top. Works for copies shaped { a: { question: answer } };
+     null = another shape, or nothing to put together. */
+  function together(serverText, localText) {
+    function blank(v) { return v === null || v === undefined || v === ''; }
+    try {
+      var S = JSON.parse(serverText), L = JSON.parse(localText);
+      if (!S || !L || !S.a || !L.a) return null;
+      Object.keys(S.a).forEach(function (k) {
+        var sv = S.a[k], lv = L.a[k];
+        if (Array.isArray(sv) && Array.isArray(lv)) L.a[k] = sv.map(function (x, i) { return blank(lv[i]) ? x : lv[i]; });
+        else if (blank(lv)) L.a[k] = sv;
+      });
+      return JSON.stringify(L);
+    } catch (e) { return null; }
+  }
+  /* Show a newer copy by loading the page again, at most once in 30 s. */
+  function mayReload() {
+    var gk = 'vc-ans-reload::' + key(), last = 0;
+    try { last = Number(sessionStorage.getItem(gk)) || 0; } catch (e) {}
+    if (Date.now() - last <= 30000) return false;
+    try { sessionStorage.setItem(gk, String(Date.now())); } catch (e) {}
+    return true;
+  }
+
   /* Take the server's copy as this computer's draft. */
   function adopt(res) {
     if (res.answers === '' || res.answers === null || res.answers === undefined) del(key());
@@ -948,46 +982,63 @@ function vcAnswerSync(opts) {
           resolve(r);
         }
         setTimeout(function () { finish({ source: 'local', timeout: true }); }, VC_ANS_PULL_WAIT_MS);
-        post('/draft-load', body({})).then(function (res) {
+        var tries = 0, asking = false, again_ = 0;
+        function askLater() {
+          if (stopped || loaded) return;
+          clearTimeout(again_);
+          again_ = setTimeout(ask, VC_ANS_LOAD_RETRY_MS[Math.min(tries, VC_ANS_LOAD_RETRY_MS.length - 1)]);
+          tries++;
+        }
+        function ask() {
+          if (stopped || loaded || asking) return;
+          asking = true; clearTimeout(again_);
+          post('/draft-load', body({})).then(function (res) { asking = false; answer(res); },
+                                             function () { asking = false; askLater(); });   /* offline */
+        }
+        function answer(res) {
           var local = get(key()), m = meta();
           if (!res.ok) {
-            if (final(res)) { stopped = true; if (res.auth) showNote('auth'); }
-            finish({ source: 'local' }); return;
+            if (final(res)) { stopped = true; if (res.auth) showNote('auth'); finish({ source: 'local' }); }
+            else askLater();                       /* server busy */
+            return;
           }
           if (res.submitted) { stopped = true; finish({ source: 'local', submitted: true }); return; }
           if (!res.found) {
             /* Nothing on the server (or it was emptied). Answers on this computer go up. */
-            if (!finished) {
-              m.rev = res.rev || 0;
-              if (sig(local) !== sig('')) m.dirty = true;          /* real answers here → send them */
-              else { m.dirty = false; m.sig = sig(''); }           /* blank paper: nothing to send */
-              setMeta(m);
-            }
+            loaded = true;
+            m.rev = res.rev || 0;
+            if (sig(local) !== sig('')) m.dirty = true;            /* real answers here → send them */
+            else { m.dirty = false; m.sig = sig(''); }             /* blank paper: nothing to send */
+            setMeta(m);
+            if (finished && m.dirty) schedule(0);
             finish({ source: 'local' }); return;
           }
           /* Same version as the server: this computer's copy is the same or newer (dirty) — including a
              "Start fresh" (copy removed, dirty) whose emptying save has not reached the server yet. */
           var localIsCurrent = Number(m.rev) === Number(res.rev) && (local !== null || !!m.dirty);
-          if (localIsCurrent) { finish({ source: 'local' }); return; }   /* same, or newer here (dirty) */
-          if (!finished) { adopt(res); finish({ source: 'server' }); return; }
-          /* The server answered after the questions were already shown (slow internet). If the pupil
-             has not changed anything here yet, reload once so the newer copy from the server shows. */
-          if (!changedSinceLoad) {
-            var gk = 'vc-ans-reload::' + key(), last = 0;
-            try { last = Number(sessionStorage.getItem(gk)) || 0; } catch (e) {}
-            if (Date.now() - last > 30000) {
-              try { sessionStorage.setItem(gk, String(Date.now())); } catch (e) {}
-              adopt(res); location.reload();
-            }
+          if (localIsCurrent) { loaded = true; if (finished && m.dirty) schedule(0); finish({ source: 'local' }); return; }
+          if (!finished) { loaded = true; adopt(res); finish({ source: 'server' }); return; }
+          /* The server answered after the questions were already shown (slow internet). Load the page once
+             more so its copy shows, together with anything typed here meanwhile. */
+          var both = changedSinceLoad ? together(res.answers, local) : null;
+          if (changedSinceLoad && both === null) {                 /* cannot be put together: this copy wins */
+            loaded = true; m.rev = res.rev; m.dirty = true; setMeta(m); schedule(0); return;
           }
-        }, function () { finish({ source: 'local' }); });   /* offline: carry on; saves retry later */
+          if (!mayReload()) { askLater(); return; }
+          loaded = true; adopt(res);
+          if (both !== null) { put(key(), both); setMeta({ rev: res.rev, dirty: true, sig: '' }); }
+          location.reload();
+        }
+        loadNow = ask;
+        ask();
       });
     },
     changed: function () {
       var urgent = urgentNext; urgentNext = false;
       if (stopped) return;
       var m = meta();
-      if (!m.dirty && sig(get(key())) === m.sig) return;    /* nothing new */
+      /* No version known yet = compare with a blank paper, so a blank paper is never sent. */
+      if (!m.dirty && sig(get(key())) === (m.sig === undefined ? sig('') : m.sig)) return;    /* nothing new */
       m.dirty = true; setMeta(m);
       changedSinceLoad = true;
       if (ready && !inFlight && fails === 0) schedule(urgent ? 0 : VC_ANS_DEBOUNCE_MS);
