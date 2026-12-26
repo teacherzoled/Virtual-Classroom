@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Ed Classroom - God in My Situation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <style>
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
+<style>
         /* General Styling & Variables - Updated with Color Psychology */
         :root {
             /* Primary Theme: Original Orange for Branding */
@@ -34,7 +39,7 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Andika', sans-serif;
             background-color: var(--background-main);
             color: var(--text-primary);
             margin: 0;
@@ -60,7 +65,7 @@
         }
 
         .branded-header h1 {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Lexend', serif;
             color: var(--theme-primary);
             font-size: 1.8rem;
             margin: 0;
@@ -129,7 +134,7 @@
         }
 
         #start-view h2 {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Lexend', serif;
             font-size: 2.2rem;
             margin-bottom: 10px;
         }
@@ -161,7 +166,7 @@
 
         #correction-view h2 {
             font-size: 2rem;
-            font-family: 'Playfair Display', serif;
+            font-family: 'Lexend', serif;
             color: var(--feedback-incorrect);
         }
 
@@ -182,7 +187,7 @@
         }
 
         #completion-view h2 {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Lexend', serif;
             font-size: 2.5rem;
             margin: 20px 0 10px;
         }
@@ -265,16 +270,30 @@
             }
         }
     </style>
+<style>
+/* ── New design (Dec 26): navy vc-site.css header and footer around this page; every other rule is the page's own ── */
+body > .vc-header, body > .vc-footer, .vc-legacy-body > .vc-header { align-self: stretch; flex: none; width: auto; }
+.vc-header .vc-nav { padding-bottom: 16px; }
+.vc-footer-msg { font-weight: 700; }
+</style>
 </head>
 <body>
 
     <!-- Branded Header -->
-    <header class="branded-header">
-        <img src="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" alt="Teacher Ed Classroom Logo">
-        <h1>Teacher Ed Classroom</h1>
-    </header>
-
-    <!-- Main Lab Content -->
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard6/" aria-label="Back to Standard 6"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Standard 6</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- Main Lab Content -->
     <main class="main-content">
         <div class="lab-container">
             <!-- Star-Based Progress Bar -->
@@ -316,10 +335,12 @@
     </main>
     
     <!-- Branded Footer -->
-    <footer class="branded-footer">
-        <p>Every challenge you overcome makes you stronger. Keep learning and growing!</p>
-        <p>© 2025 Mr. Edwin's Virtual Classroom — All rights reserved.</p>
-    </footer>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span class="vc-footer-msg">Every challenge you overcome makes you stronger. Keep learning and growing!</span>
+    <span>Mr. EdLo's Virtual Classroom · Standard 6 Scriptures · Belize · © 2026</span>
+  </div>
+</footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {

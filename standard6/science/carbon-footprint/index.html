@@ -4,12 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Carbon Footprint: A Belizean Perspective</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Lilita+One&display=swap" rel="stylesheet">
-    <style>
+    <link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
         /* Base styles from template */
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Andika', sans-serif;
             background-color: #eef2ff; /* Light indigo background */
             color: #1a202c;
             display: flex;
@@ -344,17 +351,29 @@
             }
         }
     </style>
+<style>
+/* ── New design (Dec 26): navy vc-site.css header and footer around this page; every other rule is the page's own ── */
+body > .vc-header, body > .vc-footer, .vc-legacy-body > .vc-header { align-self: stretch; flex: none; width: auto; }
+.vc-header .vc-nav { padding-bottom: 16px; }
+.vc-footer-msg { font-weight: 700; }
+</style>
 </head>
 <body>
 
-    <header class="header">
-        <div class="header-left">
-            <img src="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" alt="Teacher Ed Logo" class="header-logo">
-            <div class="header-title">Teacher Ed Classroom</div>
-        </div>
-    </header>
-
-    <div class="main-content-wrapper">
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard6/science/" aria-label="Back to Science"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Science</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="main-content-wrapper">
         <div class="container">
             <!-- Main Title of the Lesson -->
             <div class="lesson-section border-main" style="border-color: #16a34a;">
@@ -535,10 +554,12 @@
         </div>
     </div>
 
-    <footer class="footer">
-        <p class="font-semibold">Explore, discover, and learn something new every day!</p>
-        <p class="text-xs mt-1">© 2025 Mr. Edwin's Virtual Classroom — All rights reserved.</p>
-    </footer>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span class="vc-footer-msg">Explore, discover, and learn something new every day!</span>
+    <span>Mr. EdLo's Virtual Classroom · Standard 6 Science · Belize · © 2026</span>
+  </div>
+</footer>
 
     <script>
         // Global variables for quiz and drag-and-drop

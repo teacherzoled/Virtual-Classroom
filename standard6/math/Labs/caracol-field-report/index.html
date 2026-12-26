@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Caracol Field Report</title>
-    <style>
+    <link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
+<style>
         /* General Body and Font Styling */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -19,7 +27,7 @@
         }
 
         /* --- HEADER STYLES --- */
-        header {
+        header:not(.vc-header) {
             background-color: #fff3e0; /* Light orange from your site */
             padding: 10px 40px;
             display: flex;
@@ -260,18 +268,18 @@
 
 
         /* --- FOOTER STYLES --- */
-        footer {
+        footer:not(.vc-footer) {
             background-color: #d84315; /* Dark orange from your site */
             color: #ffffff;
             text-align: center;
             padding: 25px;
             line-height: 1.8;
         }
-        footer p {
+        footer:not(.vc-footer) p {
             margin: 0;
             font-size: 1em;
         }
-        footer .copyright {
+        footer:not(.vc-footer) .copyright {
             font-size: 0.9em;
             color: #f5f5f5;
             margin-top: 10px;
@@ -283,15 +291,29 @@
         }
 
     </style>
+<style>
+/* ── New design (Dec 26): navy vc-site.css header and footer around this page; every other rule is the page's own ── */
+body > .vc-header, body > .vc-footer, .vc-legacy-body > .vc-header { align-self: stretch; flex: none; width: auto; }
+.vc-header .vc-nav { padding-bottom: 16px; }
+.vc-footer-msg { font-weight: 700; }
+</style>
 </head>
 <body>
 
 <!-- HEADER -->
-<header>
-    <img src="https://i.postimg.cc/bwyD9j9w/Teacher-ed-Logo.png" alt="Teacher Ed Logo" class="logo" onerror="this.onerror=null;this.src='https://placehold.co/100x50/fff3e0/f57c00?text=Logo';">
-    <span class="header-title">Teacher Ed Classroom</span>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard6/" aria-label="Back to Standard 6"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Standard 6</span></a>
+      </div>
+    </nav>
+  </div>
 </header>
-
 <main>
     <div id="lab-container">
         <!-- PROGRESS BAR -->
@@ -349,9 +371,11 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-    <p>Every challenge you overcome makes you stronger. Keep learning and growing!</p>
-    <p class="copyright">© 2025 Mr. Edwin's Virtual Classroom — All rights reserved.</p>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span class="vc-footer-msg">Every challenge you overcome makes you stronger. Keep learning and growing!</span>
+    <span>Mr. EdLo's Virtual Classroom · Standard 6 Mathematics · Belize · © 2026</span>
+  </div>
 </footer>
 
 <!-- VIDEO MODAL STRUCTURE -->

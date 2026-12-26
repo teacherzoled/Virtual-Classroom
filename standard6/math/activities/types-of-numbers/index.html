@@ -4,12 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interactive Number Explorer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
+<script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config = { theme: { extend: { colors: { slate: tailwind.colors.slate } } } }</script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
+<style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Andika', sans-serif;
         }
         /* Simple transition for the conclusions section */
         #conclusions {
@@ -191,8 +198,29 @@
         .wp-money-gain { background-color: var(--wp-correct-color); }
         .wp-money-loss { background-color: var(--wp-incorrect-color); }
     </style>
+<style>
+/* ── New design (Dec 26): navy vc-site.css header and footer around this page; every other rule is the page's own ── */
+body > .vc-header, body > .vc-footer, .vc-legacy-body > .vc-header { align-self: stretch; flex: none; width: auto; }
+.vc-header .vc-nav { padding-bottom: 16px; }
+.vc-footer-msg { font-weight: 700; }
+</style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-900 flex items-start sm:items-center justify-center min-h-screen py-0 sm:py-10">
+<body>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard6/" aria-label="Back to Standard 6"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Standard 6</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="vc-legacy-body bg-slate-100 dark:bg-slate-900 flex items-start sm:items-center justify-center min-h-screen py-0 sm:py-10">
+
     <div class="bg-white dark:bg-slate-800 p-4 sm:p-8 rounded-none sm:rounded-2xl shadow-lg w-full max-w-5xl sm:mx-4 min-h-screen sm:min-h-0">
         <div class="text-center mb-8">
             <h1 id="main-title" class="text-3xl sm:text-4xl font-bold text-slate-800 dark:text-white">Visualizing Number Types</h1>
@@ -753,5 +781,12 @@
 
         initialize();
     </script>
+</div>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Standard 6 Mathematics · Belize</span>
+    <span>© 2026 · All rights reserved</span>
+  </div>
+</footer>
 </body>
 </html>

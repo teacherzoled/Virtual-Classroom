@@ -4,11 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ciberseguridad en Español — Standard 6 | Interactive Lesson</title>
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <meta name="description" content="Lección interactiva de ciberseguridad para Standard 6. Aprende vocabulario clave, practica oraciones y completa el quiz final. Interactive cybersecurity lesson — Standard 6 Spanish, Belize MoECST curriculum.">
 <meta name="author" content="Standard 6 Spanish — MoECST Belize">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cpath d='M32 8 L52 16 L52 32 C52 43 43 52 32 56 C21 52 12 43 12 32 L12 16 Z' fill='%23F5C842'/%3E%3Cpath d='M32 14 L47 20 L47 32 C47 40 40 47 32 50 C24 47 17 40 17 32 L17 20 Z' fill='%230B1929'/%3E%3Cpath d='M26 32 L30 36 L38 27' stroke='%23F5C842' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230B1929'/%3E%3Cpath d='M90 18 L152 42 L152 90 C152 124 124 150 90 162 C56 150 28 124 28 90 L28 42 Z' fill='%23F5C842'/%3E%3Cpath d='M90 36 L138 56 L138 90 C138 116 116 138 90 148 C64 138 42 116 42 90 L42 56 Z' fill='%230B1929'/%3E%3Cpath d='M72 90 L84 102 L108 76' stroke='%23F5C842' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 /* ═══════════════════════════
@@ -55,7 +60,7 @@ html {
 }
 body {
   min-height: 100vh;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Andika', sans-serif;
   color: var(--text);
   background: var(--navy);
   display: flex;
@@ -87,7 +92,7 @@ body {
 }
 .tb-brand { display: flex; align-items: center; gap: .6rem; }
 .tb-icon  { font-size: 1.5rem; filter: drop-shadow(0 0 10px rgba(245,200,66,.55)); }
-.tb-title { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); letter-spacing: .02em; }
+.tb-title { font-family: 'Lexend', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); letter-spacing: .02em; }
 .tb-counter { font-size: .85rem; color: rgba(255,255,255,.4); font-weight: 500; }
 
 /* ═══════════════════════════
@@ -166,7 +171,7 @@ body {
 }
 .ch-titles { flex: 1; min-width: 0; }
 .ch-phase  { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .7; color: #fff; }
-.ch-title  { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 800; color: #fff; line-height: 1.2; margin-top: .1rem; }
+.ch-title  { font-family: 'Lexend', serif; font-size: 1.35rem; font-weight: 800; color: #fff; line-height: 1.2; margin-top: .1rem; }
 .ch-en     { font-size: .82rem; opacity: .6; font-style: italic; color: #fff; margin-top: .15rem; }
 
 /* ── Card body (scrollable, grows) ── */
@@ -199,7 +204,7 @@ body {
 .btn {
   display: inline-flex; align-items: center; gap: .45rem;
   padding: .65rem 1.4rem; border-radius: 40px; border: none;
-  font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 600;
+  font-family: 'Andika', sans-serif; font-size: .95rem; font-weight: 600;
   cursor: pointer; transition: all .22s; white-space: nowrap; line-height: 1;
 }
 .btn-gold   { background: var(--gold);  color: var(--navy); box-shadow: 0 4px 14px rgba(245,200,66,.35); }
@@ -227,8 +232,8 @@ body {
 }
 .hero-shield { font-size: 5.5rem; filter: drop-shadow(0 0 40px rgba(245,200,66,.5)); animation: shieldPulse 3s ease-in-out infinite; }
 @keyframes shieldPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
-.hero-title  { font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 5vw, 3.6rem); font-weight: 900; color: var(--gold); letter-spacing: -.02em; }
-.hero-sub    { font-family: 'Fraunces', serif; font-size: clamp(1rem, 2.2vw, 1.3rem); color: rgba(255,255,255,.7); font-style: italic; }
+.hero-title  { font-family: 'Lexend', serif; font-size: clamp(2.5rem, 5vw, 3.6rem); font-weight: 900; color: var(--gold); letter-spacing: -.02em; }
+.hero-sub    { font-family: 'Lexend', serif; font-size: clamp(1rem, 2.2vw, 1.3rem); color: rgba(255,255,255,.7); font-style: italic; }
 .hero-en     { font-size: clamp(.85rem, 1.5vw, 1rem); color: var(--engC); font-style: italic; }
 .hero-tags   { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; margin-top: .5rem; }
 .h-tag       { padding: .4rem 1.1rem; border-radius: 22px; font-size: .85rem; font-weight: 600; color: #fff; }
@@ -280,7 +285,7 @@ body {
 }
 .gc:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.13); }
 .gc-emoji  { font-size: 2.6rem; margin-bottom: .65rem; }
-.gc-word   { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 800; margin-bottom: .18rem; }
+.gc-word   { font-family: 'Lexend', serif; font-size: 1.1rem; font-weight: 800; margin-bottom: .18rem; }
 .gc-word-en{ font-size: .8rem; color: var(--engC); font-style: italic; margin-bottom: .65rem; }
 .gc-g      { font-size: .88rem; color: var(--gray); }
 .gc-g-en   { font-size: .78rem; color: var(--engC); font-style: italic; margin-top: .18rem; }
@@ -296,7 +301,7 @@ body {
   border-left: 5px solid var(--green); background: var(--greenBg);
   border-radius: 0 12px 12px 0; padding: 1.1rem 1.4rem; margin-bottom: 1rem;
 }
-.ms-es { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 800; color: var(--green); }
+.ms-es { font-family: 'Lexend', serif; font-size: 1.3rem; font-weight: 800; color: var(--green); }
 .ms-en { font-size: .88rem; color: var(--engC); font-style: italic; margin-top: .3rem; }
 .struct-note {
   background: var(--blueXL); border-radius: 10px;
@@ -312,7 +317,7 @@ body {
 .sb-prompt-en { font-size: .83rem; color: var(--engC); font-style: italic; margin-bottom: .65rem; }
 .sb-inp {
   width: 100%; border: 2px solid #CBD5E1; border-radius: 8px;
-  padding: .65rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 1rem;
+  padding: .65rem 1rem; font-family: 'Andika', sans-serif; font-size: 1rem;
   transition: border-color .2s; background: #fff;
 }
 .sb-inp:focus { outline: none; border-color: var(--blue); }
@@ -422,7 +427,7 @@ body {
   text-align: center; padding: 3rem 2.5rem; gap: 1.2rem;
 }
 .lock-icon  { font-size: 4.5rem; filter: drop-shadow(0 0 24px rgba(245,200,66,.35)); }
-.lock-title { font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 900; color: var(--gold); }
+.lock-title { font-family: 'Lexend', serif; font-size: 1.7rem; font-weight: 900; color: var(--gold); }
 .lock-text  { font-size: 1rem; color: rgba(255,255,255,.6); max-width: 380px; line-height: 1.6; }
 .lock-prog  { background: rgba(255,255,255,.08); border-radius: 12px; padding: 1.2rem 1.8rem; width: 100%; max-width: 380px; }
 .lp-label   { font-size: .85rem; color: rgba(255,255,255,.55); margin-bottom: .55rem; }
@@ -438,7 +443,7 @@ body {
   padding: 1.4rem 2rem 1.2rem;
   flex-shrink: 0;
 }
-.quiz-title    { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 900; color: var(--gold); margin-bottom: .2rem; }
+.quiz-title    { font-family: 'Lexend', serif; font-size: 1.4rem; font-weight: 900; color: var(--gold); margin-bottom: .2rem; }
 .quiz-subtitle { font-size: .9rem; color: rgba(255,255,255,.55); }
 .quiz-prog-wrap { margin-top: .9rem; }
 .quiz-prog-label { font-size: .78rem; color: rgba(255,255,255,.45); margin-bottom: .35rem; }
@@ -473,7 +478,7 @@ body {
 .tf-btn {
   flex: 1; padding: .75rem 1rem; border-radius: 10px;
   border: 2px solid var(--grayL); cursor: pointer;
-  font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+  font-family: 'Andika', sans-serif; font-size: 1rem; font-weight: 600;
   transition: all .18s; background: var(--off);
 }
 .tf-btn:hover:not(.locked) { border-color: var(--blue); background: var(--blueXL); }
@@ -498,7 +503,7 @@ body {
 }
 .res-emoji  { font-size: 4.5rem; animation: pop .6s cubic-bezier(.175,.885,.32,1.275); }
 @keyframes pop { from{transform:scale(0)} to{transform:scale(1)} }
-.res-title  { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: var(--gold); margin: .5rem 0 .2rem; }
+.res-title  { font-family: 'Lexend', serif; font-size: 2rem; font-weight: 900; color: var(--gold); margin: .5rem 0 .2rem; }
 .res-sub    { font-size: .95rem; color: rgba(255,255,255,.6); font-style: italic; margin-bottom: 1.2rem; }
 .score-ring {
   width: 115px; height: 115px; border-radius: 50%;
@@ -507,7 +512,7 @@ body {
   position: relative; margin-bottom: .7rem;
 }
 .score-ring::before { content:''; position:absolute; width:84px; height:84px; border-radius:50%; background:var(--navy); }
-.score-num  { position:relative;z-index:1; font-family:'Fraunces',serif; font-size:1.7rem; font-weight:900; color:var(--gold); }
+.score-num  { position:relative;z-index:1; font-family:'Lexend',serif; font-size:1.7rem; font-weight:900; color:var(--gold); }
 .score-lbl  { position:relative;z-index:1; font-size:.68rem; color:rgba(255,255,255,.5); display:block; line-height:1.1; }
 .res-btns   { display:flex; gap:.75rem; flex-wrap:wrap; justify-content:center; margin-top:.9rem; }
 .bd-section { font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--navy); margin-bottom:.8rem; }
@@ -562,8 +567,28 @@ body {
   .hero-title   { font-size: 2.2rem; }
 }
 </style>
+<style>
+/* ── New design (Dec 26): navy vc-site.css header and footer around this page; every other rule is the page's own ── */
+body > .vc-header, body > .vc-footer, .vc-legacy-body > .vc-header { align-self: stretch; flex: none; width: auto; }
+.vc-header .vc-nav { padding-bottom: 16px; }
+.vc-footer-msg { font-weight: 700; }
+</style>
 </head>
 <body>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard6/spanish/" aria-label="Back to Spanish"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Spanish</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
 
 <!-- Background -->
 <div class="bg-orbs">
@@ -1376,5 +1401,11 @@ document.addEventListener('touchend',   e => {
   refreshDots();
 })();
 </script>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Standard 6 Spanish · Belize</span>
+    <span>© 2026 · All rights reserved</span>
+  </div>
+</footer>
 </body>
 </html>

@@ -4,11 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Action Plan Guide</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
+    <link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Andika', sans-serif;
             background-color: #f0fdf4; /* A very light green background */
         }
         .card {
@@ -40,8 +47,29 @@
             margin-top: 3rem;
         }
     </style>
+<style>
+/* ── New design (Dec 26): navy vc-site.css header and footer around this page; every other rule is the page's own ── */
+body > .vc-header, body > .vc-footer, .vc-legacy-body > .vc-header { align-self: stretch; flex: none; width: auto; }
+.vc-header .vc-nav { padding-bottom: 16px; }
+.vc-footer-msg { font-weight: 700; }
+</style>
 </head>
-<body class="text-gray-800">
+<body>
+<header class="vc-header">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-logo" href="/">
+        <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+        <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+      </a>
+      <div class="vc-nav-links">
+        <a class="vc-nav-link vc-icon-on-phone" href="/standard6/science/" aria-label="Back to Science"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Science</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="vc-legacy-body text-gray-800">
+
 
     <!-- Main Container -->
     <div class="container mx-auto p-4 md:p-8 max-w-4xl">
@@ -198,6 +226,13 @@
 
     </div>
 
+</div>
+<footer class="vc-footer">
+  <div class="vc-wrap vc-footer-row">
+    <span>Mr. EdLo's Virtual Classroom · Standard 6 Science · Belize</span>
+    <span>© 2026 · All rights reserved</span>
+  </div>
+</footer>
 </body>
 </html>
 
