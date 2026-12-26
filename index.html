@@ -117,6 +117,10 @@
       if (typeof vcLogout === 'function') vcLogout();
     });
 
+    /* TESTING (Dec 26, 2026, Edwin): the test account sees both classes open while Standard 6 is reopened
+       for testing. Real pupils keep the lock. Undo this commit when the Standard 6 card is closed again. */
+    if (String(s.username || '').toLowerCase() === 'test.student') return;
+
     var cid = String(s.class_id || '');
     var myGrade = /std\s*-?\s*5/i.test(cid) ? 5 : (/std\s*-?\s*6/i.test(cid) ? 6 : 0);
     if (!myGrade) return;
