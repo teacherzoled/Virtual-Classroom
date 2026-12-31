@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Problem Set 3 — Multiply and Divide · Mr. EdLo</title>
+<title>Problem Set 3 — Multiplication · Mr. EdLo</title>
 <link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
@@ -610,9 +610,7 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
 .hand-in{ margin-top:.5rem; font-size:1rem; font-weight:700; line-height:1.35; color:#7a4a00; }
 .hand-in.ready{ color:#b3261e; }
 .hand-in.done{ color:#1b6e3c; }
-.check-row{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; font-size:1.3rem; font-weight:700; }
-.check-row .answer-input{ width:5.2rem; flex:0 0 auto; text-align:center; padding-left:.4rem; padding-right:.4rem; }
-@media (max-width:640px){ .check-row{ gap:.4rem; font-size:1.1rem; } .check-row .answer-input{ width:3.9rem; } .hand-in{ font-size:.95rem; } }
+@media (max-width:640px){ .hand-in{ font-size:.95rem; } }
 </style>
 <link rel="stylesheet" href="/vc-popups.css?v=2026-12-12">
 <script src="/vc-dialog.js?v=2026-12-15"></script>
@@ -664,7 +662,7 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
     </nav>
     <div class="vc-hero practice-hero">
       <div class="badge">Standard 5 &nbsp;·&nbsp; Mathematics · Cycle 2 · Homework</div>
-      <h1 class="vc-page-title">🏠 Problem Set 3 — Multiply and Divide</h1>
+      <h1 class="vc-page-title">🏠 Problem Set 3 — Multiplication</h1>
       <p class="subtitle">Standard 5 Mathematics · Cycle 2 · Homework · MA 4.37 · <span id="setSize"></span>Due Monday, January 11</p>
     </div>
   </div>
@@ -747,23 +745,19 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
 
 <script>
 /* ═══════════════════════════════════════════ CONFIG ═══════════════════════════════════════════ */
-/* Two entries on the class server: the full set, and Part A only (used when division was not taught in time).
-   Mr. EdLo opens ONE of them on the Teacher Dashboard and the page shows that one. If both are open, the full set wins. */
-const TEST_IDS   = ["sy2627-std5-c2-homework3-math", "sy2627-std5-c2-homework3-math-parta"];
-const SET_ID     = TEST_IDS[0];   /* names the saved draft on this device: the same for both versions */
-let   TEST_ID    = SET_ID;        /* the version that is open: set in loadQuestions(), used for marking */
+const TEST_ID    = "sy2627-std5-c2-homework3-math";
 const QUIZ_KEY   = "vc-quiz-std5-c2-homework3-math-v1";
 const PK_KEY     = 'vc-passkey';
 const WORKER_URL = 'https://edlo-gemini.smartstandardsix.workers.dev/';
 const IDLE_SECONDS = 90;   /* idle-blur; 90s minimum for a maths check so thinking time never blurs */
-let   TOTAL_POINTS = 28;           /* added up again from the questions that arrive */
+let   TOTAL_POINTS = 16;           /* added up again from the questions that arrive */
 const REVEAL_FROM = "2027-01-12";   /* answers + explanations show from this date (device clock; homework only) */
 
 /* ═══ SITE SESSION (from /edlo-utils.js — the same sign-in every Science test uses) ═══ */
 const SUBJECT       = "Mathematics";
 const LO_CODE       = "MA4.37";
 const ACTIVITY_TYPE = "homework";
-const ACTIVITY_NAME = "Std 5 Maths · Cycle 2 Problem Set 3 — Multiply and Divide (homework)";   /* unique — the account lock matches on it */
+const ACTIVITY_NAME = "Std 5 Maths · Cycle 2 Problem Set 3 — Multiplication (homework)";   /* unique — the account lock matches on it */
 const LMS_PEND_KEY  = "vc-lms-pending-std5-c2-homework3-math";
 let LMS = null, LMS_REDIRECT = false;
 if (typeof vcRequireLogin === 'function') {
@@ -872,15 +866,7 @@ function exprFromText(raw){
 }
 /* Dec 31, 2026 — a whole sentence in one box ("12 × 3 = 36") is read from the = sign: the part after it is the answer. */
 function afterEquals(v){ const p=String(v==null?'':v).split('=').map(x=>x.trim()).filter(Boolean); return p.length>1 ? p[p.length-1] : String(v==null?'':v); }
-/* Remainders: "7 r 2", "7R2", "7 remainder 2", "7 rem. 2", "7 and 2 left" → "7 r 2" ; "7 r 0" → "7" ; "7" → "7". */
-function remFromText(raw){
-  let s=afterEquals(raw).toLowerCase().replace(/(\d+)\s*(?:and|with|,)?\s*(\d+)\s*(?:left|over)(?:\s*over)?/g,'$1 r $2').replace(/\b(\d+)\s*(?:remainder|rem|r)\b/g,'$1 r');
-  const out=[]; const re=/(\d+)\s*(?:remainder|rem|r)[\s.:=]*(\d+)/g; let m;
-  while((m=re.exec(s))){ const q=String(+m[1]), r=String(+m[2]); out.push(r==='0'?q:q+' r '+r); }
-  return out.length ? mfOne(out, raw) : numFromText(s);
-}
 function markForm(kind, v){
-  if(kind==='rem')   return remFromText(v);
   if(['num','num-strip'].includes(kind)) v=afterEquals(v);
   if(['num','num-strip','dec','money'].includes(kind)) v=String(v==null?'':v).replace(/(^|[^\d])\.(\d)/g,function(m,p,d){ return p+'0.'+d; });   /* .55 → 0.55 */
   if(kind==='int')   return intFromText(v);
@@ -911,7 +897,6 @@ function rawAnswers(){ const a={}; ITEMS.forEach(it=>{
     else if(it.type!=='mc'){ const el=fibEl(it); a[it.id]=el?(el.dataset.kind==='sci'?mathCanon(el.value):el.value.trim()):''; } }); return a; }
 function answerDisplay(it,raw){
   if(it.type==='mc'){ const i=Number(raw); return (it.options&&it.options[i]!=null)?it.options[i]:'(blank)'; }
-  if(it.show){ const r=Array.isArray(raw)?raw:[]; return it.show.replace(/\{(\d)\}/g,(m,i)=>r[+i]||'__'); }   /* a number sentence with boxes */
   if(it.type==='match'){ const r=Array.isArray(raw)?raw:[]; return it.parts.map((p,i)=>p.label+': '+(p.kind==='money'?'$':'')+(r[i]||'(blank)')).join('  ·  '); }
   return (raw&&raw.length)?raw:'(blank)'; }
 function revealed(){ const d=new Date(); const t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); return t>=REVEAL_FROM; }
@@ -1018,7 +1003,7 @@ function showReview(){ const d=window._savedData; if(!d) return; const box=docum
       nothing is recorded and nothing is locked: the answers stay on screen and the
       student presses "Try Submitting Again" (no need to re-type the code).
    Grading writes nothing on the server, so a retry can never double-count. */
-const DRAFT_BASE = 'vc-draft-' + SET_ID + '-v1';
+const DRAFT_BASE = 'vc-draft-' + TEST_ID + '-v1';
 function draftKey(){ return DRAFT_BASE + (LMS && LMS.username ? '::' + LMS.username : '::guest'); }
 const DRAFT_MAX_AGE = 7*24*60*60*1000;   /* drafts older than a week are thrown away */
 let draftReady = false;                  /* no saving until the old draft has been put back */
@@ -1118,7 +1103,7 @@ function downloadPDF(){
   doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(110,110,110);
   doc.text(pdfText('Howard Smith Nazarene School  |  Standard 5  |  Belize'),pageW/2,y,{align:'center'}); y+=7;
   doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(20,20,40);
-  doc.text(pdfText('Problem Set 3 — Multiply and Divide'),pageW/2,y,{align:'center'}); y+=5;
+  doc.text(pdfText('Problem Set 3 — Multiplication'),pageW/2,y,{align:'center'}); y+=5;
   doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(80,80,100);
   doc.text(pdfText("Mr. EdLo's Virtual Classroom  |  Homework  |  MA 4.37  |  Standard 5"),pageW/2,y,{align:'center'}); y+=9;
   doc.setDrawColor(77,171,247); doc.setLineWidth(0.5); doc.line(margin,y,pageW-margin,y); y+=8;
@@ -1148,7 +1133,7 @@ function downloadPDF(){
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(255,255,255);
     doc.text(pdfText('edlovirtualclassroom.com  ·  Standard 5 Mathematics · Cycle 2 Problem Set 3 (Homework)  ·  Page '+p+' of '+pc),pageW/2,294.5,{align:'center'}); }
   const safe=(d.name||'Student').replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'');
-  doc.save('ProblemSet3_Multiply_Divide_'+safe+'.pdf');
+  doc.save('ProblemSet3_Multiplication_'+safe+'.pdf');
 }
 
 
@@ -1318,15 +1303,7 @@ async function loadQuestions(){
   else if(LMS && typeof vcUnsent==='function' && vcUnsent().length){ vcSendUnsent(); }   /* other results still waiting */
   if(getSavedResult()){ document.getElementById('gateClosed').classList.remove('show'); return; }
   let out;
-  try{
-    let shut=null;
-    for(const id of TEST_IDS){
-      const o=await postJSON({mode:'questions', testId:id},[0,1500,4000],20000), d=(o&&o.body)||{};
-      if(d.ok && d.open){ TEST_ID=id; out=o; break; }
-      if(d.ok && (!shut || (d.opensAt && !shut.body.opensAt))) shut=o;      /* closed: remember the one that has an opening time */
-      out=shut||o;
-    }
-  }
+  try{ out=await postJSON({mode:'questions', testId:TEST_ID},[0,1500,4000],20000); }
   catch(e){ console.error('gate error',e);
     gateShow('⚠️','Could not connect','This device could not reach the class server, so the questions cannot load yet. Check the internet connection and press Reload.',true); return; }
   const data=(out&&out.body)||{};
