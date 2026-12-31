@@ -610,6 +610,15 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
 .hand-in{ margin-top:.5rem; font-size:1rem; font-weight:700; line-height:1.35; color:#7a4a00; }
 .hand-in.ready{ color:#b3261e; }
 .hand-in.done{ color:#1b6e3c; }
+.res-line.wait{ background:#fff4d6; border:1.5px solid #e0b24a; color:#3a2a00; }
+.rs-sofar{ font-size:1.2rem; }
+#resultsSummary{ scroll-margin-top:7rem; }
+.rs-wait{ margin-top:.4rem; font-size:1.05rem; font-weight:700; line-height:1.4; }
+.pdf-big{ font-size:1.15rem; min-height:56px; padding:.8rem 1.6rem; }
+.pdf-tip{ margin:.6rem 0 1rem; font-size:1.05rem; font-weight:700; line-height:1.45; }
+.skill-box{ margin:1.2rem 0; padding:1rem 1.2rem; border-radius:14px; background:#fff; border:1.5px solid #c9d8f0; color:#12263f; text-align:left; }
+.skill-head{ font-family:var(--font-heading); font-weight:700; font-size:1.1rem; }
+.skill-box ul{ margin:.3rem 0 .8rem; padding-left:1.3rem; } .skill-box ul:last-child{ margin-bottom:0; } .skill-box li{ font-size:1.05rem; line-height:1.5; }
 @media (max-width:640px){ .hand-in{ font-size:.95rem; } }
 </style>
 <link rel="stylesheet" href="/vc-popups.css?v=2026-12-12">
@@ -686,11 +695,11 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
   <div class="lock-screen" id="lockScreen">
     <div class="lock-icon"><i class="ph-bold ph-check-circle" aria-hidden="true"></i></div>
     <div class="lock-title">Problem Set Already Submitted</div>
-    <div class="lock-msg">You have already submitted this problem set. Your score is saved below. Download your report or return to Mathematics.</div>
+    <div class="lock-msg">You have already submitted this problem set. Your score is saved below. Download your report and upload it to Google Classroom.</div>
     <div class="lock-scores" id="lockScores"></div>
     <div class="lms-badge" id="lmsLockBadge"></div>
     <div class="lock-btns">
-      <button class="btn-primary" onclick="downloadPDF()"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>Download PDF Report</button>
+      <button class="btn-primary" onclick="downloadPDF()"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>Download my report (PDF)</button>
       <button class="btn-secondary" onclick="nextStudent()"><i class="ph-bold ph-user" aria-hidden="true"></i>Next student</button>
       <a class="btn-secondary" href="/standard5/math/#assessments"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Back to Mathematics</a>
     </div>
@@ -733,7 +742,9 @@ h1 { font-family:var(--font-heading); font-size:clamp(1.9rem,5vw,3.1rem); line-h
     </div>
 
     <div style="text-align:center;margin-top:1rem;display:none;" id="pdfWrap">
-      <button class="btn-primary" onclick="downloadPDF()">📄 Download PDF Report</button>
+      <button class="btn-primary pdf-big" onclick="downloadPDF()">📄 Download my report (PDF)</button>
+      <p class="pdf-tip">Download it now, then upload it to Google Classroom.</p>
+      <div id="skillMount"></div>
       <button class="btn-secondary" onclick="nextStudent()" style="min-height:44px;">👤 Next student</button>
     </div>
   </div>
@@ -751,7 +762,7 @@ const PK_KEY     = 'vc-passkey';
 const WORKER_URL = 'https://edlo-gemini.smartstandardsix.workers.dev/';
 const IDLE_SECONDS = 90;   /* idle-blur; 90s minimum for a maths check so thinking time never blurs */
 let   TOTAL_POINTS = 16;           /* added up again from the questions that arrive */
-const REVEAL_FROM = "2027-01-12";   /* answers + explanations show from this date (device clock; homework only) */
+const REVEAL_FROM = "2027-01-12";   /* THE ONE SETTING: until this date pupils get marks + hints; from it, right answers + explanations. "" = right answers at once */
 
 /* ═══ SITE SESSION (from /edlo-utils.js — the same sign-in every Science test uses) ═══ */
 const SUBJECT       = "Mathematics";
@@ -900,7 +911,7 @@ function answerDisplay(it,raw){
   if(it.type==='match'){ const r=Array.isArray(raw)?raw:[]; return it.parts.map((p,i)=>p.label+': '+(p.kind==='money'?'$':'')+(r[i]||'(blank)')).join('  ·  '); }
   return (raw&&raw.length)?raw:'(blank)'; }
 function revealed(){ const d=new Date(); const t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); return t>=REVEAL_FROM; }
-const REVEAL_TEXT='Answers and explanations open on Tuesday, January 12 — after everyone has handed in.';
+const REVEAL_TEXT='Right answers open on Tuesday, January 12.';
 
 /* ═══ SUBMIT → PASSKEY → GRADE (server-side, KV) ═══ */
 function handleSubmit(){ if(testSubmitted)return; if(QNUMS.filter(qnAnswered).length<QNUMS.length)return; clearTimeout(idleTimer);
@@ -943,7 +954,7 @@ function renderResults(data, answers){
   const disp={}; ITEMS.forEach(it=>{ disp[it.id]=answerDisplay(it, it.type==='mc'?answers[it.id]:raw[it.id]); });
   const earned=data.totalEarned!=null?data.totalEarned:0; const total=data.totalPoints!=null?data.totalPoints:TOTAL_POINTS;
   const pct=Math.round(earned/total*100);
-  window._savedData={ items:ITEMS, name, date:document.getElementById('testDate').value, earned, total, pct, results, disp, anyPending:!!data.anyPending };
+  window._savedData={ items:ITEMS, name, date:document.getElementById('testDate').value, earned, total, pct, results, disp, anyPending:!!data.anyPending, given:answers, raw };
   saveResult(window._savedData);
   lmsSave(window._savedData);          /* -> 'All Results' row keyed to the signed-in username */
   paintResults(window._savedData);
@@ -951,8 +962,59 @@ function renderResults(data, answers){
   document.getElementById('pdfWrap').style.display='block';
   document.getElementById('resultsSummary').scrollIntoView({behavior:'smooth'});
 }
+/* ═══ FEEDBACK (Dec 31, 2026) — one source for the page, the lock screen and the PDF that pupils upload to Google Classroom.
+   Hints, right answers and advice arrive from the class server with the marks (inside "explain"), never before a pupil submits.
+   A written answer the AI has not marked yet is WAITING, not wrong; the saved score and the record-book row do not change. */
+function feedbackOf(d){ const F={}; let also={}, s={};
+  (d.items||[]).forEach(it=>{ const r=(d.results||{})[it.id]||{}; let f={}; try{ const o=JSON.parse(r.explain); if(o && typeof o==='object') f=o; else f={w:String(r.explain||'')}; }catch(e){ f={ai:String(r.explain||'')}; }
+    F[it.id]=f; Object.assign(also,f.also||{}); Object.assign(s,f.s||{}); });
+  Object.keys(also).forEach(id=>{ F[id]=Object.assign({},F[id],also[id]); }); return { F, s }; }
+function reportRows(d){
+  const show=revealed(), {F}=feedbackOf(d), rows=[], results=d.results||{}, given=d.given||{}, raw=d.raw||{};
+  const secret=[]; (d.items||[]).forEach(it=>{ const f=F[it.id]; (Array.isArray(f.a)?f.a:[(results[it.id]||{}).correctAnswer]).forEach(a=>{ a=String(a||'').replace(/,(?=\d{3})/g,''); if(/^\d{2,}$/.test(a)) secret.push(a); }); });
+  const leaks=t=>{ const n=String(t).replace(/,(?=\d{3})/g,'').match(/\d+/g)||[]; return n.some(x=>secret.includes(x)); };
+  const LAB=['a','b','c','d'];
+  (d.items||[]).forEach(it=>{ const r=results[it.id]||{}, f=F[it.id]||{}, base={ id:it.id, skill:it.skill };
+    const note=(ok,g,h,m,right,why)=> ok ? '' : show ? (right?'Right answer: '+right+'. ':'')+(why||'') : 'Hint: '+((m||{})[g]||h||'Read the question again and check your working.');
+    if(it.type==='match'){
+      const g=(given[it.id]||[]).map(x=>String(x==null?'':x).trim()), oks=(f.a||[]).map((a,i)=>g[i]===String(a));
+      if(oks.length===it.parts.length && r.points===oks.length && oks.filter(Boolean).length===r.earned){
+        const rt=String(r.correctAnswer||'').split(/, (?=\([a-d]\))/).map(x=>x.replace(/^\([a-d]\) /,''));
+        it.parts.forEach((p,i)=>rows.push(Object.assign({ no:it.qn+'('+LAB[i]+')', lab:'('+LAB[i]+')', ask:(it.ask||[])[i]||p.label, ans:(raw[it.id]||[])[i]||'(blank)', earned:oks[i]?1:0, points:1, ok:oks[i],
+          note:note(oks[i],g[i],(f.h||[])[i],(f.m||[])[i],rt[i]||f.a[i],(f.w||[])[i]) },base))); return; } }
+    const one={ no:it.id.slice(1).replace(/([a-z])$/,'($1)'), lab:'', ask:Array.isArray(it.ask)?'':(it.ask||''), ans:(d.disp||{})[it.id]||'(blank)', earned:r.earned||0, points:r.points||it.marks, ok:!!r.correct, wait:!!r.pending, long:it.type==='sa' };
+    if(one.wait) one.note='Not marked yet. Mr. EdLo will mark this written answer.';
+    else if(it.type==='sa') one.note = one.ok ? ((f.ai && (show || !leaks(f.ai))) ? f.ai : 'Yes, that is his mistake.') : (show ? (f.w||'')+(f.ai?' '+f.ai:'') : 'Hint: '+(f.h||'Read the question again.'));
+    else one.note=note(one.ok,String(given[it.id]==null?'':given[it.id]).trim(),Array.isArray(f.h)?f.h.join(' '):f.h,Array.isArray(f.m)?{}:f.m,r.correctAnswer,Array.isArray(f.w)?f.w.join(' '):f.w);
+    rows.push(Object.assign(one,base)); });
+  return rows; }
+/* "What you did well" and "What to practise", by skill. A waiting answer is left out of the count. */
+function skillReport(d){ const {s}=feedbackOf(d), by={}, order=[]; let left=0;
+  reportRows(d).forEach(r=>{ if(r.wait){ left+=r.points; return; } if(!by[r.skill]){ by[r.skill]={ name:r.skill, got:0, of:0 }; order.push(by[r.skill]); } by[r.skill].got+=r.earned; by[r.skill].of+=r.points; });
+  const say=k=>k.name+': '+k.got+' out of '+k.of, strong=order.filter(k=>k.got/k.of>=.8), weak=order.filter(k=>k.got/k.of<.8), slip=strong.filter(k=>k.got<k.of);
+  let well=strong.map(say), practise=weak.map(k=>say(k)+'. '+(s[k.name]||''));
+  if(!well.length){ const best=order.slice().sort((a,b)=>b.got/b.of-a.got/a.of)[0]; well=[best&&best.got?'Your best part was '+best.name.toLowerCase()+': '+best.got+' out of '+best.of:'You finished every question and handed in your work']; }
+  if(slip.length) practise=practise.concat(slip.map(k=>k.name+': one small slip. Use the hint and try it again.'.replace('Use the hint',revealed()?'Read the reason':'Use the hint')));
+  if(!practise.length) practise=[left?'All your other answers are right. Keep it up.':'Every answer is right. Well done! Keep checking your answers with an estimate.'];
+  return { well, practise }; }
+function skillBox(d){ const k=skillReport(d), box=document.createElement('div'); box.className='skill-box';
+  [['What you did well',k.well],['What to practise',k.practise]].forEach(([t,l])=>{ const h=document.createElement('div'); h.className='skill-head'; h.textContent=t; const u=document.createElement('ul'); l.forEach(x=>{ const li=document.createElement('li'); li.textContent=x; u.appendChild(li); }); box.append(h,u); });
+  return box; }
+function waiting(d){ const w=(d.items||[]).filter(it=>((d.results||{})[it.id]||{}).pending); const n=w.reduce((a,it)=>a+(it.marks||0),0);
+  return { n, marks:n===1?'1 mark':n+' marks', where:(w.length===1?'question ':'questions ')+w.map(it=>it.id.slice(1).replace(/([a-z])$/,'($1)')).join(', ') }; }
+function scoreHTML(d, extra){ const w=waiting(d);
+  return w.n ? '<div class="rs-total">'+d.earned+' / '+d.total+' <span class="rs-sofar">so far</span></div><div class="rs-wait">⏳ '+w.marks+' still to be marked: '+w.where+'. Mr. EdLo will mark it.</div><div class="rs-pct">'+extra+'</div>'
+             : '<div class="rs-total">'+d.earned+' / '+d.total+'</div><div class="rs-pct">'+d.pct+'%'+(extra?'  ·  '+extra:'')+'</div>'; }
+/* one result line: mark, then a hint (or the right answer) for each part that needs it */
+function fillLine(el,it,rows,head,withAns){
+  const mine=rows.filter(r=>r.id===it.id), wait=mine.some(r=>r.wait), got=mine.reduce((a,r)=>a+r.earned,0), of=mine.reduce((a,r)=>a+r.points,0), ok=got===of;
+  el.classList.remove('ok','no','wait'); el.classList.add('show', wait?'wait':(ok?'ok':'no')); el.textContent='';
+  const m=document.createElement('span'); m.className='rl-mark'; m.textContent=(head||'')+(wait?'⏳ Not marked yet':(ok?'✓ ':'✗ ')+got+'/'+of); el.appendChild(m);
+  const add=t=>{ const x=document.createElement('span'); x.className='rl-exp'; x.textContent=t; el.appendChild(x); };
+  const right=mine.filter(r=>r.ok&&r.lab).map(r=>r.lab); if(!ok && right.length && !withAns) add('Right: '+right.join(' '));
+  mine.forEach(r=>{ if(withAns) add((r.lab?r.lab+' ':'')+'Your answer: '+r.ans+(r.lab?(r.ok?'  ✓':'  ✗'):'')); if(r.note) add((r.lab?r.lab+' ':'')+(r.wait?'Mr. EdLo will mark this written answer.':r.note)); }); }
 function paintResults(d){
-  const show=revealed(); const results=d.results||{};
+  const show=revealed(), rows=reportRows(d), results=d.results||{};
   ITEMS.forEach(it=>{
     const r=results[it.id]||{}; const q=document.querySelector('.question[data-qn="'+it.qn+'"]');
     const correctText=(r.correctAnswer!=null)?String(r.correctAnswer):'';
@@ -964,35 +1026,24 @@ function paintResults(d){
         inp.disabled=true; });
     } else if(it.type==='match'){ it.parts.forEach((p,i)=>{ const el=document.getElementById(it.id+'_'+i); if(el) el.disabled=true; }); }
     else { const el=fibEl(it); if(el) el.disabled=true; }
-    const rl=document.getElementById(it.id+'_res'); rl.classList.remove('ok','no'); rl.classList.add('show', r.pending?'ok':(r.correct?'ok':'no'));
-    let msg='<span class="rl-mark">'+(r.pending?'⏳ ':(r.correct?'✓ ':'✗ '))+(r.earned||0)+'/'+(r.points||it.marks)+'</span>';
-    if(r.pending){ msg+=' &nbsp; Mr. EdLo will mark this written answer.'; }
-    else if(show){
-      if(!r.correct && correctText){ msg+=' &nbsp; Correct answer: '+correctText; }
-      if(r.explain){ const s=document.createElement('span'); s.className='rl-exp'; s.textContent=r.explain; msg+=s.outerHTML; }
-    } else if(!r.correct){ msg+='<span class="hold-note">'+REVEAL_TEXT+'</span>'; }
-    rl.innerHTML=msg;
+    fillLine(document.getElementById(it.id+'_res'),it,rows);
   });
   const sum=document.getElementById('resultsSummary'); sum.style.display='block';
-  sum.innerHTML='<div class="rs-total">'+d.earned+' / '+d.total+'</div><div class="rs-pct">'+d.pct+'%  ·  '+(show?'Feedback shown on each question':REVEAL_TEXT)+(d.anyPending?'<br>⏳ Your written answer (question 6a) will be marked by Mr. EdLo — your score may go up.':'')+'</div>';
+  sum.innerHTML=scoreHTML(d, show?'Right answers are shown under each question.':(rows.some(r=>!r.ok&&!r.wait)?'Hints are under the questions to try again. ':'')+REVEAL_TEXT);
+  const sk=document.getElementById('skillMount'); sk.textContent=''; sk.appendChild(skillBox(d));
 }
 
 /* ═══ LOCK SCREEN ON RELOAD ═══ */
 (function(){ if(LMS_REDIRECT) return; const d=getSavedResult(); if(d){ window._savedData=d; testSubmitted=true;
   document.getElementById('testContainer').style.display='none'; document.getElementById('qProgressWrap').style.display='none';
-  const ls=document.getElementById('lockScreen'); ls.classList.add('show');
-  document.getElementById('lockScores').innerHTML='<div class="results-summary" style="margin:0;"><div class="rs-total">'+d.earned+' / '+d.total+'</div><div class="rs-pct">'+d.pct+'%</div></div>';
-  if(revealed()){ const b=document.createElement('button'); b.className='btn-primary'; b.textContent='👀 See answers & feedback'; b.style.marginTop='1rem';
-    b.onclick=showReview; document.getElementById('lockScores').appendChild(b);
-    const rb=document.createElement('div'); rb.id='reviewBox'; rb.style.cssText='display:none;margin-top:1.2rem;text-align:left;display:none;flex-direction:column;gap:.6rem;'; document.getElementById('lockScores').appendChild(rb); } } })();
-function showReview(){ const d=window._savedData; if(!d) return; const box=document.getElementById('reviewBox'); if(box.childElementCount){ box.style.display='block'; return; }
-  (d.items||[]).forEach(it=>{ const r=(d.results||{})[it.id]||{}; const row=document.createElement('div'); row.className='res-line show '+(r.pending||r.correct?'ok':'no'); row.style.textAlign='left';
-    const h=document.createElement('span'); h.className='rl-mark'; h.textContent='Question '+it.id.slice(1)+'  ·  '+(r.pending?'⏳ ':(r.correct?'✓ ':'✗ '))+(r.earned||0)+'/'+(r.points||it.marks); row.appendChild(h);
-    const add=(t)=>{ const x=document.createElement('span'); x.className='rl-exp'; x.textContent=t; row.appendChild(x); };
-    add('Your answer: '+((d.disp||{})[it.id]||'(blank)'));
-    if(r.pending) add('Mr. EdLo will mark this written answer.'); else { if(!r.correct && r.correctAnswer) add('Correct answer: '+r.correctAnswer); if(r.explain) add(r.explain); }
-    box.appendChild(row); });
-  box.style.display='block'; }
+  const ls=document.getElementById('lockScreen'); ls.classList.add('show'); const box=document.getElementById('lockScores');
+  box.innerHTML='<div class="results-summary" style="margin:0;">'+scoreHTML(d,revealed()?'':REVEAL_TEXT)+'</div>'; box.appendChild(skillBox(d));
+  const b=document.createElement('button'); b.className='btn-secondary'; b.textContent=revealed()?'👀 See answers & feedback':'👀 See my marks and hints'; b.style.marginTop='1rem';
+  b.onclick=showReview; box.appendChild(b);
+  const rb=document.createElement('div'); rb.id='reviewBox'; rb.style.cssText='display:none;margin-top:1.2rem;text-align:left;flex-direction:column;gap:.6rem;'; box.appendChild(rb); } })();
+function showReview(){ const d=window._savedData; if(!d) return; const box=document.getElementById('reviewBox'); if(!box.childElementCount){ const rows=reportRows(d);
+    (d.items||[]).forEach(it=>{ const row=document.createElement('div'); row.className='res-line'; row.style.textAlign='left'; fillLine(row,it,rows,'Question '+it.id.slice(1).replace(/([a-z])$/,'($1)')+'  ·  ',true); box.appendChild(row); }); }
+  box.style.display='flex'; }
 
 /* ═══ RESILIENCE: autosave + retry (added Sept 2026) ═══
    The computer room's internet drops out mid-sitting. Two protections:
@@ -1105,30 +1156,40 @@ function downloadPDF(){
   doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(20,20,40);
   doc.text(pdfText('Problem Set 3 — Multiplication'),pageW/2,y,{align:'center'}); y+=5;
   doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(80,80,100);
-  doc.text(pdfText("Mr. EdLo's Virtual Classroom  |  Homework  |  MA 4.37  |  Standard 5"),pageW/2,y,{align:'center'}); y+=9;
-  doc.setDrawColor(77,171,247); doc.setLineWidth(0.5); doc.line(margin,y,pageW-margin,y); y+=8;
-  doc.setFillColor(240,246,255); doc.setDrawColor(77,171,247); doc.setLineWidth(0.4); doc.roundedRect(margin,y,colW,22,3,3,'FD');
+  doc.text(pdfText("Mr. EdLo's Virtual Classroom  |  Homework  |  MA 4.37  |  Standard 5"),pageW/2,y,{align:'center'}); y+=4;
+  doc.setDrawColor(77,171,247); doc.setLineWidth(0.5); doc.line(margin,y,pageW-margin,y); y+=4;
+  doc.setFillColor(240,246,255); doc.setDrawColor(77,171,247); doc.setLineWidth(0.4); doc.roundedRect(margin,y,colW,15,3,3,'FD');
   doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(40,40,60);
-  doc.text('STUDENT:',margin+5,y+8); doc.setFont('helvetica','normal'); doc.text(pdfText(d.name||'Not entered'),margin+25,y+8);
-  doc.setFont('helvetica','bold'); doc.text('DATE:',margin+5,y+16); doc.setFont('helvetica','normal'); doc.text(pdfText(d.date||''),margin+18,y+16);
-  doc.setFont('helvetica','bold'); doc.text('TEACHER:',pageW/2,y+8); doc.setFont('helvetica','normal'); doc.text(pdfText('Mr. Edwin D. Lopez'),pageW/2+23,y+8);
-  doc.setFont('helvetica','bold'); doc.text('SCHOOL:',pageW/2,y+16); doc.setFont('helvetica','normal'); doc.text(pdfText('Howard Smith Nazarene'),pageW/2+20,y+16);
-  y+=28;
-  doc.setFillColor(240,246,255); doc.setDrawColor(180,210,240); doc.roundedRect(margin,y,colW,14,3,3,'FD');
-  doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(30,70,130);
-  doc.text(pdfText('SCORE: '+(d.earned!=null?d.earned:'-')+' / '+(d.total!=null?d.total:38)+'   ('+(d.pct!=null?d.pct:'-')+'%)'),margin+5,y+9); y+=20;
-  doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(77,171,247); doc.text(revealed()?'YOUR ANSWERS & TEACHER FEEDBACK':'YOUR ANSWERS',margin,y); y+=6;
-  if(!revealed()){ doc.setFont('helvetica','italic'); doc.setFontSize(8); doc.setTextColor(110,110,110); doc.text(pdfText(REVEAL_TEXT),margin,y); y+=6; }
-  const res=d.results||{}, disp=d.disp||{}; const lh=4.6; doc.setFontSize(8);
-  (d.items||ITEMS).forEach(it=>{ const r=res[it.id]||{}; if(y>262){doc.addPage();y=20;}
-    doc.setFont('helvetica','bold'); doc.setTextColor(50,50,80);
-    doc.text(pdfText(it.id.slice(1)+'.  ['+(r.earned||0)+'/'+(r.points||it.marks)+']  '+(r.pending?'Mr. EdLo will mark this':(r.correct?'Correct':'Review'))),margin,y); y+=lh;
-    doc.setFont('helvetica','normal'); doc.setTextColor(80,80,80);
-    doc.splitTextToSize(pdfText('Your answer: '+(disp[it.id]||'(blank)')),colW-4).forEach(l=>{ if(y>272){doc.addPage();y=20;} doc.text(l,margin+3,y); y+=lh; });
-    const SHOW=revealed(); if(SHOW && !r.correct && r.correctAnswer){ doc.splitTextToSize(pdfText('Correct answer: '+r.correctAnswer),colW-4).forEach(l=>{ if(y>272){doc.addPage();y=20;} doc.text(l,margin+3,y); y+=lh; }); }
-    if(SHOW && r.explain && !r.pending){ doc.setFont('helvetica','italic'); doc.setTextColor(80,50,150);
-      doc.splitTextToSize(pdfText('Feedback: '+r.explain),colW-4).forEach(l=>{ if(y>272){doc.addPage();y=20;} doc.text(l,margin+3,y); y+=lh; }); doc.setTextColor(80,80,80); }
-    y+=2; });
+  doc.text('STUDENT:',margin+5,y+6); doc.setFont('helvetica','normal'); doc.text(pdfText(d.name||'Not entered'),margin+25,y+6);
+  doc.setFont('helvetica','bold'); doc.text('DATE:',margin+5,y+11.5); doc.setFont('helvetica','normal'); doc.text(pdfText(d.date||''),margin+18,y+11.5);
+  doc.setFont('helvetica','bold'); doc.text('TEACHER:',pageW/2,y+6); doc.setFont('helvetica','normal'); doc.text(pdfText('Mr. Edwin D. Lopez'),pageW/2+23,y+6);
+  doc.setFont('helvetica','bold'); doc.text('SCHOOL:',pageW/2,y+11.5); doc.setFont('helvetica','normal'); doc.text(pdfText('Howard Smith Nazarene'),pageW/2+20,y+11.5);
+  y+=19;
+  const show=revealed(), w=waiting(d), k=skillReport(d), rows=reportRows(d);
+  const need=h=>{ if(y+h>286){ doc.addPage(); y=18; } };
+  const put=(t,x,wd,sz,st,rgb,lh)=>{ doc.setFont('helvetica',st||'normal'); doc.setFontSize(sz); doc.setTextColor(rgb[0],rgb[1],rgb[2]); const l=doc.splitTextToSize(pdfText(t),wd); l.forEach(s=>{ doc.text(s,x,y); y+=lh; }); return l.length; };
+  const INK=[25,25,40], NAVY=[20,60,120];
+  /* score */
+  doc.setFillColor(240,246,255); doc.setDrawColor(77,171,247); doc.roundedRect(margin,y,colW,w.n?19:13,3,3,'FD'); y+=8.5;
+  put((w.n?'SCORE SO FAR: ':'SCORE: ')+(d.earned!=null?d.earned:'-')+' / '+(d.total!=null?d.total:TOTAL_POINTS)+(w.n?'':'   ('+d.pct+'%)'),margin+5,colW-10,14,'bold',NAVY,6);
+  if(w.n) put(w.marks+' still to be marked: '+w.where+'. Mr. EdLo will mark it.',margin+5,colW-10,10,'bold',INK,6);
+  y+=5;
+  /* summary by skill */
+  [['WHAT YOU DID WELL',k.well],['WHAT TO PRACTISE',k.practise]].forEach(([t,l])=>{ need(14); put(t,margin,colW,10.5,'bold',NAVY,5.4); l.forEach(x=>{ need(10); doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(25,25,40); doc.text('\u00B7',margin+1.5,y); put(x,margin+5,colW-5,10.5,'normal',INK,5); }); y+=2.2; });
+  y+=1; need(20); put(show?'YOUR ANSWERS, WITH THE RIGHT ANSWERS':'YOUR ANSWERS AND HINTS',margin,colW,10.5,'bold',NAVY,2.5);
+  doc.setDrawColor(77,171,247); doc.setLineWidth(.5); doc.line(margin,y,pageW-margin,y); y+=5.6;
+  rows.forEach(r=>{
+    doc.setFont('helvetica','normal'); doc.setFontSize(10);
+    const aL=doc.splitTextToSize(pdfText('Your answer: '+r.ans),r.long?colW-11:57); doc.setFont('helvetica','bolditalic'); const nL=r.note?doc.splitTextToSize(pdfText(r.note),colW-11):[];
+    need((r.long?1+aL.length:Math.max(1,aL.length))*4.5+nL.length*4.5+3);
+    doc.setFont('helvetica','bold'); doc.setTextColor(25,25,40); doc.text(pdfText(r.no),margin,y); doc.text(pdfText(r.ask),margin+11,y);
+    const mk=r.wait?'Not marked yet':r.earned+' / '+r.points+'   '+(r.ok?'Right':'Try again'); doc.setTextColor.apply(doc,r.wait?[120,80,0]:r.ok?[20,100,50]:[170,35,30]); doc.text(mk,pageW-margin,y,{align:'right'});
+    doc.setFont('helvetica','normal'); doc.setTextColor(25,25,40);
+    if(r.long){ y+=4.5; aL.forEach(s=>{ doc.text(s,margin+11,y); y+=4.5; }); } else { aL.forEach((s,i)=>doc.text(s,margin+79,y+i*4.5)); y+=aL.length*4.5; }
+    if(nL.length){ doc.setFont('helvetica','bolditalic'); doc.setTextColor(60,60,80); nL.forEach(s=>{ doc.text(s,margin+11,y); y+=4.5; }); }
+    doc.setDrawColor(205,215,230); doc.setLineWidth(.2); doc.line(margin,y-2.7,pageW-margin,y-2.7); y+=1.9; });
+  if(!show && rows.some(r=>!r.ok&&!r.wait)) need(5);
+  if(!show && rows.some(r=>!r.ok&&!r.wait)) put('Use the hints to try the wrong ones again on paper. '+REVEAL_TEXT,margin,colW,10,'bold',NAVY,5);
   const pc=doc.getNumberOfPages(); for(let p=1;p<=pc;p++){ doc.setPage(p); doc.setFillColor(77,171,247); doc.rect(0,290,210,7,'F');
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(255,255,255);
     doc.text(pdfText('edlovirtualclassroom.com  ·  Standard 5 Mathematics · Cycle 2 Problem Set 3 (Homework)  ·  Page '+p+' of '+pc),pageW/2,294.5,{align:'center'}); }
