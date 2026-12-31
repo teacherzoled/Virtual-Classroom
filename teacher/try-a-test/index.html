@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Try a test — Mr. EdLo's Virtual Classroom</title>
+<link rel="icon" href="/assets/logo/logo-mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
+<style>
+  /* Page styles only: colours, fonts and sizes come from /vc-site.css (DESIGN-SYSTEM.md).
+     Code card, panels, notes, pills and filters are the same as on the Teacher Dashboard. */
+  :root { --good: #1e6b25; --good-tint: #e3f4ea; --warn: var(--pe); --warn-tint: var(--pe-tint); --bad: #b71c1c; --bad-tint: #fdecec; }
+  .muted { color: var(--ink-soft); }
+
+  .gate-screen { flex-grow: 1; display: flex; flex-direction: column; background-size: 1280px auto; background-position: top center; }
+  .gate-mid { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: var(--space-5) var(--wrap-pad) var(--space-8); }
+  .gate-card { width: 100%; max-width: 440px; padding: 28px; background: var(--card); color: var(--ink); border-radius: var(--radius-card); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); text-align: center; }
+  .gate-card :focus-visible { outline-color: var(--aqua-700); }
+  .gate-logo { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin: 0 auto var(--space-3); border-radius: 50%; background: var(--navy-900); }
+  .gate-card h1 { font-size: 30px; line-height: 1.2; }
+  .gate-card label { display: block; margin: var(--space-3) 0; color: var(--ink-soft); }
+  .gate-card input { width: 100%; min-height: 50px; font-size: 18px; text-align: center; }
+  .gate-card .vc-button { width: 100%; min-height: 52px; margin-top: var(--space-4); font-size: 18px; }
+
+  input, select, textarea { max-width: 100%; min-height: var(--touch-min); padding: 8px 12px; border: 2px solid var(--ink-muted); border-radius: var(--radius-button); background: var(--card); color: var(--ink); font: inherit; }
+  textarea { width: 100%; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--aqua-700); outline: 3px solid var(--aqua-300); outline-offset: 0; }
+  .vc-button.plain { background: var(--card); color: var(--aqua-700); box-shadow: inset 0 0 0 2px var(--aqua-700); }
+  .vc-button.plain:hover { background: var(--aqua-100); color: var(--aqua-800); }
+  .vc-button:disabled { background: var(--soon-badge); color: var(--ink-muted); box-shadow: none; cursor: not-allowed; }
+  .note { margin-top: var(--space-4); padding: 12px 14px; border: 2px solid var(--line-dashed); border-radius: var(--radius-button); background: var(--soon-bg); font-weight: 700; overflow-wrap: anywhere; }
+  .note.good { border-color: var(--good); background: var(--good-tint); color: var(--good); }
+  .note.warn { border-color: var(--warn); background: var(--warn-tint); color: #6b4400; }
+  .note.bad { border-color: var(--bad); background: var(--bad-tint); color: var(--bad); }
+  .note ul { margin: 6px 0 0; padding-left: 20px; }
+
+  .panel { min-width: 0; padding: var(--space-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .panel h2 { font-size: var(--fs-section-title); font-weight: 700; line-height: 1.2; }
+  .panel .sub { margin: 6px 0 var(--space-4); color: var(--ink-soft); }
+  .pick { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .pick > div { flex: 0 1 320px; min-width: 0; }
+  .pick input { width: 100%; }
+  .pick label, .written label { display: block; margin-bottom: 4px; font-size: var(--fs-small); font-weight: 700; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .btn-row .big { min-height: 52px; font-size: 18px; }
+  .by-hand { margin-top: var(--space-5); font-weight: 700; }
+  details { margin-top: var(--space-5); border-top: 1px solid var(--line); padding-top: var(--space-4); }
+  summary { min-height: 32px; color: var(--aqua-700); font-weight: 700; cursor: pointer; }
+  details[open] > summary { margin-bottom: var(--space-3); }
+  .written + .written { margin-top: var(--space-5); }
+  .written .rubric { margin-top: 6px; color: var(--ink-soft); font-size: var(--fs-small); }
+
+  /* Results on the left, the students' page on the right (one under the other on small screens) */
+  .bench { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  @media (min-width: 1100px) { .bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bench .stage { position: sticky; top: var(--space-4); } }
+  .stage iframe { display: block; width: 100%; height: min(78vh, 900px); margin-top: var(--space-3); border: 2px solid var(--line-dashed); border-radius: var(--radius-button); background: var(--page); }
+
+  .runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+  .run { padding: 12px 14px; border: 2px solid var(--line-dashed); border-radius: var(--radius-button); background: var(--soon-bg); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .run:hover { border-color: var(--aqua-700); }
+  .run[aria-pressed="true"] { border-color: var(--aqua-700); background: var(--aqua-100); }
+  .run b, .run span { display: block; }
+  .run .score { font-family: var(--font-heading); font-size: 26px; font-weight: 700; line-height: 1.25; }
+  .run span { font-size: var(--fs-small); }
+
+  .tbl-wrap { margin-top: var(--space-4); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 8px 10px; border-bottom: 2px solid var(--navy-900); font-size: var(--fs-small); text-align: left; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  td.num, th.num { text-align: center; white-space: nowrap; }
+  td .more { display: block; margin-top: 4px; color: var(--ink-soft); font-size: var(--fs-small); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 2px solid var(--line-dashed); border-radius: var(--radius-pill); background: var(--soon-bg); color: var(--ink-soft); font-size: var(--fs-small); font-weight: 700; white-space: nowrap; }
+  .pill.ok { border-color: var(--good); background: var(--good-tint); color: var(--good); }
+  .pill.look { border-color: var(--warn); background: var(--warn-tint); color: #6b4400; }
+  .pill.bad { border-color: var(--bad); background: var(--bad-tint); color: var(--bad); }
+
+  @media (max-width: 640px) {
+    .runs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+    .run { padding: 10px 8px; }
+    .run .score { font-size: 20px; }
+    .pill { white-space: normal; }
+    .pill.ok { padding: 4px 8px; font-size: 0; }        /* phones: the tick alone */
+    .pill.ok::before { content: "✓"; font-size: var(--fs-small); }
+    .panel { padding: var(--space-5) var(--space-4); }
+    .gate-card { padding: 20px; }
+    .btn-row .vc-button { flex: 1 1 auto; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="gate-screen vc-header" id="gate">
+  <div class="vc-wrap">
+    <nav class="vc-nav" aria-label="Site">
+      <a class="vc-nav-link" href="/teacher/#tests"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Teacher Dashboard</a>
+    </nav>
+  </div>
+  <div class="gate-mid">
+    <div class="gate-card">
+      <div class="gate-logo"><img src="/assets/logo/logo-mark.svg" alt="Mr. EdLo's Virtual Classroom" width="52" height="52"></div>
+      <h1>Try a test</h1>
+      <label for="gateCode">Enter the teacher code to open this page.</label>
+      <input type="password" id="gateCode" placeholder="Teacher code" autocomplete="off">
+      <button type="button" class="vc-button" id="gateBtn">Open</button>
+      <p class="note bad" id="gateErr" role="alert" hidden></p>
+    </div>
+  </div>
+</div>
+
+<div id="desk" hidden>
+  <header class="vc-header">
+    <div class="vc-wrap">
+      <nav class="vc-nav" aria-label="Site">
+        <a class="vc-logo" href="/">
+          <img src="/assets/logo/logo-mark.svg" alt="" width="44" height="44">
+          <span class="vc-logo-name">Mr. EdLo's Virtual Classroom</span>
+        </a>
+        <div class="vc-nav-links">
+          <a class="vc-nav-link vc-icon-on-phone" href="/teacher/#tests" aria-label="Teacher Dashboard"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span class="vc-nav-label">Teacher Dashboard</span></a>
+        </div>
+      </nav>
+      <div class="vc-hero">
+        <h1 class="vc-page-title">Try a test</h1>
+        <div class="vc-greeting">
+          <img class="vc-balam" src="/assets/mascot/balam.svg" alt="Balam the jaguar, waving" width="52" height="56">
+          <p>Fills in the answers for you and checks the marks.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-main vc-wrap">
+    <section class="panel" aria-labelledby="pickTitle">
+      <h2 id="pickTitle">Choose a test</h2>
+      <p class="sub">Choose the test's answer file: the .json file you paste in Cloudflare. It stays on this computer.
+        The test can stay closed to students, and nothing goes in the record book.</p>
+      <div class="pick">
+        <div>
+          <label for="keyFile">Answer file</label>
+          <input type="file" id="keyFile" accept=".json,application/json">
+        </div>
+        <div>
+          <label for="classCode">This month's class code</label>
+          <input type="text" id="classCode" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <p class="note" id="pickNote" role="status" hidden></p>
+
+      <div id="actions" hidden>
+        <div class="btn-row">
+          <button type="button" class="vc-button big" id="btnAll"><i class="ph-bold ph-play-circle" aria-hidden="true"></i>Check everything</button>
+        </div>
+        <p class="muted" style="margin-top:8px">Hands the test in three times: all right, all wrong and mixed.</p>
+
+        <p class="by-hand">Or fill it in and look around yourself</p>
+        <div class="btn-row" style="margin-top:8px">
+          <button type="button" class="vc-button plain" data-fill="right"><i class="ph-bold ph-check" aria-hidden="true"></i>All right</button>
+          <button type="button" class="vc-button plain" data-fill="wrong"><i class="ph-bold ph-x" aria-hidden="true"></i>All wrong</button>
+          <button type="button" class="vc-button plain" data-fill="mixed"><i class="ph-bold ph-shuffle" aria-hidden="true"></i>Mixed</button>
+          <button type="button" class="vc-button plain" data-fill="none"><i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i>Empty page</button>
+        </div>
+
+        <details id="writtenBox" hidden>
+          <summary>Written answers (marked by AI)</summary>
+          <div id="writtenRows"></div>
+        </details>
+
+        <details id="realBox">
+          <summary>Save one real result in the record book</summary>
+          <p class="muted">Only to check that a result reaches the record book. It fills in all right answers, hands the test in as test.student and saves a real row. Delete that row afterwards.</p>
+          <div class="btn-row"><button type="button" class="vc-button plain" id="btnReal"><i class="ph-bold ph-floppy-disk" aria-hidden="true"></i>Hand in and save a real row</button></div>
+          <p class="note" id="realNote" role="status" hidden></p>
+        </details>
+
+        <details id="addrBox">
+          <summary>Page address</summary>
+          <div class="pick"><div style="flex-basis:640px">
+            <label for="pagePath">The students' page for this test</label>
+            <input type="text" id="pagePath" placeholder="/standard5/…/" autocomplete="off" spellcheck="false">
+          </div></div>
+        </details>
+      </div>
+    </section>
+
+    <div class="bench" id="bench" hidden>
+      <section class="panel" aria-labelledby="resTitle">
+        <h2 id="resTitle">Results</h2>
+        <p class="note" id="busy" role="status" hidden></p>
+        <div class="note" id="verdict" role="status" hidden></div>
+        <div class="runs" id="runs" hidden></div>
+        <div id="rows"></div>
+      </section>
+      <section class="panel stage" aria-labelledby="stageTitle">
+        <h2 id="stageTitle">The students' page</h2>
+        <p class="muted"><b id="stageShows"></b> This is the real page, with the saving switched off. You can change answers and press Submit yourself.</p>
+        <div id="stage"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="vc-footer">
+    <div class="vc-wrap vc-footer-row">
+      <span>Mr. EdLo's Virtual Classroom · Belize</span>
+      <span>© 2026</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   TRY A TEST (Dec 31, 2026) — teacher-only
+   Loads the REAL student page of a test in a frame, fills it in, hands it in and compares the
+   marks with the marks it should get.
+
+   • The answers come from the test's KV file, which the teacher chooses on his own computer. It is
+     read here in the browser and never sent anywhere. This file is public and holds no question,
+     answer or code, so without the answer file the page can do nothing.
+   • Marking is the real thing: the page's own "grade" call goes to edlo-gemini unchanged, with the
+     class code, and is marked against the entry in Cloudflare. A test can be marked while closed.
+     No Worker change was needed. If the test is open, the live questions are used too.
+   • install() runs in the frame before any script of the student page. It gives the page its own
+     empty storage and a pretend sign-in as test.student, and answers every edlo-lms call here, so
+     nothing is saved anywhere. The one exception is the "real row" button: only /save-result goes
+     out, as test.student.
+   • The teacher code only opens this page and lists which tests are open (mode "tests").
+   • Focus warnings (leaving the tab) are off in the frame. Everything else is the student page.
+   NEW TEST PAGE? Add one line to PAGES below.
+   ══════════════════════════════════════════════════════════════ */
+var GEMINI = 'https://edlo-gemini.smartstandardsix.workers.dev/';
+var LMS = 'https://edlo-lms.smartstandardsix.workers.dev';
+var TEST_USER = 'test.student';
+var PAGES = {
+  'sy2627-std5-c1-classwork1-math': '/standard5/math/classwork/c1-classwork1/',
+  'sy2627-std5-c1-classwork2-math': '/standard5/math/classwork/c1-classwork2/',
+  'sy2627-std5-c2-classwork1-cards-math': '/standard5/math/classwork/c2-classwork1-cards/',
+  'sy2627-std5-c2-classwork1-math': '/standard5/math/classwork/c2-classwork1/',
+  'sy2627-std5-c1-homework1-math': '/standard5/math/homework/c1-set1/',
+  'sy2627-std5-c2-homework1-math': '/standard5/math/homework/c2-set1/',
+  'sy2627-std5-c2-homework2-math': '/standard5/math/homework/c2-set2/',
+  'sy2627-std5-c2-homework3-math': '/standard5/math/homework/c2-set3/',
+  'sy2627-std5-c1-unit1-math': '/standard5/math/tests/c1-unit1/',
+  'sy2627-std5-c1-unit2-math': '/standard5/math/tests/c1-unit2/',
+  'sy2627-std5-c1-adaptquiz-science': '/standard5/science/quizzes/c1-adaptation/',
+  'sy2627-std5-c2-quiz-science': '/standard5/science/quizzes/c2-solar-system/',
+  'sy2627-std5-c3-quiz-science': '/standard5/science/quizzes/c3-reflection-refraction/',
+  'sy2627-std5-c4-quiz-science': '/standard5/science/quizzes/c4-digital-citizenship/',
+  'sy2627-std5-c1-science': '/standard5/science/tests/c1-review/',
+  'sy2627-std5-c1-unit1-science': '/standard5/science/tests/c1-unit1/',
+  'sy2627-std5-c1-unit2-science': '/standard5/science/tests/c1-unit2/',
+  'sy2627-std5-c2-science': '/standard5/science/tests/c2-review/',
+  'sy2627-std5-c2-unit1-science': '/standard5/science/tests/c2-unit1/',
+  'sy2627-std5-c2-unit2-science': '/standard5/science/tests/c2-unit2/',
+  'sy2627-std5-c3-science': '/standard5/science/tests/c3-review/',
+  'sy2627-std5-c3-unit1-science': '/standard5/science/tests/c3-unit1/',
+  'sy2627-std5-c3-unit2-science': '/standard5/science/tests/c3-unit2/',
+  'sy2627-std5-c4-science': '/standard5/science/tests/c4-review/',
+  'sy2627-std5-c4-unit1-science': '/standard5/science/tests/c4-unit1/',
+  'sy2627-std5-c4-unit2-science': '/standard5/science/tests/c4-unit2/',
+  'sy2627-std5-diag-science': '/standard5/science/tests/diagnostic/'
+};
+
+var TESTS = [], T = null;   /* T = the chosen test: { testId, title, questions, items, samples, open } */
+var RUN = null, DONE = {};
+var RUN_NAMES = { right: 'All right', wrong: 'All wrong', mixed: 'Mixed', none: 'Your answers' };
+
+function $(s, r) { return (r || document).querySelector(s); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function say(e, text, kind) { e.textContent = text; e.className = 'note' + (kind ? ' ' + kind : ''); e.hidden = false; }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+function clean(html) { return new DOMParser().parseFromString(String(html == null ? '' : html), 'text/html').body.textContent.replace(/\s+/g, ' ').trim(); }
+function gemini(body, signal) {
+  return fetch(GEMINI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: signal });
+}
+
+/* ---------- Teacher code (shared with the dashboard for this browser tab) ---------- */
+$('#gateBtn').addEventListener('click', openDesk);
+$('#gateCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') openDesk(); });
+var savedCode = null;
+try { savedCode = sessionStorage.getItem('vc-teacher-code'); } catch (e) {}
+if (savedCode) { $('#gateCode').value = savedCode; openDesk(); }
+
+function openDesk() {
+  var code = $('#gateCode').value.trim();
+  if (!code) return;
+  $('#gateBtn').disabled = true; $('#gateErr').hidden = true;
+  gemini({ mode: 'tests', teacherCode: code }).then(function (r) { return r.json(); }).then(function (res) {
+    $('#gateBtn').disabled = false;
+    if (!res.ok) { say($('#gateErr'), res.message || res.error || 'Could not open this page.', 'bad'); return; }
+    try { sessionStorage.setItem('vc-teacher-code', code); } catch (e) {}
+    $('#gate').hidden = true; $('#desk').hidden = false;
+    TESTS = res.tests || [];
+  }).catch(function () { $('#gateBtn').disabled = false; say($('#gateErr'), 'Network problem. Try again.', 'bad'); });
+}
+
+/* ---------- The answer file ---------- */
+$('#keyFile').addEventListener('change', function () {
+  var f = this.files && this.files[0], note = $('#pickNote');
+  T = null; DONE = {}; RUN = null;
+  $('#actions').hidden = true; $('#bench').hidden = true; note.hidden = true; $('#stage').textContent = '';
+  $('#rows').textContent = ''; $('#runs').hidden = true; $('#verdict').hidden = true;
+  if (!f) return;
+  f.text().then(function (text) {
+    var k;
+    try { k = JSON.parse(text); } catch (e) { say(note, 'This file cannot be read as an answer file. Choose the .json file that you paste in Cloudflare.', 'bad'); return; }
+    var id = k && (k.testId || (/sy\d{4}-std\d+-[a-z0-9-]+/.exec(f.name) || [])[0]);
+    if (!k || typeof k.items !== 'object' || !k.items || !id) { say(note, 'This .json file is not an answer file for a test.', 'bad'); return; }
+    var live = TESTS.filter(function (t) { return t.testId === id; })[0];
+    T = { testId: id, title: k.title || id, questions: k.questions || null, items: k.items, samples: {}, open: !!(live && live.openNow) };
+    $('#pagePath').value = PAGES[id] || '';
+    $('#addrBox').open = !PAGES[id];
+    $('#realNote').hidden = true;
+    showWritten();
+    var odd = compareLists(), n = Object.keys(T.items).length;
+    say(note, T.title + ': ' + plural(n, 'answer', 'answers') + ', ' + plural(keyPoints(), 'mark', 'marks') + '. ' +
+      (!live ? 'It is not in Cloudflare yet, so it cannot be marked.' : !live.gated ? 'This page keeps its questions in the page itself.' : T.open ? 'Open to students now.' : 'Closed to students now.') +
+      (PAGES[id] ? '' : ' Its page is not on my list yet: type the address under "Page address".') +
+      (odd.length ? ' The question list and the answers do not agree:' : ''), odd.length || !live ? 'bad' : '');
+    if (odd.length) note.appendChild(list(odd));
+    $('#actions').hidden = false;
+  });
+});
+function list(items) { var u = el('ul'); items.forEach(function (x) { u.appendChild(el('li', '', x)); }); return u; }
+function keyPoints() { return Object.keys(T.items).reduce(function (a, k) { return a + (Number(T.items[k].points) || 0); }, 0); }
+function shownItems() { return (T.questions && Array.isArray(T.questions.items)) ? T.questions.items : []; }
+function shownItem(q) { return shownItems().filter(function (i) { return (i.qid || i.id) === q; })[0] || {}; }
+/* The questions students see and the key that marks them are two lists in one entry: they must match. */
+function compareLists() {
+  var out = [], seen = {};
+  shownItems().forEach(function (i) {
+    var id = i.qid || i.id, k = T.items[id], m = i.pts != null ? i.pts : i.marks; seen[id] = 1;
+    if (!k) out.push(qName(id) + ' is on the page but has no answer in the key.');
+    else if (m != null && Number(m) !== Number(k.points)) out.push(qName(id) + ' says ' + plural(Number(m), 'mark', 'marks') + ' on the page but ' + k.points + ' in the key.');
+  });
+  if (shownItems().length) Object.keys(T.items).forEach(function (id) { if (!seen[id]) out.push(qName(id) + ' is in the key but not on the page.'); });
+  return out;
+}
+function qName(id) { return 'Question ' + String(id).replace(/^q/i, '').replace(/^(\d+)([a-z])$/, '$1($2)'); }
+function isWritten(it) { return it.type === 'sa' || it.type === 'open'; }
+
+/* ---------- Sample answers for the written questions ----------
+   Taken from the key ("sample", or a plain "explain"); otherwise the teacher types one. Never stored. */
+function sampleOf(it) {
+  var s = it.sample || it.explain || '';
+  if (/^\s*\{/.test(s)) { try { s = JSON.parse(s).w || ''; } catch (e) { s = ''; } }
+  return typeof s === 'string' ? s.replace(/^For example:\s*/i, '').trim() : '';
+}
+function showWritten() {
+  var wrap = $('#writtenRows'), ids = Object.keys(T.items).filter(function (k) { return isWritten(T.items[k]); }), empty = 0;
+  wrap.textContent = '';
+  wrap.appendChild(el('p', 'muted', 'These are typed in as the right answers. Change them if you like. For the wrong answer it types "I do not know."'));
+  ids.forEach(function (id) {
+    var it = T.items[id], box = el('div', 'written'), l = el('label', '', qName(id) + ' (' + plural(it.points, 'mark', 'marks') + '). ' + clean(it.question || shownItem(id).stem || shownItem(id).ask || ''));
+    var t = document.createElement('textarea'); t.rows = 3; t.id = 'sample-' + id; l.htmlFor = t.id;
+    t.value = T.samples[id] = sampleOf(it); t.placeholder = 'Type an answer that should get full marks.';
+    if (!t.value) empty++;
+    t.addEventListener('input', function () { T.samples[id] = t.value.trim(); });
+    box.append(l, t);
+    if (it.rubric) box.appendChild(el('p', 'rubric', 'How it is marked: ' + it.rubric));
+    wrap.appendChild(box);
+  });
+  $('#writtenBox').hidden = !ids.length;
+  $('#writtenBox').open = empty > 0;
+}
+
+/* ---------- The student page in a frame ---------- */
+function makeStorage() {
+  var m = new Map();
+  return {
+    getItem: function (k) { k = String(k); return m.has(k) ? m.get(k) : null; },
+    setItem: function (k, v) { m.set(String(k), String(v)); },
+    removeItem: function (k) { m.delete(String(k)); },
+    clear: function () { m.clear(); },
+    key: function (i) { return Array.from(m.keys())[i] || null; },
+    get length() { return m.size; }
+  };
+}
+function install(w) {
+  var run = RUN;
+  if (!run || !run.frame || w !== run.frame.contentWindow) return;
+  Object.defineProperty(w, 'localStorage', { configurable: true, get: function () { return run.store; } });
+  Object.defineProperty(w, 'sessionStorage', { configurable: true, get: function () { return run.tabStore; } });
+  try { w.navigator.sendBeacon = function () { return true; }; } catch (e) {}
+  var realFetch = w.fetch.bind(w);
+  w.fetch = function (input, init) {
+    var url = String((input && input.url) || input), body = {};
+    if (url.indexOf('.workers.dev') < 0) return realFetch(input, init);
+    try { body = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+    return answer(run, url, body, init || {}).then(function (a) {
+      return new w.Response(JSON.stringify(a.body), { status: a.status || 200, headers: { 'Content-Type': 'application/json' } });
+    });
+  };
+  /* Leaving the tab or clicking this page's buttons must not count as a focus warning. */
+  var quiet = { blur: 1, visibilitychange: 1 };
+  [w, w.document].forEach(function (t) {
+    var add = t.addEventListener;
+    t.addEventListener = function (type) { if (!quiet[type]) return add.apply(t, arguments); };
+  });
+  w.addEventListener('error', function (e) { if (e.message) run.problems.push('The page reported an error: ' + e.message); });
+  w.document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.hasAttribute('download') || /^(blob|data):/.test(a.href)) return;
+    e.preventDefault();                                    /* links would leave the try-out */
+  }, true);
+  ['input', 'change'].forEach(function (type) {            /* an answer changed by hand is no longer judged */
+    w.document.addEventListener(type, function (e) {
+      if (!e.isTrusted || run.filling) return;
+      Object.keys(T.items).forEach(function (q) { if (controls(w.document, q, T.items[q]).indexOf(e.target) >= 0) run.touched[q] = true; });
+    }, true);
+  });
+}
+window.vcTry = install;
+
+/* The page's own request, sent on unchanged */
+function pass(url, init) {
+  return fetch(url, { method: init.method, headers: init.headers, body: init.body, signal: init.signal })
+    .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); });
+}
+/* What the page's own server calls get back */
+function answer(run, url, body, init) {
+  if (url.indexOf(GEMINI) === 0) {
+    if (body.mode === 'questions') {
+      if (T.open) return pass(url, init);                    /* open: the questions students really get */
+      return Promise.resolve({ body: { ok: true, open: true, testId: T.testId, title: T.title, questions: T.questions } });
+    }
+    if (body.mode === 'grade') {
+      if (body.testId !== T.testId) run.problems.push('The page asked to mark ' + body.testId + ', not ' + T.testId + '.');
+      run.sent = body.answers || {};
+      return pass(url, init).then(function (a) {
+        if (a.body.ok) graded(run, a.body);
+        else if (a.body.error === 'INVALID_KEY') run.fail(new Error('That class code is not right. Check the code for this month.'));
+        else run.gradeError = a.body.message || a.body.error || ('server ' + a.status);
+        return a;
+      });
+    }
+    return Promise.resolve({ status: 400, body: { ok: false, error: 'NOT_IN_TRY_A_TEST' } });
+  }
+  var path = url.replace(LMS, '').split('?')[0];
+  if (path === '/save-result') {
+    run.saved = body;
+    if (run.real) {
+      var out = {}; Object.keys(body).forEach(function (k) { out[k] = body[k]; }); out.token = run.real.token;
+      return pass(url, { method: 'POST', headers: init.headers, body: JSON.stringify(out), signal: init.signal })
+        .then(function (a) { run.realReply = a.body; return a; });
+    }
+    var max = Number(body.max_score) || 0;
+    return Promise.resolve({ body: { ok: true, percent: max ? Math.round(Number(body.score) / max * 100) : 0 } });
+  }
+  if (path === '/progress') return Promise.resolve({ body: { ok: true, results: [] } });
+  if (path === '/draft-load' || path === '/load-state') return Promise.resolve({ body: { ok: true, found: false, rev: 0 } });
+  return Promise.resolve({ body: { ok: true, rev: ++run.rev, savedAt: Date.now() } });
+}
+
+function openPage(kind, real) {
+  var path = $('#pagePath').value.trim();
+  if (!/^\/(?!\/)/.test(path)) return Promise.reject(new Error('Type the page address first. It starts with /, like /standard5/math/homework/c2-set3/'));
+  var run = { kind: kind, real: real || null, store: makeStorage(), tabStore: makeStorage(), problems: [], touched: {}, plan: {}, sent: null, grade: null, saved: null, rev: 0 };
+  run.store.setItem('vc-session', JSON.stringify({ token: 'try-a-test', username: TEST_USER, full_name: 'Test Student', first_name: 'Test', class_id: 'Std 5', expires: Date.now() + 864e5 }));
+  run.done = new Promise(function (ok, no) { run.finish = ok; run.fail = no; });
+  run.done.catch(function () {});
+  return fetch(path, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('That page did not open (' + r.status + '): ' + path);
+    return r.text();
+  }).then(function (html) {
+    if (html.indexOf(T.testId) < 0) throw new Error('That page is not for this test: ' + path);
+    RUN = run;
+    $('#stageShows').textContent = 'Showing: ' + (run.kind === 'none' ? 'empty page' : RUN_NAMES[run.kind].toLowerCase()) + '.';
+    var f = document.createElement('iframe');
+    f.title = "The students' page"; f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-modals allow-downloads allow-forms');
+    run.frame = f;
+    f.srcdoc = html.replace(/<head[^>]*>/i, function (m) { return m + '<base href="' + path.replace(/"/g, '') + '"><script>parent.vcTry(window)<\/script>'; });
+    $('#stage').textContent = ''; $('#stage').appendChild(f);
+    return waitForBoxes(run);
+  }).then(function () { return run; });
+}
+function waitForBoxes(run) {               /* ready = answer boxes are there and their number has stopped growing */
+  var ids = Object.keys(T.items), last = -1, steady = 0, tries = 0;
+  function look() {
+    var d = run.frame.contentDocument, n = 0;
+    if (d && d.readyState === 'complete') n = ids.filter(function (q) { return controls(d, q, T.items[q]).length; }).length;
+    steady = (n && n === last) ? steady + 1 : 0; last = n;
+    if (steady >= 3) return;
+    if (++tries > 120) throw new Error('The questions did not appear on the page.');
+    return wait(200).then(look);
+  }
+  return Promise.resolve().then(look);
+}
+
+/* ---------- Filling in ---------- */
+/* The boxes of one question. Both page families: name="q1" / name="q1_0", and id="q1_in" / id="q1_0". */
+function controls(d, q, it) {
+  function all(name) { return Array.prototype.slice.call(d.querySelectorAll('[name="' + name + '"], [id="' + name + '"]')).filter(function (e) { return /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName); }); }
+  if (it.type === 'match' || it.type === 'label') {
+    return (it.answer || []).map(function (a, i) { return all(q + '_' + i)[0]; }).filter(Boolean);
+  }
+  var c = all(q); return c.length ? c : all(q + '_in').slice(0, 1);
+}
+function norm(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+/* Same rules as mcMatches() in edlo-gemini.js: is this option the right one? */
+function optionRight(v, it) {
+  v = norm(v); var a = norm(it.answer);
+  if (it.type === 'tf') { var yes = ['true', 't', '1', 'yes']; return (yes.indexOf(v) >= 0) === (yes.indexOf(a) >= 0); }
+  var L = 'abcdef', o = (it.options || []).map(norm), i = /^\d+$/.test(a) ? +a : (a.length === 1 && L.indexOf(a) >= 0) ? L.indexOf(a) : o.indexOf(a);
+  return v === a || v === String(i) || (i >= 0 && (v === L[i] || (o[i] != null && v === o[i]))) || (!!it.answerText && v === norm(it.answerText));
+}
+function typedRight(v, it) {
+  v = norm(v);
+  return (it.accept || [it.answer]).map(norm).some(function (a) { return v === a || (it.exact !== true && a.length > 2 && v.indexOf(a) >= 0); });
+}
+function put(e, v) {
+  var w = e.ownerDocument.defaultView;
+  e.value = v;
+  e.dispatchEvent(new w.Event('input', { bubbles: true })); e.dispatchEvent(new w.Event('change', { bubbles: true }));
+}
+function optionText(e) {
+  if (e.tagName === 'SELECT') return e.selectedIndex >= 0 ? e.options[e.selectedIndex].text.trim() : '';
+  if (e.type !== 'radio') return e.value;
+  var l = e.closest('label'); return l ? l.textContent.replace(/\s+/g, ' ').trim() : e.value;
+}
+/* Fills one question. how: 'right', 'wrong' or 'half' (match questions in the mixed run). Returns what to expect. */
+function fillOne(d, q, it, how) {
+  var c = controls(d, q, it), pts = Number(it.points) || 0;
+  if (!c.length) return { shown: '', expect: null, missing: true };
+  if (it.type === 'mc' || it.type === 'tf') {
+    var pick = c.filter(function (r) { return optionRight(r.value, it) === (how === 'right'); })[0];
+    if (!pick) return { shown: '', expect: null, missing: true, why: how === 'right' ? 'None of the choices on the page is the right one in the key.' : 'There is no wrong choice to pick.' };
+    pick.click();
+    return { shown: optionText(pick), expect: how === 'right' ? pts : 0 };
+  }
+  if (it.type === 'match' || it.type === 'label') {
+    var n = it.answer.length, good = how === 'right' ? n : how === 'half' ? Math.floor(n / 2) : 0, bad = false;
+    c.forEach(function (e, i) {
+      var want = norm(it.answer[i]), v;
+      if (e.tagName === 'SELECT') {
+        var opts = Array.prototype.filter.call(e.options, function (o) { return o.value !== ''; });
+        var o = opts.filter(function (x) { return (norm(x.value) === want) === (i < good); })[0];
+        if (!o) { bad = true; return; } v = o.value;
+      } else v = i < good ? it.answer[i] : (want === '7' ? '8' : '7');
+      put(e, v);
+    });
+    if (bad || c.length < n) return { shown: c.map(optionText).join(' · '), expect: null, missing: true, why: bad ? 'The right choice is not in the list on the page.' : 'Some of its boxes are not on the page.' };
+    return { shown: c.map(optionText).join(' · '), expect: pts <= 1 ? (good === n ? pts : 0) : Math.round(pts / n * good) };
+  }
+  if (isWritten(it)) {
+    var s = how === 'right' ? T.samples[q] : 'I do not know.';
+    put(c[0], s || 'No sample answer typed yet.');
+    return { shown: c[0].value, expect: how !== 'right' ? 0 : s ? pts : null, noSample: how === 'right' && !s };
+  }
+  var val = how === 'right' ? String((it.accept && it.accept[0]) || it.answer) : ['7', '8', 'no idea'].filter(function (x) { return !typedRight(x, it); })[0];
+  put(c[0], val);
+  return { shown: c[0].value, expect: how === 'right' ? pts : 0 };
+}
+function fillAll(run) {
+  if (run.kind === 'none') return;
+  var d = run.frame.contentDocument, n = 0;
+  run.filling = true;                      /* a click made here also counts as trusted */
+  Object.keys(T.items).forEach(function (q) {
+    var it = T.items[q], how = run.kind;
+    if (how === 'mixed') how = (it.type === 'match' || it.type === 'label') ? 'half' : (n++ % 2 ? 'wrong' : 'right');
+    run.plan[q] = fillOne(d, q, it, how);
+  });
+  run.filling = false;
+}
+
+/* ---------- Handing in ---------- */
+function handIn(run) {
+  var d = run.frame.contentDocument, btn = d.getElementById('submitBtn'), tries = 0;
+  Array.prototype.forEach.call(d.querySelectorAll('input[type="checkbox"]'), function (c) {   /* "I have checked my answers" */
+    if (!c.checked && !c.disabled) c.click();
+  });
+  function ready() {
+    if (!btn) throw new Error('This page has no Submit button I know.');
+    if (!btn.disabled) { btn.click(); return code(); }
+    if (++tries > 15) throw new Error('The Submit button stayed off. The page says: ' + ((d.getElementById('submitHint') || {}).textContent || 'nothing').trim());
+    return wait(200).then(ready);
+  }
+  function code() {                        /* the page asks for the class code */
+    return wait(300).then(function () {
+      var m = d.getElementById('passkeyModal'), i = d.getElementById('passkeyInput');
+      if (!m || !i || m.classList.contains('hidden')) return;
+      i.value = $('#classCode').value.trim(); m.querySelector('button').click();
+    });
+  }
+  return Promise.resolve().then(ready).then(function () {
+    return Promise.race([run.done, wait(200000).then(function () { throw new Error('No marks came back' + (run.gradeError ? ': ' + run.gradeError : '.')); })]);
+  });
+}
+/* Marks are in. Give the page a moment to send its record-book row, then show the comparison. */
+function graded(run, grade) {
+  run.grade = grade;
+  var tries = 0;
+  (function look() {
+    var ready = run.real ? run.realReply : run.saved;
+    if (!ready && ++tries < (run.real ? 200 : 20)) { setTimeout(look, 200); return; }
+    DONE[run.kind] = judge(run); show(run.kind); run.finish(run);
+  })();
+}
+
+/* ---------- Comparing ---------- */
+function judge(run) {
+  var g = run.grade, rows = [], out = { kind: run.kind, rows: rows, problems: run.problems.slice(), got: g.totalEarned, of: g.totalPoints, saved: run.saved };
+  Object.keys(T.items).forEach(function (q) {
+    var it = T.items[q], p = run.plan[q] || { shown: '', expect: null }, r = (g.results || {})[q] || {};
+    var row = { q: q, shown: p.shown, expect: p.expect, got: r.earned, of: r.points, state: 'ok', text: 'As expected', more: '' };
+    if (run.touched[q] || run.kind === 'none') {
+      var s = run.sent[q]; row.shown = Array.isArray(s) ? s.join(' · ') : String(s == null ? '' : s); row.expect = null; row.state = 'mine'; row.text = 'Your answer';
+    } else if (p.missing) { row.state = 'bad'; row.text = 'Not filled in'; row.more = p.why || 'There is no answer box for this question on the page.'; }
+    else if (r.pending) { row.state = 'bad'; row.text = 'Not marked'; row.more = 'The AI did not mark this one. Try again; if it stays, students would see "Mr. EdLo will review".'; }
+    else if (p.noSample) { row.state = 'look'; row.text = 'Needs a sample'; row.more = 'Type a right answer under "Written answers" to test this one.'; }
+    else if (r.earned !== p.expect) {
+      row.state = isWritten(it) ? 'look' : 'bad'; row.text = isWritten(it) ? 'Read this one' : 'Wrong mark';
+      if (!isWritten(it)) row.more = 'The page sent: ' + JSON.stringify(run.sent[q]) + '. The key says: ' + (r.correctAnswer || '');
+    }
+    if (isWritten(it) && !r.pending && r.explain) row.more = (row.more ? row.more + ' ' : '') + 'AI feedback: ' + clean(r.explain);
+    rows.push(row);
+  });
+  if (run.saved) {
+    if (Number(run.saved.score) !== Number(g.totalEarned) || Number(run.saved.max_score) !== Number(g.totalPoints)) {
+      out.problems.push('The page would write ' + run.saved.score + ' out of ' + run.saved.max_score + ' in the record book, but the marks are ' + g.totalEarned + ' out of ' + g.totalPoints + '.');
+    }
+  } else out.noRow = true;
+  return out;
+}
+function counts(r) { var c = { ok: 0, look: 0, bad: 0, mine: 0 }; r.rows.forEach(function (x) { c[x.state]++; }); c.bad += r.problems.length; return c; }
+
+function show(kind) {
+  var kinds = ['right', 'wrong', 'mixed', 'none'].filter(function (k) { return DONE[k]; }), wrap = $('#runs'), v = $('#verdict');
+  wrap.textContent = ''; wrap.hidden = !kinds.length;
+  var bad = 0, look = 0;
+  kinds.forEach(function (k) {
+    var r = DONE[k], c = counts(r); bad += c.bad; look += c.look;
+    var b = el('button', 'run'); b.type = 'button'; b.setAttribute('aria-pressed', String(k === kind));
+    b.append(el('b', '', RUN_NAMES[k]), el('span', 'score', r.got + ' / ' + r.of),
+      el('span', '', c.bad ? plural(c.bad, 'problem', 'problems') : c.look ? c.look + ' to read' : k === 'none' || c.mine ? 'marked' : 'as expected'));
+    b.addEventListener('click', function () { show(k); });
+    wrap.appendChild(b);
+  });
+  if (bad) say(v, plural(bad, 'thing is', 'things are') + ' not right. Look at the red rows.', 'bad');
+  else if (look) say(v, 'The automatic marking is right. ' + plural(look, 'written answer needs', 'written answers need') + ' your eye.', 'warn');
+  else if (kinds.join() === 'none') say(v, 'Marked. These are your own answers, so there is nothing to compare them with.', '');
+  else say(v, 'Every mark is what it should be.', 'good');
+
+  var r = DONE[kind], box = $('#rows'); box.textContent = '';
+  if (r.problems.length) { var p = el('div', 'note bad', 'On the page itself:'); p.appendChild(list(r.problems)); box.appendChild(p); }
+  var tw = el('div', 'tbl-wrap'), t = el('table'), h = el('tr');
+  [['Question', ''], ['Filled in', ''], ['Should get', 'num'], ['Got', 'num'], ['', '']].forEach(function (x) { var th = el('th', x[1], x[0]); th.scope = 'col'; h.appendChild(th); });
+  var head = el('thead'), body = el('tbody'); head.appendChild(h);
+  r.rows.forEach(function (x) {
+    var tr = el('tr'), a = el('td', '', x.shown || '(blank)'), s = el('td');
+    if (x.more) a.appendChild(el('span', 'more', x.more));
+    s.appendChild(el('span', 'pill ' + x.state, x.text));
+    tr.append(el('td', '', qName(x.q).replace('Question ', '')), a, el('td', 'num', x.expect == null ? '–' : x.expect), el('td', 'num', (x.got == null ? '–' : x.got) + ' / ' + (x.of == null ? '–' : x.of)), s);
+    body.appendChild(tr);
+  });
+  t.append(head, body); tw.appendChild(t); box.appendChild(tw);
+  box.appendChild(el('p', 'muted', r.noRow ? 'This page sent no row for the record book.' :
+    'Record book: the page would write ' + r.saved.score + ' out of ' + r.saved.max_score + ' for "' + r.saved.activity_name + '".')).style.marginTop = '12px';
+}
+
+/* ---------- Buttons ---------- */
+function setBusy(on, text) {
+  Array.prototype.forEach.call(document.querySelectorAll('#actions button, #keyFile, #classCode'), function (b) { b.disabled = on; });
+  if (on) { $('#bench').hidden = false; say($('#busy'), text); } else $('#busy').hidden = true;
+}
+function needCode() {
+  if ($('#classCode').value.trim()) return false;
+  $('#classCode').focus(); $('#bench').hidden = false; say($('#verdict'), 'Type this month\'s class code first. The server needs it to mark.', 'warn');
+  return true;
+}
+function failed(e) { say($('#verdict'), e.message || String(e), 'bad'); $('#bench').hidden = false; }
+
+$('#btnAll').addEventListener('click', function () {
+  if (needCode()) return;
+  DONE = {}; $('#rows').textContent = ''; $('#runs').hidden = true; $('#verdict').hidden = true;
+  var kinds = ['right', 'wrong', 'mixed'];
+  kinds.reduce(function (chain, k, i) {
+    return chain.then(function () {
+      setBusy(true, 'Checking ' + (i + 1) + ' of 3: ' + RUN_NAMES[k].toLowerCase() + '…');
+      return openPage(k).then(function (run) { fillAll(run); return handIn(run); });
+    });
+  }, Promise.resolve()).then(function () { show('right'); }).catch(failed).then(function () { setBusy(false); });
+});
+Array.prototype.forEach.call(document.querySelectorAll('[data-fill]'), function (b) {
+  b.addEventListener('click', function () {
+    var k = b.dataset.fill;
+    setBusy(true, 'Opening the page…');
+    $('#verdict').hidden = true; $('#runs').hidden = true; $('#rows').textContent = ''; DONE = {};
+    openPage(k).then(function (run) {
+      fillAll(run);
+      say($('#verdict'), (k === 'none' ? 'The page is empty. Fill it in yourself.' : 'Filled in: ' + RUN_NAMES[k].toLowerCase() + '. Change anything you like.') +
+        ' Then press Submit on the page and type the class code.', '');
+    }).catch(failed).then(function () { setBusy(false); });
+  });
+});
+$('#btnReal').addEventListener('click', function () {
+  var note = $('#realNote'), s = null;
+  try { s = JSON.parse(localStorage.getItem('vc-session') || 'null'); } catch (e) {}
+  if (!s || s.username !== TEST_USER || Date.now() > Number(s.expires)) {
+    say(note, 'Sign in on this site as ' + TEST_USER + ' first, then come back here. This keeps the row off any other name.', 'warn'); return;
+  }
+  if (needCode()) return;
+  if (!confirm('Save one real row for ' + TEST_USER + ' in the record book?')) return;
+  DONE = {}; $('#rows').textContent = ''; $('#runs').hidden = true; $('#verdict').hidden = true; note.hidden = true;
+  setBusy(true, 'Handing in for real…');
+  openPage('right', s).then(function (run) { fillAll(run); return handIn(run); }).then(function (run) {
+    if (run.realReply && run.realReply.ok) say(note, 'Saved: ' + run.saved.score + ' out of ' + run.saved.max_score + ' for "' + run.saved.activity_name + '". Now delete that ' + TEST_USER + ' row in the record book.', 'good');
+    else say(note, 'The record book did not confirm the row' + (run.realReply && run.realReply.error ? ': ' + run.realReply.error : '.') + ' Check the record book before you try again.', 'bad');
+  }).catch(failed).then(function () { setBusy(false); });
+});
+</script>
+</body>
+</html>
