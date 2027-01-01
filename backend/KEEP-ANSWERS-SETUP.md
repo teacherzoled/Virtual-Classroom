@@ -1,13 +1,13 @@
 # Keeping the answers pupils hand in (Jan 1, 2027)
 
-**Status: BUILT on branch `claude/save-submitted-answers-bzurnm`, NOT live.** The table is not made, the live `edlo-lms`
-Worker is the old one, and the branch is not merged. Change this line when that changes.
+**Status: LIVE since Jan 1, 2027** (Edwin's yes). Table made, Worker pasted by Edwin and read back (same as the copy here),
+branch merged into `main`. ⬜ Still to do: one try on the live site as `test.student`, then remove that row (with Edwin's yes).
 
 **What it adds:** when a pupil submits, the page also sends what he or she typed to the class server, which keeps it in a
 private table beside the marks. Until now only the PDF had it. The PDF, the marking, the beans, the locks and the record
 book work as before, and none of them waits for this.
 
-## Going live: three steps, in this order
+## How it went live: three steps, in this order (all done Jan 1, kept as the record)
 Stopping after any step is safe: the site keeps working as it does today. (Any other order is safe too. Answers that the
 server cannot take yet wait on the pupil's device and go out the next time that pupil opens the site there.)
 
