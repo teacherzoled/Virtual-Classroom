@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
 <link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="/edlo-utils.js"></script>   <!-- site login (vcRequireLogin / vcSaveProgress / vcGetProgress) -->
+<script src="/edlo-utils.js?v=2027-01-01"></script>   <!-- site login (vcRequireLogin / vcSaveProgress / vcGetProgress) -->
 <style>
 /* ═══════════════════════════════════════════
    THEME VARIABLES
@@ -980,9 +980,9 @@ function reportRows(d){
       const g=(given[it.id]||[]).map(x=>String(x==null?'':x).trim()), oks=(f.a||[]).map((a,i)=>g[i]===String(a));
       if(oks.length===it.parts.length && r.points===oks.length && oks.filter(Boolean).length===r.earned){
         const rt=String(r.correctAnswer||'').split(/, (?=\([a-d]\))/).map(x=>x.replace(/^\([a-d]\) /,''));
-        it.parts.forEach((p,i)=>rows.push(Object.assign({ no:it.qn+'('+LAB[i]+')', lab:'('+LAB[i]+')', ask:(it.ask||[])[i]||p.label, ans:(raw[it.id]||[])[i]||'(blank)', earned:oks[i]?1:0, points:1, ok:oks[i],
+        it.parts.forEach((p,i)=>rows.push(Object.assign({ no:it.qn+'('+LAB[i]+')', lab:'('+LAB[i]+')', ask:(it.ask||[])[i]||p.label, ans:(raw[it.id]||[])[i]||'(blank)', earned:oks[i]?1:0, points:1, ok:oks[i], right:String(rt[i]||f.a[i]),
           note:note(oks[i],g[i],(f.h||[])[i],(f.m||[])[i],rt[i]||f.a[i],(f.w||[])[i]) },base))); return; } }
-    const one={ no:it.id.slice(1).replace(/([a-z])$/,'($1)'), lab:'', ask:Array.isArray(it.ask)?'':(it.ask||''), ans:(d.disp||{})[it.id]||'(blank)', earned:r.earned||0, points:r.points||it.marks, ok:!!r.correct, wait:!!r.pending, long:it.type==='sa' };
+    const one={ no:it.id.slice(1).replace(/([a-z])$/,'($1)'), lab:'', ask:Array.isArray(it.ask)?'':(it.ask||''), ans:(d.disp||{})[it.id]||'(blank)', earned:r.earned||0, points:r.points||it.marks, ok:!!r.correct, wait:!!r.pending, long:it.type==='sa', right:String(r.correctAnswer||'') };
     if(one.wait) one.note='Not marked yet. Mr. EdLo will mark this written answer.';
     else if(it.type==='sa') one.note = one.ok ? ((f.ai && (show || !leaks(f.ai))) ? f.ai : 'Yes, that is his mistake.') : (show ? (f.w||'')+(f.ai?' '+f.ai:'') : 'Hint: '+(f.h||'Read the question again.'));
     else one.note=note(one.ok,String(given[it.id]==null?'':given[it.id]).trim(),Array.isArray(f.h)?f.h.join(' '):f.h,Array.isArray(f.m)?{}:f.m,r.correctAnswer,Array.isArray(f.w)?f.w.join(' '):f.w);
@@ -1318,6 +1318,8 @@ async function nextStudent(){
   location.href='/login/?next='+encodeURIComponent(location.pathname);
 }
 function lmsBadge(kind,html,id){ const b=document.getElementById(id||'lmsSaveBadge'); if(!b) return; b.className='lms-badge show '+kind; b.innerHTML=html; }
+/* the same rows as the report, for the teacher's private copy */
+function keepRows(d){ const n={}; return reportRows(d).map(r=>({ id:r.id, part:r.lab?(n[r.id]=(n[r.id]==null?-1:n[r.id])+1):null, no:r.no, question:r.ask, skill:r.skill, answer:r.ans, earned:r.wait?null:r.earned, points:r.points, waiting:!!r.wait, right:r.right, note:r.note||'' })); }
 function lmsPayload(d){
   const res=d.results||{}; const parts=[];
   (d.items||ITEMS).forEach(it=>{ const r=res[it.id]||{}; parts.push(it.id+' '+(r.pending?'pending':(r.earned||0)+'/'+(r.points||it.marks))); });
@@ -1333,7 +1335,7 @@ async function lmsSave(d){
   if(!LMS){ lmsBadge('warn','⚠ Not signed in, so this result did not reach Mr. EdLo’s record book. Show him this screen before you leave the computer.'); return; }
   if(typeof vcSubmitResult!=='function'){ lmsBadge('warn','⚠ The record book helper did not load. Show Mr. EdLo this screen.'); return; }
   if(!d.attemptId){ d.attemptId=vcNewAttemptId(); saveResult(d); }   /* same id for every retry and for recovery later */
-  const payload=lmsPayload(d); payload.attempt_id=d.attemptId;
+  const payload=lmsPayload(d); payload.attempt_id=d.attemptId; if(typeof vcKeepAnswers==='function') vcKeepAnswers(TEST_ID, payload, d, ()=>keepRows(d));   /* typed answers, for Mr. EdLo only; nothing waits for it */
   lmsBadge('busy','Sending your result to Mr. EdLo’s record book…');
   const r=await vcSubmitResult(payload,{ onRetry:(n,of)=>lmsBadge('busy','The record book is busy — trying again by itself ('+n+' of '+of+')… please stay on this page.') });
   if(r && r.ok) lmsBadge('ok','✓ Saved to your record — Mr. EdLo can see it. '+d.earned+'/'+d.total+(r.percent!=null?' ('+r.percent+'%)':'')+'.');
@@ -1350,7 +1352,7 @@ async function lmsRetry(id){
 async function lmsRecover(d){
   if(!LMS || !d || typeof vcRecoverResult!=='function') return;
   const id='lmsLockBadge'; lmsBadge('busy','Checking Mr. EdLo’s record book…',id);
-  const payload=lmsPayload(d); if(d.attemptId) payload.attempt_id=d.attemptId;
+  const payload=lmsPayload(d); if(d.attemptId) payload.attempt_id=d.attemptId; if(typeof vcKeepAnswers==='function') vcKeepAnswers(TEST_ID, payload, d, ()=>keepRows(d));
   const r=await vcRecoverResult({ activity_name:ACTIVITY_NAME, payload });
   if(r.status==='saved')          lmsBadge('ok','✓ Mr. EdLo has this result in his record book.',id);
   else if(r.status==='recovered') lmsBadge('ok','✓ This result had not reached the record book — it has just been sent. Mr. EdLo can see it now.',id);

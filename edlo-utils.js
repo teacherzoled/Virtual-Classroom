@@ -21,6 +21,7 @@
  *  IN-CLASS ASSESSMENTS also save the pupil's answers on the server while they
  *  work (Dec 8, 2026): vcAnswerSync({ testId, attempt, storeKey, adopt }) — see
  *  "ASSESSMENT ANSWERS SAVED ON THE SERVER" at the bottom of this file.
+ *  The answers of a SUBMITTED paper are kept for the teacher (Jan 1, 2027): vcKeepAnswers(TEST_ID, payload, d).
  * ═══════════════════════════════════════════════════════════════
  */
 
@@ -1070,3 +1071,137 @@ function vcAnswerSync(opts) {
     }
   };
 }
+
+/* ═══════════════════════════════════════════════════════════════
+ *  SUBMITTED ANSWERS KEPT FOR MR. EDLO  (Jan 1, 2027)
+ *
+ *  Why: the record book holds the marks only. What a pupil typed was nowhere but in the PDF, so a
+ *  parent report could not show it. At submit, the page now also sends the typed answers to the
+ *  class server: edlo-lms /keep-answers → D1 table submitted_answers. There is NO route that reads
+ *  them back, so no page and no pupil can. Setup, reading, backup, removal: backend/KEEP-ANSWERS-SETUP.md.
+ *
+ *  It can never get in the way of a submit: it runs beside the record-book save, shows nothing, never
+ *  throws, and the page never waits for it. Not delivered (internet, server not set up yet) → the
+ *  answers wait on this device under the pupil's own name, like an unsent result, and go out the next
+ *  time this pupil opens any page of the site here. The server keeps one copy per attempt_id, so
+ *  sending twice changes nothing. attempt_id = column M of 'All Results': that joins answers to marks.
+ *
+ *  Use, in an assessment page's lmsSave() and lmsRecover(), once the payload has its attempt_id:
+ *    if(typeof vcKeepAnswers==='function') vcKeepAnswers(TEST_ID, payload, d);
+ *      d = the page's saved result, Maths shape { items, results, disp } or Science shape
+ *      { __q:{items}, perItem, answers }. A page may pass a function that makes its own rows as a 4th argument:
+ *      [{ id, part, no, question, skill, answer, earned, points, waiting, right, note }]
+ *  Each row gets "typed" added here: what stands in the pupil's box, letter for letter (spelling, capitals,
+ *  spaces), before any tidying for marking, and "spellcheck": was the browser's spell check on in that box?
+ * ═══════════════════════════════════════════════════════════════ */
+var VC_KEEP_PREFIX = 'vc-answers-unsent::';
+var VC_KEEP_SENT   = 'vc-answers-kept::';
+var VC_KEEP_RETRY  = [4000, 12000, 30000];
+
+function vcKeepList_(key) { try { var a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function vcKeepStore_(key, list, max) {
+  try { if (list.length) localStorage.setItem(key, JSON.stringify(list.slice(-max))); else localStorage.removeItem(key); } catch (e) { /* storage full: the send itself still goes ahead */ }
+}
+/* Plain text of a question or an answer that may hold HTML. */
+function vcPlain_(v) {
+  v = String(v === null || v === undefined ? '' : v);
+  if (/<[a-z\/!]|&[a-z#]/i.test(v)) { try { v = new DOMParser().parseFromString(v, 'text/html').body.textContent; } catch (e) {} }
+  return v.replace(/\s+/g, ' ').trim();
+}
+/* The pupil's own typing for one question, untouched. Boxes: id="q1_in" or name="q1"; parts "q1_0", "q1_1" …
+   Picked answers (options, lists) have no typing. null = nothing typed, or the boxes are not on the page. */
+function vcTyped_(id, part) {
+  function box(n) {
+    var e = document.getElementById(n) || document.getElementsByName(n)[0];
+    return (e && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && !/^(radio|checkbox|hidden)$/.test(e.type)))) ? e : null;
+  }
+  var one = (part === undefined || part === null) ? (box(id + '_in') || box(id)) : box(id + '_' + part), list = [], e, i;
+  if (one) return { typed: one.value, spellcheck: one.spellcheck !== false };
+  if (part === undefined || part === null) { for (i = 0; (e = box(id + '_' + i)); i++) list.push(e); }
+  return list.length ? { typed: list.map(function (x) { return x.value; }), spellcheck: list[0].spellcheck !== false } : null;
+}
+/* One row per question from either kind of page. */
+function vcAnswerRows_(d) {
+  var sci = !!(d && d.__q && d.__q.items), items = sci ? d.__q.items : (d && d.items) || [];
+  return items.map(function (it) {
+    var id = String(it.qid || it.id), r = ((sci ? d.perItem : d.results) || {})[id] || {};
+    var q = it.stem || it.question || '', wait = !!r.pending, note = sci ? (r.feedback || r.explain) : r.explain;
+    if (!q && it.qn) {                       /* Maths: the wording is only in the page */
+      try {
+        var el = document.querySelector('.question[data-qn="' + it.qn + '"] .q-label');
+        if (el) { el = el.cloneNode(true); [].forEach.call(el.querySelectorAll('.q-num,.q-pts'), function (x) { x.remove(); }); q = el.textContent; }
+      } catch (e) {}
+    }
+    return { id: id, question: vcPlain_(q), answer: ((sci ? d.answers : d.disp) || {})[id],
+             earned: wait ? null : Number(sci ? r.got : r.earned) || 0, points: Number(sci ? (r.pts || it.pts) : (r.points || it.marks)) || 0,
+             waiting: wait, right: vcPlain_(r.correctAnswer), note: /^\s*[{\[]/.test(note || '') ? '' : vcPlain_(note) };
+  });
+}
+/* One try. Resolves 'done' (kept, or never to be sent again), or 'later'. Never rejects. */
+function vcKeepPost_(u, item) {
+  var s = vcGetSession();
+  if (!s || s.username !== u) return Promise.resolve('later');
+  var body = { token: s.token }, text, small;
+  for (var k in item) if (Object.prototype.hasOwnProperty.call(item, k)) body[k] = item[k];
+  text = JSON.stringify(body);
+  /* keepalive = still delivered when the pupil closes the page at once; browsers allow it up to 64 KB */
+  small = unescape(encodeURIComponent(text)).length < 60000;
+  var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+  var t = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
+  return fetch(VC_LMS_URL + '/keep-answers', {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: text,
+    keepalive: small, signal: ctl ? ctl.signal : undefined
+  }).then(function (r) {
+    return r.json().then(function (j) {
+      if (t) clearTimeout(t);
+      if (r.ok && j && j.ok) {
+        vcKeepStore_(VC_KEEP_SENT + u, vcKeepList_(VC_KEEP_SENT + u).filter(function (x) { return x !== item.attempt_id; }).concat(item.attempt_id), 60);
+        return 'done';
+      }
+      return (r.status === 400 || r.status === 409 || r.status === 413) ? 'done' : 'later';
+    });
+  }).catch(function () { if (t) clearTimeout(t); return 'later'; }).then(function (res) {
+    if (res === 'done') vcKeepStore_(VC_KEEP_PREFIX + u, vcKeepList_(VC_KEEP_PREFIX + u).filter(function (x) { return x && x.attempt_id !== item.attempt_id; }), 10);
+    return res;
+  });
+}
+/** Keeps one submitted paper's answers for the teacher. Returns a Promise of true / false; nothing needs to wait for it. */
+function vcKeepAnswers(testId, payload, d, rows) {
+  try {
+    var s = vcGetSession(), id = payload && payload.attempt_id;
+    if (!s || !testId || !d) return Promise.resolve(false);
+    /* a result from before attempt ids: the same fixed id as vcRecoverResult gives its row */
+    if (!id) id = 'rec-' + s.username + '-' + String(payload.activity_name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (vcKeepList_(VC_KEEP_SENT + s.username).indexOf(id) >= 0) return Promise.resolve(true);      /* already kept */
+    /* still waiting from the submit itself: that copy has the exact typing, which a lock screen no longer has */
+    var item = vcKeepList_(VC_KEEP_PREFIX + s.username).filter(function (x) { return x && x.attempt_id === String(id); })[0];
+    if (!item) {
+      item = { testId: String(testId), attempt_id: String(id), activity_name: payload.activity_name,
+               score: payload.score, max_score: payload.max_score, answers: typeof rows === 'function' ? rows() : vcAnswerRows_(d) };
+      item.answers.forEach(function (r) { var t = vcTyped_(r.id, r.part); if (t) { r.typed = t.typed; r.spellcheck = t.spellcheck; } });
+    }
+    var n = 0;
+    var go = function () {
+      return vcKeepPost_(s.username, item).then(function (res) {
+        if (res === 'done') return true;
+        if (n >= VC_KEEP_RETRY.length) return false;
+        return vcWait_(Math.round(VC_KEEP_RETRY[n++] * (0.6 + Math.random() * 0.8))).then(go);
+      });
+    };
+    /* the answers were read above, at once; storing and sending them comes after the page's own record-book save has started */
+    return Promise.resolve().then(function () {
+      vcKeepStore_(VC_KEEP_PREFIX + s.username, vcKeepList_(VC_KEEP_PREFIX + s.username).filter(function (x) { return x && x.attempt_id !== item.attempt_id; }).concat(item), 10);
+      return go();
+    }).catch(function () { return false; });
+  } catch (e) { return Promise.resolve(false); }
+}
+/* Answers still waiting from an earlier visit: sent quietly a few seconds after any page opens. */
+(function () {
+  try {
+    var s = vcGetSession();
+    if (!s || !vcKeepList_(VC_KEEP_PREFIX + s.username).length) return;
+    setTimeout(function () {
+      vcKeepList_(VC_KEEP_PREFIX + s.username).reduce(function (c, item) { return c.then(function () { return vcKeepPost_(s.username, item); }); }, Promise.resolve());
+    }, 5000);
+  } catch (e) {}
+})();

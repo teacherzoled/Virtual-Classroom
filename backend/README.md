@@ -9,6 +9,7 @@ actually lives in Cloudflare and Google, kept here so future edits start from a 
 | `VC-LMS-Backend.gs` | The **VC-LMS Backend** Apps Script | Google Apps Script, attached to the `VC-LMS` Google Sheet (Extensions → Apps Script) |
 | `edlo-lms-worker.js` | The **edlo-lms** Cloudflare Worker | dash.cloudflare.com → Workers → edlo-lms |
 | `D1-LESSON-PROGRESS-SETUP.md` | — | Steps to create the **`edlo-lms-db`** D1 database (lesson progress, Oct 24, 2026) and bind it to `edlo-lms` |
+| `KEEP-ANSWERS-SETUP.md` | — | Keeping the answers pupils hand in (table `submitted_answers`): going live, reading, backup, removal. Built Jan 1, 2027, not live yet |
 | `Computer-Club-Backend.gs` | The **Computer Club Backend** Apps Script (Nov 6, 2026) | Google Apps Script, attached to the `Computer Club Records` Google Sheet |
 | `computer-club-worker.js` | The **computer-club-records** Cloudflare Worker (Nov 6, 2026) | dash.cloudflare.com → Workers → computer-club-records |
 | `COMPUTER-CLUB-SETUP.md` | — | One-time setup steps for the Computer Club Sheet, Apps Script and Worker, plus the club-day routine |

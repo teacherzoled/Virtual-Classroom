@@ -9,6 +9,7 @@
  *           POST /load-state · POST /save-state   (lesson progress — D1, NOT Apps Script)
  *           POST /draft-load · POST /draft-save · POST /draft-done
  *                                (assessment answers saved while pupils work — D1, NOT Apps Script)
+ *           POST /keep-answers   (the answers of a SUBMITTED paper, for the teacher — D1; write only)
  *           GET  /?action=ping   (health check)
  *
  *  ⚠️ LOCAL MASTER COPY — mirrors the code deployed in the "edlo-lms"
@@ -46,6 +47,12 @@
  *      answers in the entry are never read out or sent anywhere by this Worker.
  *  Without the table or ANSWER_KEYS these routes answer 503 and the pages keep
  *  their browser copy, exactly as before.
+ *
+ *  Jan 1, 2027: submitted answers kept for the teacher (/keep-answers). Same bindings and secret, plus:
+ *    table submitted_answers (one line, run once in the edlo-lms-db Console):
+ *      CREATE TABLE IF NOT EXISTS submitted_answers (username TEXT NOT NULL, attempt_id TEXT NOT NULL, test_id TEXT NOT NULL, activity_name TEXT NOT NULL, score REAL, max_score REAL, answers TEXT NOT NULL, received_at INTEGER NOT NULL, PRIMARY KEY (username, attempt_id));
+ *  LIVE ONLY once Edwin makes the table and pastes this file. Until then it answers 503 and nothing else
+ *  changes. No route here reads that table: see backend/KEEP-ANSWERS-SETUP.md.
  * ═══════════════════════════════════════════════════════════════
  */
 
@@ -106,6 +113,16 @@ export default {
       } catch (err) {
         // e.g. the assessment_draft table was never created — answer with CORS so the page keeps its browser copy
         return json({ ok: false, error: 'Answer storage error: ' + err.message }, cors, 503);
+      }
+    }
+
+    // Answers of a submitted paper, kept for the teacher (D1) — written here, never read back by any route
+    if (request.method === 'POST' && url.pathname === '/keep-answers') {
+      try {
+        return await handleKeepAnswers(request, env, cors);
+      } catch {
+        // e.g. the table was never created — the page keeps its copy and tries again another day
+        return json({ ok: false, error: 'Answers could not be kept just now' }, cors, 503);
       }
     }
 
@@ -318,6 +335,77 @@ async function handleDraft(path, request, env, cors) {
   ).bind(user, draftKey).first();
   if (cur && cur.submitted_at) return json({ ok: false, submitted: true, rev: cur.rev }, cors, 409);
   return json({ ok: false, conflict: true, rev: cur ? cur.rev : 0 }, cors, 409);
+}
+
+// ─────────────────────────────────────────────
+// SUBMITTED ANSWERS KEPT FOR THE TEACHER (Jan 1, 2027)
+//   /keep-answers { token, testId, attempt_id, activity_name, score, max_score, answers: [row, …] }
+//       → { ok }  ·  { ok, duplicate:true }  this attempt_id is already kept (the first copy stands)
+//       → 400 bad request or unknown test · 401 { auth:true } · 409 { full:true } · 413 too large · 503 not set up
+//   • WRITE ONLY. No route reads this table, so no page and no pupil, signed in or not, can get answers out.
+//     The teacher reads it in the Cloudflare dashboard (or Claude does, through his Cloudflare connection).
+//   • The pupil is ONLY the username inside the signed token. No full name is stored.
+//   • One row per submitted paper: PRIMARY KEY (username, attempt_id). A retry or a double submit of the same
+//     result adds nothing and changes nothing. attempt_id = column M of 'All Results', where the marks are.
+//   • Nothing here touches /save-result: marks, beans and locks do not depend on it.
+//   • Rows are rebuilt from the known fields only. "typed" is stored letter for letter.
+// ─────────────────────────────────────────────
+const KEEP_MAX_BYTES = 120000;
+const KEEP_MAX_ROWS = 150;
+const KEEP_MAX_PER_TEST = 10;          // papers per pupil and test (re-sits included)
+
+async function handleKeepAnswers(request, env, cors) {
+  if (!env.DB || !env.SESSION_SECRET || !env.ANSWER_KEYS) {
+    return json({ ok: false, error: 'Answer storage is not set up yet' }, cors, 503);
+  }
+  const text = await request.text();
+  if (text.length > KEEP_MAX_BYTES) return json({ ok: false, error: 'Answers are too large' }, cors, 413);
+  let body;
+  try {
+    body = JSON.parse(text) || {};                // pages send text/plain (no CORS preflight)
+  } catch {
+    return json({ ok: false, error: 'Invalid JSON body' }, cors, 400);
+  }
+  const who = await verifyToken(body.token, env.SESSION_SECRET);
+  if (!who.ok) return json({ ok: false, auth: true, error: who.error }, cors, 401);
+
+  const testId = String(body.testId || ''), attemptId = String(body.attempt_id || '').trim();
+  if (!TEST_ID_RE.test(testId)) return json({ ok: false, error: 'Bad test id' }, cors, 400);
+  if (!attemptId || attemptId.length > 120) return json({ ok: false, error: 'Bad attempt id' }, cors, 400);
+  if (!Array.isArray(body.answers) || !body.answers.length || body.answers.length > KEEP_MAX_ROWS) {
+    return json({ ok: false, error: 'Bad answers' }, cors, 400);
+  }
+  // Only for real tests. Only "is there an entry?" is used; its questions and answers go nowhere.
+  if (!(await env.ANSWER_KEYS.get(testId, { type: 'text', cacheTtl: 60 }))) {
+    return json({ ok: false, error: 'Unknown test' }, cors, 400);
+  }
+
+  const line = (v, max) => String(v === null || v === undefined ? '' : v).slice(0, max);
+  const num = v => (v === null || v === undefined || !Number.isFinite(Number(v))) ? null : Number(v);
+  const rows = body.answers.map(r => {
+    r = (r && typeof r === 'object') ? r : {};
+    const out = { id: line(r.id, 40), question: line(r.question, 2000), answer: line(r.answer, 10000), earned: num(r.earned), points: num(r.points) };
+    if (Array.isArray(r.typed)) out.typed = r.typed.slice(0, 40).map(v => line(v, 10000));
+    else if (typeof r.typed === 'string') out.typed = line(r.typed, 10000);
+    if (out.typed !== undefined) out.spellcheck = r.spellcheck === true;
+    if (r.no) out.no = line(r.no, 20);
+    if (r.skill) out.skill = line(r.skill, 200);
+    if (r.waiting === true) out.waiting = true;
+    if (r.right) out.right = line(r.right, 2000);
+    if (r.note) out.note = line(r.note, 4000);
+    return out;
+  });
+
+  const res = await env.DB.prepare(
+    'INSERT INTO submitted_answers (username, attempt_id, test_id, activity_name, score, max_score, answers, received_at) ' +
+    'SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8 WHERE (SELECT COUNT(*) FROM submitted_answers WHERE username = ?1 AND test_id = ?3) < ?9 ' +
+    'ON CONFLICT (username, attempt_id) DO NOTHING RETURNING attempt_id'
+  ).bind(who.username, attemptId, testId, line(body.activity_name, 300), num(body.score), num(body.max_score),
+         JSON.stringify(rows), Date.now(), KEEP_MAX_PER_TEST).first();
+  if (res) return json({ ok: true }, cors);
+  const there = await env.DB.prepare('SELECT 1 AS yes FROM submitted_answers WHERE username = ?1 AND attempt_id = ?2')
+    .bind(who.username, attemptId).first();
+  return there ? json({ ok: true, duplicate: true }, cors) : json({ ok: false, full: true }, cors, 409);
 }
 
 // Is this test open right now? Same rule as isOpenNow() in edlo-gemini.js:

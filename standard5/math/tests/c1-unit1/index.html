@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
 <link rel="stylesheet" href="/vc-site.css?v=2026-12-11b">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="/edlo-utils.js"></script>   <!-- site login (vcRequireLogin / vcSaveProgress / vcGetProgress) -->
+<script src="/edlo-utils.js?v=2027-01-01"></script>   <!-- site login (vcRequireLogin / vcSaveProgress / vcGetProgress) -->
 <style>
 /* ═══════════════════════════════════════════
    THEME VARIABLES
@@ -1227,7 +1227,7 @@ async function lmsSave(d){
   if(!LMS){ lmsBadge('warn','⚠ Not signed in, so this result did not reach Mr. EdLo’s record book. Show him this screen before you leave the computer.'); return; }
   if(typeof vcSubmitResult!=='function'){ lmsBadge('warn','⚠ The record book helper did not load. Show Mr. EdLo this screen.'); return; }
   if(!d.attemptId){ d.attemptId=vcNewAttemptId(); saveResult(d); }   /* same id for every retry and for recovery later */
-  const payload=lmsPayload(d); payload.attempt_id=d.attemptId;
+  const payload=lmsPayload(d); payload.attempt_id=d.attemptId; if(typeof vcKeepAnswers==='function') vcKeepAnswers(TEST_ID, payload, d);   /* typed answers, for Mr. EdLo only; nothing waits for it */
   lmsBadge('busy','Sending your result to Mr. EdLo’s record book…');
   const r=await vcSubmitResult(payload,{ onRetry:(n,of)=>lmsBadge('busy','The record book is busy — trying again by itself ('+n+' of '+of+')… please stay on this page.') });
   if(r && r.ok) lmsBadge('ok','✓ Saved to your record — Mr. EdLo can see it. '+d.earned+'/'+d.total+(r.percent!=null?' ('+r.percent+'%)':'')+'.');
@@ -1244,7 +1244,7 @@ async function lmsRetry(id){
 async function lmsRecover(d){
   if(!LMS || !d || typeof vcRecoverResult!=='function') return;
   const id='lmsLockBadge'; lmsBadge('busy','Checking Mr. EdLo’s record book…',id);
-  const payload=lmsPayload(d); if(d.attemptId) payload.attempt_id=d.attemptId;
+  const payload=lmsPayload(d); if(d.attemptId) payload.attempt_id=d.attemptId; if(typeof vcKeepAnswers==='function') vcKeepAnswers(TEST_ID, payload, d);
   const r=await vcRecoverResult({ activity_name:ACTIVITY_NAME, payload });
   if(r.status==='saved')          lmsBadge('ok','✓ Mr. EdLo has this result in his record book.',id);
   else if(r.status==='recovered') lmsBadge('ok','✓ This result had not reached the record book — it has just been sent. Mr. EdLo can see it now.',id);
